@@ -43,6 +43,7 @@ export const useParamSigns = () => {
 
   const setParamSigns = (
     value: SignStateType[] | ((prevValue: SignStateType[]) => SignStateType[]),
+    options?: { clearSearchQuery?: boolean },
   ) => {
     void navigate({
       replace: true,
@@ -60,6 +61,7 @@ export const useParamSigns = () => {
           ...prev,
           signs: serializeSignsParam(nextValue, countryPrefix),
           answers: nextAnswers,
+          ...(options?.clearSearchQuery ? { q: undefined } : {}),
         }
       },
     })
