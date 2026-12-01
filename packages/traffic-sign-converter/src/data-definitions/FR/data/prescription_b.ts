@@ -626,6 +626,7 @@ export const _prescription_b: SignType[] = [
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: sharedMaxspeedRecommendation('50'),
+    signValue: 50,
     valuePrompt: { prompt: 'Valeur', defaultValue: '50', format: 'integer' },
     catalogue: { signCategory: 'speed' },
     image: {
@@ -1110,6 +1111,7 @@ export const _prescription_b: SignType[] = [
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: sharedMaxspeedRecommendation('30'),
+    signValue: 30,
     valuePrompt: { prompt: 'Valeur', defaultValue: '30', format: 'integer' },
     catalogue: { signCategory: 'speed' },
     image: {
@@ -1142,6 +1144,7 @@ export const _prescription_b: SignType[] = [
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [{ geometries: ['way'] }],
+    signValue: 50,
     valuePrompt: { prompt: 'Valeur', defaultValue: '50', format: 'integer' },
     catalogue: { signCategory: 'traffic_sign' },
     image: {
@@ -1434,8 +1437,9 @@ export const _prescription_b: SignType[] = [
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
-      { geometries: ['way'], uniqueTags: [{ key: 'minspeed', value: '30' }] },
+      { geometries: ['way'], uniqueTags: [{ key: 'minspeed', valueTemplate: '$' }] },
     ],
+    signValue: 30,
     valuePrompt: { prompt: 'Valeur', defaultValue: '30', format: 'integer' },
     catalogue: { signCategory: 'traffic_sign' },
     image: 'missing',
@@ -1572,6 +1576,7 @@ export const _prescription_b: SignType[] = [
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [{ geometries: ['way'] }],
+    signValue: 30,
     valuePrompt: { prompt: 'Valeur', defaultValue: '30', format: 'integer' },
     catalogue: { signCategory: 'traffic_sign' },
     image: 'missing',

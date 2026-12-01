@@ -271,6 +271,24 @@ describe('trafficSignTagToSigns() FR bracket speed signs', () => {
     expect(result[0]?.recognized).toBe(true)
     expect(result[0]?.osmValuePart).toBe('B14')
   })
+
+  test.each([
+    ['C4a[70]', 'recommended_speed', '70'],
+    ['B14[35]', 'maxspeed', '35'],
+    ['B30[20]', 'maxspeed', '20'],
+    ['B25[40]', 'minspeed', '40'],
+  ])('recognizes %s with a value that has no own definition', (input, key, value) => {
+    const result = trafficSignTagToSigns(input, countryPrefix)
+    expect(result[0]?.recognized).toBe(true)
+    expect(result[0]?.osmValuePart).toBe(input)
+    expect(signsToTags(result, countryPrefix, 'way').get(key)).toBe(value)
+  })
+
+  test.each(['C4b[70]', 'B33[90]', 'B43[40]'])('recognizes %s', (input) => {
+    const result = trafficSignTagToSigns(input, countryPrefix)
+    expect(result[0]?.recognized).toBe(true)
+    expect(result[0]?.osmValuePart).toBe(input)
+  })
 })
 
 describe('trafficSignTagToSigns() FR value prompt panels', () => {

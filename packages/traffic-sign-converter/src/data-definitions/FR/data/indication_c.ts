@@ -471,8 +471,9 @@ export const _indication_c: SignType[] = [
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
-      { geometries: ['way'], uniqueTags: [{ key: 'recommended_speed', value: '50' }] },
+      { geometries: ['way'], uniqueTags: [{ key: 'recommended_speed', valueTemplate: '$' }] },
     ],
+    signValue: 50,
     valuePrompt: { prompt: 'Valeur', defaultValue: '50', format: 'integer' },
     catalogue: { signCategory: 'signpost' },
     image: 'missing',
@@ -496,6 +497,7 @@ export const _indication_c: SignType[] = [
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [{ geometries: ['way'] }],
+    signValue: 50,
     valuePrompt: { prompt: 'Valeur', defaultValue: '50', format: 'integer' },
     catalogue: { signCategory: 'signpost' },
     image: 'missing',
