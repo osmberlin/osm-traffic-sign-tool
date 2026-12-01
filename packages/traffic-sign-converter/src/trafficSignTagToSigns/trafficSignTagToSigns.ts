@@ -58,7 +58,7 @@ export const trafficSignTagToSigns = (
   cleaned = removeKeys(cleaned)
   cleaned = removeCountryPrefix(cleaned, countryPrefix)
 
-  let workingValueParts = splitIntoSignValueParts(cleaned)
+  const workingValueParts = splitIntoSignValueParts(cleaned)
 
   // PART 2: Normalize values
   // We rename our osmValueParts based on redirects (sign-specific + general)
@@ -66,90 +66,83 @@ export const trafficSignTagToSigns = (
 
   const { redirects, dashValueSignIds } = getRedirectLookup(countryPrefix)
 
-  workingValueParts = workingValueParts
-    .map((osmValuePart) => {
-      const alternativeValuePart =
-        redirects.get(osmValuePart.toLowerCase()) ??
-        (signsMap.has(osmValuePart) ? undefined : dashValueRedirect(dashValueSignIds, osmValuePart))
-      if (alternativeValuePart) {
-        // Lookup the sign (two ways)
-        // Plan A: Direct lookup (most precise)
-        let data = signsMap.get(alternativeValuePart)
-        // Plan B: Lookup by signId
-        if (!data) {
-          const { signId, signValue } = splitSignIdSignValue(alternativeValuePart)
-          data = getSignBySignIdAndCheckValue(signsMap, signId, signValue)
-        }
-
-        // Update the sign values
-        if (data) {
-          data.matchdByAlternativeKey = osmValuePart
-          signsMap.set(alternativeValuePart, data)
-          return alternativeValuePart
-        }
-
-        // Special case:
-        // If `alternativeValuePart` is a `namedTrafficSignValues`, then overwrite
-        if (namedTrafficSignValues.includes(alternativeValuePart)) {
-          return alternativeValuePart
-        }
+  // Each part keeps the sign it was redirected to. `signsMap` and its signs are never changed:
+  // the same sign can appear several times with different custom values.
+  type WorkingPart = { osmValuePart: string; sign?: SignStateType; alternativeKey?: string }
+  const workingParts = workingValueParts.filter(Boolean).map((osmValuePart): WorkingPart => {
+    const alternativeValuePart =
+      redirects.get(osmValuePart.toLowerCase()) ??
+      (signsMap.has(osmValuePart) ? undefined : dashValueRedirect(dashValueSignIds, osmValuePart))
+    if (alternativeValuePart) {
+      // Lookup the sign (two ways)
+      // Plan A: Direct lookup (most precise)
+      let data = signsMap.get(alternativeValuePart)
+      // Plan B: Lookup by signId
+      if (!data) {
+        const { signId, signValue } = splitSignIdSignValue(alternativeValuePart)
+        data = getSignBySignIdAndCheckValue(signsMap, signId, signValue)
       }
-      return osmValuePart
-    })
-    .filter(Boolean)
 
-  // Part 3: Update the store values
-  // Custom values need to applied to the store initially
-  workingValueParts.forEach((osmValuePart) => {
-    const { signId, signValue } = splitSignIdSignValue(osmValuePart)
-    if (!signValue) return
+      if (data) {
+        return { osmValuePart: alternativeValuePart, sign: data, alternativeKey: osmValuePart }
+      }
 
-    const directMatch = signsMap.get(osmValuePart)
-    const signInMap =
-      directMatch?.signId != null
-        ? directMatch
-        : getSignBySignIdAndCheckValue(signsMap, signId, signValue)
-    if (signInMap?.signId) {
-      signInMap.svgName = createSvgImportname(countryPrefix, signInMap.osmValuePart) // Needs to happen before we modify the signs
-      signInMap.osmValuePart = combineSignIdSignValue(signId, signValue)
-      signInMap.signValue = signValue
+      // Special case:
+      // If `alternativeValuePart` is a `namedTrafficSignValues`, then overwrite
+      if (namedTrafficSignValues.includes(alternativeValuePart)) {
+        return { osmValuePart: alternativeValuePart }
+      }
     }
+    return { osmValuePart }
   })
 
-  // PART 4: Return the signs
+  // PART 3: Return the signs
   // - Preserve order of signs from URL
+  // - Apply custom values and redirects per part, on a copy of the sign
   // - Replace unrecognized signs
-  const signs: SignStateType[] = workingValueParts.map((osmValuePart) => {
-    // The lookup has to happen just based on `signId` so custom values don't prevent the match
-    const { signId, signValue } = splitSignIdSignValue(osmValuePart)
-    const directMatch = signsMap.get(osmValuePart)
-    const sign =
-      directMatch?.signId != null
-        ? directMatch
-        : getSignBySignIdAndCheckValue(signsMap, signId, signValue)
-    if (sign?.signId) {
-      return {
-        // @ts-expect-error we use the re-assign to either add missing `svgName`s or they get overwritten by more precise once from above
-        svgName: createSvgImportname(countryPrefix, osmValuePart),
-        ...sign,
-        recognized: true,
-        recodgnizedSign: true,
+  const signs: SignStateType[] = workingParts.map(
+    ({ osmValuePart, sign: redirectedSign, alternativeKey }) => {
+      // The lookup has to happen just based on `signId` so custom values don't prevent the match
+      const { signId, signValue } = splitSignIdSignValue(osmValuePart)
+      const directMatch = signsMap.get(osmValuePart)
+      const sign =
+        redirectedSign ??
+        (directMatch?.signId != null
+          ? directMatch
+          : getSignBySignIdAndCheckValue(signsMap, signId, signValue))
+      if (sign?.signId) {
+        return {
+          // @ts-expect-error we use the re-assign to either add missing `svgName`s or they get overwritten by more precise ones below
+          svgName: createSvgImportname(countryPrefix, osmValuePart),
+          ...sign,
+          ...(signValue
+            ? {
+                // The SVG belongs to the sign definition, not to the custom value
+                svgName: createSvgImportname(countryPrefix, sign.osmValuePart),
+                osmValuePart: combineSignIdSignValue(signId, signValue),
+                signValue,
+              }
+            : {}),
+          ...(alternativeKey ? { matchdByAlternativeKey: alternativeKey } : {}),
+          recognized: true,
+          recodgnizedSign: true,
+        }
       }
-    }
 
-    const unkownSign: SignStateType = {
-      recognized: false,
-      recodgnizedSign: false,
-      osmValuePart: osmValuePart,
-      signValue: osmValuePart,
-      signId: null,
-      descriptiveName: osmValuePart,
-      // When the initial string (`cleaned`) includes our unkown values when split by the `traffic_sign` separator (`;`) then it is this, all else is a modifier sign (we pick a `exception_modifier`); which would include `traffic_sign=foobar` as modifier.
-      kind: cleaned.split(';').includes(osmValuePart) ? 'traffic_sign' : 'exception_modifier',
-      svgName: null,
-    }
-    return unkownSign
-  })
+      const unkownSign: SignStateType = {
+        recognized: false,
+        recodgnizedSign: false,
+        osmValuePart: osmValuePart,
+        signValue: osmValuePart,
+        signId: null,
+        descriptiveName: osmValuePart,
+        // When the initial string (`cleaned`) includes our unkown values when split by the `traffic_sign` separator (`;`) then it is this, all else is a modifier sign (we pick a `exception_modifier`); which would include `traffic_sign=foobar` as modifier.
+        kind: cleaned.split(';').includes(osmValuePart) ? 'traffic_sign' : 'exception_modifier',
+        svgName: null,
+      }
+      return unkownSign
+    },
+  )
 
   return signs satisfies SignStateType[]
 }

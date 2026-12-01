@@ -4,6 +4,7 @@ import {
   type CountryPrefixType,
 } from '../data-definitions/countryDefinitions.js'
 import { signsToTags } from '../signsToTags/signsToTags.js'
+import { signsToTrafficSignTagValue } from '../signsToTrafficSignTag/signsToTrafficSignTagValue.js'
 import { trafficSignTagToSigns } from './trafficSignTagToSigns.js'
 
 const joinOsmValueParts = (signs: ReturnType<typeof trafficSignTagToSigns>) => {
@@ -341,5 +342,60 @@ describe('trafficSignTagToSigns() FR value prompt panels', () => {
     const signs = trafficSignTagToSigns('M9z[Accotements dangereux]', countryPrefix)
     const tags = signsToTags(signs, countryPrefix, 'way')
     expect(tags.has('hazard')).toBe(false)
+  })
+})
+
+describe('trafficSignTagToSigns() same sign repeated', () => {
+  const countryPrefix: CountryPrefixType = 'DE'
+
+  test('keeps both values in the round trip', () => {
+    const input = 'DE:437[Heinrich-Schicht-Straße];437[Bockhackerstraße]'
+    const result = trafficSignTagToSigns(input, countryPrefix)
+    expect(result).toHaveLength(2)
+    expect(joinSignValueParts(result)).toBe('Heinrich-Schicht-Straße|Bockhackerstraße')
+    expect(result[0]?.svgName).toBe(result[1]?.svgName)
+    expect(signsToTrafficSignTagValue(result, countryPrefix)).toBe(input)
+  })
+  test('keeps each alternative key when two parts redirect to the same sign', () => {
+    const result = trafficSignTagToSigns('DE:274[60];274-60', countryPrefix)
+    expect(joinOsmValueParts(result)).toBe('274-60|274-60')
+    expect(result.map((s) => s.matchdByAlternativeKey)).toEqual(['274[60]', undefined])
+  })
+  test('keeps the alternative key off a part with a custom value', () => {
+    const result = trafficSignTagToSigns('DE:274-30[55];274[30]', countryPrefix)
+    expect(joinOsmValueParts(result)).toBe('274-30[55]|274-30')
+    expect(result.map((s) => s.matchdByAlternativeKey)).toEqual([undefined, '274[30]'])
+  })
+  test('recognizes a sign after a dash value redirect to the same sign', () => {
+    const result = trafficSignTagToSigns('DE:262-7.5;262', countryPrefix)
+    expect(joinOsmValueParts(result)).toBe('262[7.5]|262[5.5]')
+    expect(result.map((s) => s.recognized)).toEqual([true, true])
+  })
+  test('keeps both values of a repeated modifier', () => {
+    const result = trafficSignTagToSigns('DE:1053-35,1053-35[Foo]', countryPrefix)
+    expect(joinOsmValueParts(result)).toBe('1053-35|1053-35[Foo]')
+    expect(signsToTrafficSignTagValue(result, countryPrefix)).toBe('DE:1053-35,1053-35[Foo]')
+  })
+  test('takes the svgName of a sign with a custom value from its definition', () => {
+    const result = trafficSignTagToSigns('DE:437[Foo];437;1001-30[800]', countryPrefix)
+    expect(result.map((s) => s.svgName)).toEqual(['DE_437', 'DE_437', 'DE_1001_30__800__'])
+    expect(joinSignValueParts(result)).toBe('Foo||800')
+  })
+  test.each([
+    ['DE', 'DE:437[Heinrich-Schicht-Straße];437[Bockhackerstraße]'],
+    ['DE', 'DE:237[42];237[7];237'],
+    ['DE', 'DE:237;237[9]'],
+    ['DE', 'DE:274[60];274-60;274[70]'],
+    ['DE', 'DE:1001-30[800];1001-30[200]'],
+    ['DE', 'DE:262-7.5;262'],
+    ['DE', 'DE:262;262-7.5;262[5]'],
+    ['DE', 'DE:108-4;108'],
+    ['FR', 'FR:C4a[50];C4a[9]'],
+    ['FR', 'FR:C4a[9];C4a[50]'],
+  ] as const)('%s: each part of %s parses as if it stood alone', (country, input) => {
+    const parts = input.slice(country.length + 1).split(';')
+    expect(trafficSignTagToSigns(input, country)).toEqual(
+      parts.flatMap((part) => trafficSignTagToSigns(`${country}:${part}`, country)),
+    )
   })
 })
