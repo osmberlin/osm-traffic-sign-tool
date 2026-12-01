@@ -4,4 +4,5 @@ set -e
 # The clean build comes first, so `check` (attw, type-check) runs against a fresh dist/.
 bun run check:clean-build
 bun run check
-bunx changeset status --since=origin/main
+# Git sets GIT_DIR for hooks; in a git worktree changesets then finds no changeset.
+(unset GIT_DIR GIT_WORK_TREE; bunx changeset status --since=origin/main)
