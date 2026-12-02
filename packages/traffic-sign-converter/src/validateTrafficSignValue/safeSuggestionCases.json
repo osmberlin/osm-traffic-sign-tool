@@ -1,5 +1,5 @@
 {
-  "$comment": "Input → expected `suggestion` (safe fixes only) for countryPrefix DE. TILDA's Lua sanitizer (processing/topics/helper/sanitize_traffic_sign.lua) implements the same rules; keep both in sync. `null` means no safe fix.",
+  "$comment": "Input → expected `suggestion` (safe fixes only) for countryPrefix DE. TILDA's Lua sanitizer (processing/topics/helper/sanitize_traffic_sign.lua) implements the same rules; keep both in sync. `null` means no safe fix. The package is stricter than Lua in two places: it adds a missing prefix only before a known sign (`30` stays), and it attaches a supplementary sign after `;` only to a known main sign (`\"foo\";1022-10` stays).",
   "cases": [
     ["DE:237", null],
     ["DE:237, 1022-10", "DE:237,1022-10"],
@@ -35,6 +35,16 @@
     ["DE:1042-31[Mo-Sa 08:00-11:00,16:00-18:00]", null],
     ["DE:237;237", null],
     ["DE:274[30]", null],
-    ["DE:237,\"Kfz frei\"", null]
+    ["DE:237,\"Kfz frei\"", null],
+    ["30", null],
+    ["Radweg;DE:240", null],
+    ["\"foo\";1022-10", null],
+    ["DE:101;\"Gefahr\";1004-30", null],
+    ["DE:1010-51;1020-30", null],
+    ["DE:", null],
+    ["DE:237;DE:", "DE:237"],
+    ["DE:237;traffic_sign=DE:240", null],
+    ["traffic_sign=DE:237", "DE:237"],
+    ["DE:274[30;240", null]
   ]
 }

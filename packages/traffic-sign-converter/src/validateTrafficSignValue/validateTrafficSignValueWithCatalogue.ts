@@ -26,13 +26,13 @@ export const trafficSignValueFindingLevelByCode = {
   prefix_case: 'safe',
   /** `DE.237`, `DE: 237`, `DE237` and for Germany `D:237`, `D.237` → `DE:237` */
   prefix_malformed: 'safe',
-  /** `237` → `DE:237`. Only when the first sign that is not a named value starts with a digit, never for free text. */
+  /** `237` → `DE:237`. Only when the first sign that is not a named value is a known sign, never for free text or numbers like `30`. */
   prefix_missing: 'safe',
   /** `DE:239;DE:240` → `DE:239;240` */
   prefix_repeated: 'safe',
-  /** `237;DE:240` → `DE:237;240` */
+  /** `237;DE:240` → `DE:237;240`. The prefix only moves to a known sign, `Radweg;DE:240` stays. */
   prefix_misplaced: 'safe',
-  /** `DE:239;1022-10` → `DE:239,1022-10` */
+  /** `DE:239;1022-10` → `DE:239,1022-10`. Only when the group before starts with a known main sign. */
   supplementary_separator: 'safe',
   /** `no` → `none` */
   named_value: 'safe',
@@ -44,6 +44,8 @@ export const trafficSignValueFindingLevelByCode = {
   main_sign_separator: 'confirm',
   /** `none;DE:237` → `DE:237` */
   none_with_signs: 'confirm',
+  /** `DE:274[30;240`: a `[` or `"` is not closed (or a `]` not opened). No other finding is reported for such a value. */
+  unbalanced_syntax: 'warning',
   /** `AT:…` checked against `DE`. No other finding is reported for such a value. */
   foreign_prefix: 'warning',
   /** `DE:9999`, `DE:Radweg`. Quoted free text and named values are fine. */
@@ -77,7 +79,7 @@ export type TrafficSignValueFinding = {
   otherPartIndex?: number
   /** The replacement for `part` */
   suggestion?: string
-  /** The input `value` with only this finding applied */
+  /** The input `value` with only this finding applied. Other findings stay, so the result is not always clean. */
   fix?: string
 }
 
@@ -114,12 +116,16 @@ const tokenize = (value: string, offset: number) => {
   let separator: Separator | undefined
   let bracketDepth = 0
   let inQuotes = false
+  let strayBracket = false
   for (let index = offset; index < value.length; index++) {
     const char = value[index]
     if (char === '"') inQuotes = !inQuotes
     if (inQuotes) continue
     if (char === '[') bracketDepth++
-    if (char === ']') bracketDepth = Math.max(0, bracketDepth - 1)
+    if (char === ']') {
+      if (bracketDepth === 0) strayBracket = true
+      bracketDepth = Math.max(0, bracketDepth - 1)
+    }
     if (bracketDepth === 0 && (char === ',' || char === ';')) {
       tokens.push({ text: value.slice(start, index), start, end: index, separator })
       start = index + 1
@@ -127,7 +133,7 @@ const tokenize = (value: string, offset: number) => {
     }
   }
   tokens.push({ text: value.slice(start), start, end: value.length, separator })
-  return tokens
+  return { tokens, balanced: bracketDepth === 0 && !inQuotes && !strayBracket }
 }
 
 const applyEdits = (value: string, edits: Edit[]) =>
@@ -176,13 +182,12 @@ const isNamedValue = (core: string) => namedTrafficSignValues.includes(core)
 const isQuoted = (core: string) => core.length > 1 && core.startsWith('"') && core.endsWith('"')
 const isSupplementary = (sign: SignStateType) => sign.recognized && sign.kind !== 'traffic_sign'
 
-type JoinPart = { core: string; separator: Separator | undefined }
-const join = (parts: JoinPart[], prefix: string | undefined) => {
-  const carrier = parts.findIndex(({ core }) => !isNamedValue(core))
+type JoinPart = { core: string; separator: Separator | undefined; partIndex: number }
+const join = (parts: JoinPart[], prefix: string | undefined, prefixIndex: number | undefined) => {
   return parts
-    .map(({ core, separator }, index) => {
+    .map(({ core, separator, partIndex }, index) => {
       const separatorString = index === 0 ? '' : (separator ?? ';')
-      const prefixString = prefix && index === carrier ? `${prefix}:` : ''
+      const prefixString = prefix && partIndex === prefixIndex ? `${prefix}:` : ''
       return `${separatorString}${prefixString}${core}`
     })
     .join('')
@@ -234,11 +239,22 @@ export const validateTrafficSignValueWithCatalogue = (
     })
   }
   if (value === '') return { value, parts: [], findings }
-  const parse = (core: string) =>
-    trafficSignTagToSignsWithCatalogue(core, countryPrefix, catalogue)[0]!
+  // A part with `=` is no sign; `trafficSignTagToSigns` would strip it as a key
+  const parse = (core: string): SignStateType =>
+    (core.includes('=')
+      ? undefined
+      : trafficSignTagToSignsWithCatalogue(core, countryPrefix, catalogue)[0]) ?? {
+      recognized: false,
+      osmValuePart: core,
+      signId: null,
+      signValue: core,
+      kind: 'traffic_sign',
+      descriptiveName: core,
+      svgName: null,
+    }
 
   // The key of a pasted tag, `traffic_sign:forward=DE:237`
-  const key = /^[^=]*traffic_sign[^=]*=/.exec(value)
+  const key = /^\s*(?:[a-z_]+:)*traffic_sign(?::[a-z_]+)*\s*=/i.exec(value)
   const bodyStart = key ? key[0].length : 0
   if (key)
     add('key_included', {
@@ -265,11 +281,18 @@ export const validateTrafficSignValueWithCatalogue = (
     core: string
   }
   const parts: Part[] = []
-  const tokens = tokenize(value, bodyStart)
+  const { tokens, balanced } = tokenize(value, bodyStart)
+  if (!balanced) {
+    add('unbalanced_syntax', { start: bodyStart, end: value.length })
+    return { value, parts: [], findings }
+  }
   let emptyBefore = false
   for (const token of tokens) {
     const text = token.text.trim()
-    if (text === '') {
+    const prefix = matchPrefix(text, countryPrefix)
+    const rawCore = text.slice(prefix?.length ?? 0)
+    // A part without a sign, also a lone prefix like `DE:`
+    if (rawCore === '') {
       emptyBefore = true
       continue
     }
@@ -297,8 +320,6 @@ export const validateTrafficSignValueWithCatalogue = (
         edits: [{ start: token.start, end: token.end, text }],
       })
     }
-    const prefix = matchPrefix(text, countryPrefix)
-    const rawCore = text.slice(prefix?.length ?? 0)
     parts.push({
       raw: token,
       text,
@@ -351,12 +372,24 @@ export const validateTrafficSignValueWithCatalogue = (
     part.core = named
   })
 
-  // PREFIX: once, on the first sign that is not a named value
+  const signs = parts.map(({ core }) => parse(core))
+
+  // PREFIX: once, on the first sign that is not a named value, if that is a known sign
   const carrierIndex = parts.findIndex(({ core }) => !isNamedValue(core))
   const carrier = parts[carrierIndex]
+  const carrierIsSign = !!carrier && signs[carrierIndex]!.recognized
   const anyPrefix = parts.some(({ prefix }) => prefix)
-  let usePrefix = anyPrefix
-  if (carrier && !anyPrefix && /^\d/.test(carrier.core)) {
+  // Where the prefix goes: the carrier, unless the carrier is free text and the prefix stands elsewhere
+  let prefixIndex: number | undefined
+  if (carrier && (carrier.prefix || carrierIsSign)) {
+    prefixIndex = carrierIndex
+  } else if (anyPrefix) {
+    const firstPrefixed = parts.findIndex(({ prefix, core }) => prefix && !isNamedValue(core))
+    prefixIndex = firstPrefixed === -1 ? undefined : firstPrefixed
+  }
+  const prefixPart = prefixIndex === undefined ? undefined : parts[prefixIndex]
+  let usePrefix = anyPrefix && prefixPart !== undefined
+  if (carrier && carrierIsSign && !anyPrefix) {
     add('prefix_missing', {
       start: carrier.start,
       end: carrier.end,
@@ -366,49 +399,62 @@ export const validateTrafficSignValueWithCatalogue = (
     })
     usePrefix = true
   }
-  if (carrier?.prefix?.code) {
-    add(carrier.prefix.code, {
-      start: carrier.start,
-      end: carrier.end,
-      partIndex: carrierIndex,
-      suggestion: `${countryPrefix}:${carrier.rawCore}`,
-      edits: [{ start: carrier.start, end: carrier.coreStart, text: `${countryPrefix}:` }],
+  if (prefixPart?.prefix?.code) {
+    add(prefixPart.prefix.code, {
+      start: prefixPart.start,
+      end: prefixPart.end,
+      partIndex: prefixIndex,
+      suggestion: `${countryPrefix}:${prefixPart.rawCore}`,
+      edits: [{ start: prefixPart.start, end: prefixPart.coreStart, text: `${countryPrefix}:` }],
     })
   }
   parts.forEach((part, partIndex) => {
-    if (!part.prefix || partIndex === carrierIndex) return
+    if (!part.prefix || partIndex === prefixIndex) return
     const removePrefix = { start: part.start, end: part.coreStart, text: '' }
-    const moved = !carrier?.prefix
+    const moved = prefixPart !== undefined && !prefixPart.prefix
     add(moved ? 'prefix_misplaced' : 'prefix_repeated', {
       start: part.start,
       end: part.end,
       partIndex,
       suggestion: part.rawCore,
-      edits:
-        moved && carrier
-          ? [removePrefix, { start: carrier.start, end: carrier.start, text: `${countryPrefix}:` }]
-          : [removePrefix],
+      edits: moved
+        ? [
+            removePrefix,
+            { start: prefixPart.start, end: prefixPart.start, text: `${countryPrefix}:` },
+          ]
+        : [removePrefix],
     })
   })
 
-  // SEPARATORS: a supplementary sign after `;` belongs to the sign before it
-  const signs = parts.map(({ core }) => parse(core))
+  // SEPARATORS: a supplementary sign after `;` belongs to the main sign before it
+  let groupHead: number | undefined
   parts.forEach((part, partIndex) => {
-    const previous = parts[partIndex - 1]
-    if (part.separator !== ';' || !previous || isNamedValue(previous.core)) return
-    if (!isSupplementary(signs[partIndex]!)) return
-    add('supplementary_separator', {
-      start: part.start,
-      end: part.end,
-      partIndex,
-      otherPartIndex: partIndex - 1,
-      edits: [{ start: part.separatorAt, end: part.separatorAt + 1, text: ',' }],
-    })
-    part.separator = ','
+    const head = groupHead === undefined ? undefined : signs[groupHead]
+    const attach =
+      part.separator === ';' &&
+      isSupplementary(signs[partIndex]!) &&
+      !!head?.recognized &&
+      head.kind === 'traffic_sign'
+    if (attach) {
+      add('supplementary_separator', {
+        start: part.start,
+        end: part.end,
+        partIndex,
+        otherPartIndex: partIndex - 1,
+        edits: [{ start: part.separatorAt, end: part.separatorAt + 1, text: ',' }],
+      })
+      part.separator = ','
+    } else if (partIndex === 0 || part.separator === ';') {
+      groupHead = partIndex
+    }
   })
 
   const prefix = usePrefix ? countryPrefix : undefined
-  const safeValue = join(parts, prefix)
+  const safeValue = join(
+    parts.map(({ core, separator }, partIndex) => ({ core, separator, partIndex })),
+    prefix,
+    prefixIndex,
+  )
 
   // CONFIRM: normalizations of this package
   const hasRealSign = parts.some(({ core }) => !isNamedValue(core))
@@ -423,7 +469,9 @@ export const validateTrafficSignValueWithCatalogue = (
         prefixPattern,
         '',
       )
-      if (normalized !== part.core) {
+      // Do not add the catalogue's example value to a sign written without one: `1004-30` ↛ `1004-30[100]`
+      const addsDefaultValue = !part.core.includes('[') && normalized.startsWith(`${part.core}[`)
+      if (normalized !== part.core && !addsDefaultValue) {
         add(sign.matchdByAlternativeKey ? 'alternative_value' : 'value_format', {
           start: part.coreStart,
           end: part.end,
@@ -461,7 +509,7 @@ export const validateTrafficSignValueWithCatalogue = (
     return { core, separator, partIndex, dropped }
   })
   const keptConfirmParts = confirmParts.filter(({ dropped }) => !dropped)
-  const confirmValue = join(keptConfirmParts, prefix)
+  const confirmValue = join(keptConfirmParts, prefix, prefixIndex)
 
   // WARNINGS
   const firstIndexByCore = new Map<string, number>()

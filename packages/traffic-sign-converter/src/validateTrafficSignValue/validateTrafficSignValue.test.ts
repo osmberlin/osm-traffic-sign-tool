@@ -65,6 +65,16 @@ describe('validateTrafficSignValue()', () => {
     ['DE:237;none', ['none_with_signs']],
     ['none;city_limit', []],
     ['AT:a', ['foreign_prefix']],
+    ['DE:274[30;240', ['unbalanced_syntax']],
+    ['DE:274]', ['unbalanced_syntax']],
+    ['DE:"Kfz frei', ['unbalanced_syntax']],
+    ['DE:', ['empty_value']],
+    ['DE:237;DE:', ['empty_part']],
+    ['DE:237;traffic_sign=DE:240', ['unknown_sign']],
+    ['30', ['unknown_sign']],
+    ['Radweg;DE:240', ['unknown_sign']],
+    ['"foo";1022-10', ['supplementary_without_main_sign']],
+    ['DE:101,1004-30', []],
     ['DE:9999', ['unknown_sign']],
     ['DE:Radweg', ['unknown_sign']],
     ['Radweg', ['unknown_sign']],
@@ -204,7 +214,9 @@ describe('validateTrafficSignValue()', () => {
       const { suggestion } = validate(input)
       if (!suggestion) return
       // The suggestion has as many parts as the input has non-empty parts…
-      const inputPartCount = input.split(/[,;]/).filter((part) => part.trim() !== '').length
+      const inputPartCount = input
+        .split(/[,;]/)
+        .filter((part) => part.trim().replace(/^(?:DE|D)\s*[.:]\s*/i, '') !== '').length
       expect(trafficSignTagToSigns(suggestion, 'DE')).toHaveLength(inputPartCount)
       // …and the converter reads the same signs with the same custom values from both.
       // The input's prefix is written correctly first, so the converter can read it at all.
