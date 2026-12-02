@@ -94,37 +94,38 @@ validateTrafficSignValue('de:239;DE:1022-10,"Kfz frei"', 'DE')
 - `suggestion` applies all `safe` findings. It never drops a sign part and never changes which sign is meant, so a tool may apply it without a person, for example as a MapRoulette tag fix. It is only set when it differs from `value`.
 - `confirmSuggestion` also applies all `confirm` findings, the normalizations of this package. A person should confirm them. It is only set when it differs from `suggestion ?? value`.
 - `warning` findings have no fix.
-- Findings have stable `code`s and no texts, so each tool can word and style them. `start`, `end` and `partIndex` point into the input `value` and `parts`, for every level. `suggestion` replaces `part`; `fix` is the whole `value` with only this finding applied.
+- Findings have stable `code`s and no texts, so each tool can word and style them. `start`, `end` and `partIndex` point into the input `value` and `parts`, for every level. `suggestion` replaces `part`; `fix` is the whole `value` with only this finding applied; other findings stay, so a `fix` is not always a clean value. Use `suggestion` or `confirmSuggestion` to fix everything.
 - `trafficSignValueFindingCodes` lists every code, `trafficSignValueFindingLevelByCode` gives its level.
 
-| Code                              | Level   | Example                                                                                  |
-| --------------------------------- | ------- | ---------------------------------------------------------------------------------------- |
-| `key_included`                    | safe    | `traffic_sign=DE:237` → `DE:237`                                                         |
-| `whitespace`                      | safe    | `DE:237, 1022-10` → `DE:237,1022-10`                                                     |
-| `empty_part`                      | safe    | `;DE:237;` → `DE:237`, `DE:244.1;,1020-30` → `DE:244.1,1020-30`                          |
-| `prefix_case`                     | safe    | `de:237` → `DE:237`                                                                      |
-| `prefix_malformed`                | safe    | `DE.237`, `DE: 237`, `DE237`, `D:237`, `D.237` → `DE:237`                                |
-| `prefix_missing`                  | safe    | `237` → `DE:237`, only when the first sign that is not a named value starts with a digit |
-| `prefix_repeated`                 | safe    | `DE:239;DE:240` → `DE:239;240`                                                           |
-| `prefix_misplaced`                | safe    | `237;DE:240` → `DE:237;240`                                                              |
-| `supplementary_separator`         | safe    | `DE:239;1022-10` → `DE:239,1022-10`                                                      |
-| `named_value`                     | safe    | `no` → `none`                                                                            |
-| `alternative_value`               | confirm | Redirects of the catalogue: `274[30]` → `274-30`, `"Kfz frei"` → `"Kfz-Verkehr frei"`    |
-| `value_format`                    | confirm | `1040-30[06:00-18:00]` → `1040-30[6-18]`                                                 |
-| `main_sign_separator`             | confirm | `DE:1022-10,237` → `DE:1022-10;237`                                                      |
-| `none_with_signs`                 | confirm | `none;DE:237` → `DE:237`                                                                 |
-| `foreign_prefix`                  | warning | `AT:…` checked as `DE`; no other findings then                                           |
-| `unknown_sign`                    | warning | `DE:9999`, `DE:Radweg` (quoted free text is fine)                                        |
-| `duplicate_sign`                  | warning | `DE:237;237`, `otherPartIndex` is the first one                                          |
-| `supplementary_without_main_sign` | warning | `DE:1000-30`                                                                             |
-| `conflicting_modifiers`           | warning | `DE:237,1022-10,1020-30`: check the tags of `signsToTags`                                |
-| `empty_value`                     | warning | `;` (an empty string has no findings)                                                    |
+| Code                              | Level   | Example                                                                               |
+| --------------------------------- | ------- | ------------------------------------------------------------------------------------- |
+| `key_included`                    | safe    | `traffic_sign=DE:237` → `DE:237`                                                      |
+| `whitespace`                      | safe    | `DE:237, 1022-10` → `DE:237,1022-10`                                                  |
+| `empty_part`                      | safe    | `;DE:237;` → `DE:237`, `DE:244.1;,1020-30` → `DE:244.1,1020-30`                       |
+| `prefix_case`                     | safe    | `de:237` → `DE:237`                                                                   |
+| `prefix_malformed`                | safe    | `DE.237`, `DE: 237`, `DE237`, `D:237`, `D.237` → `DE:237`                             |
+| `prefix_missing`                  | safe    | `237` → `DE:237`, only before a known sign (`30` and `Radweg` stay)                   |
+| `prefix_repeated`                 | safe    | `DE:239;DE:240` → `DE:239;240`                                                        |
+| `prefix_misplaced`                | safe    | `237;DE:240` → `DE:237;240`, only onto a known sign (`Radweg;DE:240` stays)           |
+| `supplementary_separator`         | safe    | `DE:239;1022-10` → `DE:239,1022-10`, only after a known main sign                     |
+| `named_value`                     | safe    | `no` → `none`                                                                         |
+| `alternative_value`               | confirm | Redirects of the catalogue: `274[30]` → `274-30`, `"Kfz frei"` → `"Kfz-Verkehr frei"` |
+| `value_format`                    | confirm | `1040-30[06:00-18:00]` → `1040-30[6-18]`; never adds a value the input did not have   |
+| `main_sign_separator`             | confirm | `DE:1022-10,237` → `DE:1022-10;237`                                                   |
+| `none_with_signs`                 | confirm | `none;DE:237` → `DE:237`                                                              |
+| `unbalanced_syntax`               | warning | `DE:274[30;240`: an unclosed `[` or `"`; no other findings then                       |
+| `foreign_prefix`                  | warning | `AT:…` checked as `DE`; no other findings then                                        |
+| `unknown_sign`                    | warning | `DE:9999`, `DE:Radweg` (quoted free text is fine)                                     |
+| `duplicate_sign`                  | warning | `DE:237;237`, `otherPartIndex` is the first one                                       |
+| `supplementary_without_main_sign` | warning | `DE:1000-30`                                                                          |
+| `conflicting_modifiers`           | warning | `DE:237,1022-10,1020-30`: check the tags of `signsToTags`                             |
+| `empty_value`                     | warning | `;` (an empty string has no findings)                                                 |
 
-TILDA's Lua sanitizer implements the `safe` rules a second time; the shared cases are in [`safeSuggestionCases.json`](src/validateTrafficSignValue/safeSuggestionCases.json).
+TILDA's Lua sanitizer implements the `safe` rules a second time; the shared cases are in [`safeSuggestionCases.json`](src/validateTrafficSignValue/safeSuggestionCases.json). The package is stricter in two places: it adds or moves a prefix only onto a known sign, and it attaches a supplementary sign only to a known main sign.
 
 ### Without loading every catalogue
 
-The main entry loads the catalogues of all countries. `@osm-traffic-signs/converter/validate` imports none: pass the catalogue you need. The catalogue array is cached by identity, so pass the same array on every call.
+The main entry loads the catalogues of all countries. `@osm-traffic-signs/converter/validate` imports none: pass the catalogue you need. The catalogue array is cached by identity, so pass the same array on every call. The entry still bundles `opening_hours` (about 1 MB), which formats time plates like `1040-30[6-18]`.
 
 ```ts
 import { trafficSignData } from '@osm-traffic-signs/converter/data/DE'
