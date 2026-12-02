@@ -15,14 +15,15 @@ npm install @osm-traffic-signs/converter
 
 ## Main methods
 
-| Function                     | Input                                        | Output                               |
-| ---------------------------- | -------------------------------------------- | ------------------------------------ |
-| `trafficSignTagToSigns`      | `'DE:250,1022-10'`, country                  | `[{ /* Sign Object */ }]`            |
-| `tagsToSigns`                | country, `['vehicle=no', 'bicycle=yes']`     | `[{ /* Sign Object */ }]`            |
-| `signsToTrafficSignTagValue` | `[{ /* Sign Object */ }]`, country           | `'DE:250,1022-10'`                   |
-| `signsToTags`                | `[{ /* Sign Object */ }]`, country, geometry | `Map` of recommended OSM tags        |
-| `signsToComments`            | `[{ /* Sign Object */ }]`, geometry          | `Map` of comments per tag            |
-| `getSignRelation`            | country, `'274.1'` or a sign object          | `{ kind, topic, role, counterpart }` |
+| Function                     | Input                                        | Output                                                                  |
+| ---------------------------- | -------------------------------------------- | ----------------------------------------------------------------------- |
+| `trafficSignTagToSigns`      | `'DE:250,1022-10'`, country                  | `[{ /* Sign Object */ }]`                                               |
+| `tagsToSigns`                | country, `['vehicle=no', 'bicycle=yes']`     | `[{ /* Sign Object */ }]`                                               |
+| `signsToTrafficSignTagValue` | `[{ /* Sign Object */ }]`, country           | `'DE:250,1022-10'`                                                      |
+| `validateTrafficSignValue`   | `'de:250;1022-10'`, country                  | `{ suggestion, findings }`, see [below](#validate-a-traffic_sign-value) |
+| `signsToTags`                | `[{ /* Sign Object */ }]`, country, geometry | `Map` of recommended OSM tags                                           |
+| `signsToComments`            | `[{ /* Sign Object */ }]`, geometry          | `Map` of comments per tag                                               |
+| `getSignRelation`            | country, `'274.1'` or a sign object          | `{ kind, topic, role, counterpart }`                                    |
 
 Geometry is one of `GEOMETRY_TYPES` (`'node'`, `'way'`, `'way_centerline'`, `'area'`, `'relation'`): a sign can recommend different tags depending on the object it is mapped on.
 
@@ -56,6 +57,85 @@ Object.fromEntries(signsToTags(signs, 'DE', 'way'))
 //   segregated: 'no',
 //   traffic_sign: 'DE:240',
 // }
+```
+
+## Validate a `traffic_sign` value
+
+`validateTrafficSignValue(value, countryPrefix)` checks a raw `traffic_sign` value, for example from OSM data or an editor field. The value syntax is the same for `traffic_sign:forward` and the other `traffic_sign*` keys.
+
+```ts
+import { validateTrafficSignValue } from '@osm-traffic-signs/converter'
+
+validateTrafficSignValue('de:239;DE:1022-10,"Kfz frei"', 'DE')
+// {
+//   value: 'de:239;DE:1022-10,"Kfz frei"',
+//   parts: [
+//     { text: 'de:239', start: 0, end: 6, sign: { /* Sign Object */ } },
+//     { text: 'DE:1022-10', start: 7, end: 17, sign: { /* … */ } },
+//     { text: '"Kfz frei"', start: 18, end: 28, sign: { /* … */ } },
+//   ],
+//   suggestion: 'DE:239,1022-10,"Kfz frei"',
+//   confirmSuggestion: 'DE:239,1022-10,"Kfz-Verkehr frei"',
+//   findings: [
+//     { code: 'prefix_case', level: 'safe', start: 0, end: 6, part: 'de:239', partIndex: 0,
+//       suggestion: 'DE:239', fix: 'DE:239;DE:1022-10,"Kfz frei"' },
+//     { code: 'prefix_repeated', level: 'safe', start: 7, end: 17, part: 'DE:1022-10', partIndex: 1,
+//       suggestion: '1022-10', fix: 'de:239;1022-10,"Kfz frei"' },
+//     { code: 'supplementary_separator', level: 'safe', start: 7, end: 17, part: 'DE:1022-10',
+//       partIndex: 1, otherPartIndex: 0, fix: 'de:239,DE:1022-10,"Kfz frei"' },
+//     { code: 'alternative_value', level: 'confirm', start: 18, end: 28, part: '"Kfz frei"',
+//       partIndex: 2, suggestion: '"Kfz-Verkehr frei"', fix: 'de:239;DE:1022-10,"Kfz-Verkehr frei"' },
+//     { code: 'conflicting_modifiers', level: 'warning', start: 0, end: 28,
+//       part: 'de:239;DE:1022-10,"Kfz frei"', partIndex: 0 },
+//   ],
+// }
+```
+
+- `suggestion` applies all `safe` findings. It never drops a sign part and never changes which sign is meant, so a tool may apply it without a person, for example as a MapRoulette tag fix. It is only set when it differs from `value`.
+- `confirmSuggestion` also applies all `confirm` findings, the normalizations of this package. A person should confirm them. It is only set when it differs from `suggestion ?? value`.
+- `warning` findings have no fix.
+- Findings have stable `code`s and no texts, so each tool can word and style them. `start`, `end` and `partIndex` point into the input `value` and `parts`, for every level. `suggestion` replaces `part`; `fix` is the whole `value` with only this finding applied.
+- `trafficSignValueFindingCodes` lists every code, `trafficSignValueFindingLevelByCode` gives its level.
+
+| Code                              | Level   | Example                                                                                  |
+| --------------------------------- | ------- | ---------------------------------------------------------------------------------------- |
+| `key_included`                    | safe    | `traffic_sign=DE:237` → `DE:237`                                                         |
+| `whitespace`                      | safe    | `DE:237, 1022-10` → `DE:237,1022-10`                                                     |
+| `empty_part`                      | safe    | `;DE:237;` → `DE:237`, `DE:244.1;,1020-30` → `DE:244.1,1020-30`                          |
+| `prefix_case`                     | safe    | `de:237` → `DE:237`                                                                      |
+| `prefix_malformed`                | safe    | `DE.237`, `DE: 237`, `DE237`, `D:237`, `D.237` → `DE:237`                                |
+| `prefix_missing`                  | safe    | `237` → `DE:237`, only when the first sign that is not a named value starts with a digit |
+| `prefix_repeated`                 | safe    | `DE:239;DE:240` → `DE:239;240`                                                           |
+| `prefix_misplaced`                | safe    | `237;DE:240` → `DE:237;240`                                                              |
+| `supplementary_separator`         | safe    | `DE:239;1022-10` → `DE:239,1022-10`                                                      |
+| `named_value`                     | safe    | `no` → `none`                                                                            |
+| `alternative_value`               | confirm | Redirects of the catalogue: `274[30]` → `274-30`, `"Kfz frei"` → `"Kfz-Verkehr frei"`    |
+| `value_format`                    | confirm | `1040-30[06:00-18:00]` → `1040-30[6-18]`                                                 |
+| `main_sign_separator`             | confirm | `DE:1022-10,237` → `DE:1022-10;237`                                                      |
+| `none_with_signs`                 | confirm | `none;DE:237` → `DE:237`                                                                 |
+| `foreign_prefix`                  | warning | `AT:…` checked as `DE`; no other findings then                                           |
+| `unknown_sign`                    | warning | `DE:9999`, `DE:Radweg` (quoted free text is fine)                                        |
+| `duplicate_sign`                  | warning | `DE:237;237`, `otherPartIndex` is the first one                                          |
+| `supplementary_without_main_sign` | warning | `DE:1000-30`                                                                             |
+| `conflicting_modifiers`           | warning | `DE:237,1022-10,1020-30`: check the tags of `signsToTags`                                |
+| `empty_value`                     | warning | `;` (an empty string has no findings)                                                    |
+
+TILDA's Lua sanitizer implements the `safe` rules a second time; the shared cases are in [`safeSuggestionCases.json`](src/validateTrafficSignValue/safeSuggestionCases.json).
+
+### Without loading every catalogue
+
+The main entry loads the catalogues of all countries. `@osm-traffic-signs/converter/validate` imports none: pass the catalogue you need. The catalogue array is cached by identity, so pass the same array on every call.
+
+```ts
+import { trafficSignData } from '@osm-traffic-signs/converter/data/DE'
+import {
+  signsToTrafficSignTagValue,
+  trafficSignTagToSignsWithCatalogue,
+  validateTrafficSignValueWithCatalogue,
+} from '@osm-traffic-signs/converter/validate'
+
+validateTrafficSignValueWithCatalogue('de:237', { countryPrefix: 'DE', catalogue: trafficSignData })
+trafficSignTagToSignsWithCatalogue('DE:237', 'DE', trafficSignData)
 ```
 
 ## Browser build (iD traffic sign field)

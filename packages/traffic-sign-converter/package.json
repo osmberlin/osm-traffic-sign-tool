@@ -33,6 +33,11 @@
       "import": "./dist/id-field-browser.js",
       "default": "./dist/id-field-browser.js"
     },
+    "./validate": {
+      "types": "./dist/validate.d.ts",
+      "import": "./dist/validate.js",
+      "default": "./dist/validate.js"
+    },
     "./data/*.json": "./dist/data/*.json",
     "./data/*": {
       "types": "./dist/data/*.d.ts",
