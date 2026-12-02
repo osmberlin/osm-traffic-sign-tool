@@ -1,5 +1,18 @@
 # osm-traffic-sign-tool
 
+## 3.2.0
+
+### Minor Changes
+
+- ae53f6f: Paste a copied `traffic_sign` value like `DE:250,1020-30,1022-10` into the search field to add its signs to the selection. Typing a sign ID like `237` and pressing Enter adds that sign. Normal search words stay a search.
+
+### Patch Changes
+
+- Updated dependencies [992a49c]
+- Updated dependencies [071e469]
+- Updated dependencies [5ea16ab]
+  - @osm-traffic-signs/converter@0.9.0
+
 ## 3.1.2
 
 ### Patch Changes

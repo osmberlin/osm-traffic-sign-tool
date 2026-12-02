@@ -1,5 +1,18 @@
 # @osm-traffic-signs/converter
 
+## 0.9.0
+
+### Minor Changes
+
+- 5ea16ab: New `validateTrafficSignValue(value, countryPrefix)` checks a raw `traffic_sign` value. It returns findings with stable codes, their position in the value and a fix each, plus two suggestions for the whole value. `suggestion` only applies `safe` fixes (a pasted key, whitespace, empty parts, a missing, malformed, lowercase or repeated country prefix, a supplementary sign after `;`, `no` → `none`) and never drops a sign, so tools can apply it automatically. `confirmSuggestion` also applies fixes a person should confirm, like `274[30]` → `274-30`, `"Kfz frei"` → `"Kfz-Verkehr frei"` or dropping `none` next to signs. Warnings without a fix flag unknown signs, duplicate signs, a foreign country prefix, an unclosed `[` or `"`, supplementary signs without a main sign and signs with several supplementary signs.
+
+  The new entry `@osm-traffic-signs/converter/validate` offers `validateTrafficSignValueWithCatalogue` and `trafficSignTagToSignsWithCatalogue`, which take the catalogue as an argument and import none, so editors only load the countries they need. `trafficSignTagToSigns` now caches its lookup per catalogue instead of rebuilding it on every call.
+
+### Patch Changes
+
+- 992a49c: France: `trafficSignTagToSigns` recognizes the signs C4a, C4b, B14, B25, B30, B33 and B43 with any value in brackets, for example `FR:C4a[70]` or `FR:B14[35]`, and the tag recommendations use that value (`recommended_speed=70`, `maxspeed=35`, `minspeed`). Before, only values with their own catalogue entry were recognized.
+- 071e469: `trafficSignTagToSigns` keeps every custom value when the same sign appears more than once, for example `DE:437[Heinrich-Schicht-Straße];437[Bockhackerstraße]`. Before, the last value replaced the earlier ones. Each part of a tag value now parses as if it stood alone, so a repeated sign also keeps its own `svgName` and redirect info, and `DE:262-7.5;262` recognizes both signs.
+
 ## 0.8.1
 
 ### Patch Changes
