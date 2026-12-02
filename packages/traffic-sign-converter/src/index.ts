@@ -204,3 +204,21 @@ export { getRedirectsForSign } from './utils/getRedirectsForSign.js'
 export { getSignWithRedirects } from './utils/getSignWithRedirects.js'
 export { getSignRelation } from './utils/getSignRelation.js'
 export { toTag } from './utils/toTag.js'
+
+// Validate a `traffic_sign` value
+export { validateTrafficSignValue } from './validateTrafficSignValue/validateTrafficSignValue.js'
+export { trafficSignTagToSignsWithCatalogue } from './trafficSignTagToSigns/trafficSignTagToSignsWithCatalogue.js'
+export {
+  trafficSignValueFindingCodes,
+  trafficSignValueFindingLevelByCode,
+  trafficSignValueFindingLevels,
+  validateTrafficSignValueWithCatalogue,
+} from './validateTrafficSignValue/validateTrafficSignValueWithCatalogue.js'
+export type {
+  TrafficSignValueFinding,
+  TrafficSignValueFindingCode,
+  TrafficSignValueFindingLevel,
+  TrafficSignValuePart,
+  TrafficSignValueValidation,
+  ValidateTrafficSignValueOptions,
+} from './validateTrafficSignValue/validateTrafficSignValueWithCatalogue.js'
