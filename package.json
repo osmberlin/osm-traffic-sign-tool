@@ -31,11 +31,11 @@
     "husky": "^9.1.7",
     "nano-staged": "^1.0.2",
     "oxc-plugin-react-compiler": "^0.2.0",
-    "oxfmt": "0.79.0",
-    "oxlint": "1.94.0",
-    "postcss": "^8.5.33",
+    "oxfmt": "0.80.0",
+    "oxlint": "1.95.0",
+    "postcss": "^8.5.34",
     "svgo": "^4.1.0",
-    "vitest": "^5.1.1"
+    "vitest": "^5.1.2"
   },
   "nano-staged": {
     "*": "bun run format:files --"
