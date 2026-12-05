@@ -99,6 +99,7 @@ export const SvgLoadersDE: DESvgLoaderMap = {
   DE_110__10__: () => import('./svgs/DE_110__10__.svg'),
   DE_110_10: () => import('./svgs/DE_110_10.svg'),
   DE_110_15: () => import('./svgs/DE_110_15.svg'),
+  DE_125: () => import('./svgs/DE_125.svg'),
   DE_136_10: () => import('./svgs/DE_136_10.svg'),
   DE_138_10: () => import('./svgs/DE_138_10.svg'),
   DE_142_10: () => import('./svgs/DE_142_10.svg'),

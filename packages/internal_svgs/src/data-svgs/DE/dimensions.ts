@@ -94,6 +94,7 @@ export const SvgDimensionsDE: Record<string, { width: number; height: number }> 
   DE_110__10__: { width: 847.159, height: 743.623 },
   DE_110_10: { width: 847.159, height: 743.623 },
   DE_110_15: { width: 847.159, height: 743.623 },
+  DE_125: { width: 847.159, height: 743.623 },
   DE_136_10: { width: 847.159, height: 743.623 },
   DE_138_10: { width: 847.159, height: 743.623 },
   DE_142_10: { width: 847.159, height: 743.623 },

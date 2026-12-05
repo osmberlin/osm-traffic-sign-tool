@@ -98,6 +98,33 @@ export const _hazard: SignType[] = withHazardNodeTagging([
     },
   },
   {
+    osmValuePart: '125',
+    signId: '125',
+    name: 'Zeichen 125',
+    descriptiveName: 'Gegenverkehr',
+    description: null,
+    kind: 'traffic_sign',
+    tagRecommendationsByGeometry: [
+      { geometries: ['way'], uniqueTags: [{ key: 'hazard', value: 'yes' }] },
+    ],
+    comments: [
+      {
+        lang: 'de',
+        comment:
+          'Für dieses Verkehrszeichen scheint kein etablierter `hazard=*` ([Key:hazard]) vorzuliegen. `hazard=oncoming_traffic` wird vereinzelt verwendet, ist aber nicht dokumentiert.',
+      },
+    ],
+    catalogue: {
+      signCategory: 'hazard_sign',
+    },
+    image: {
+      kind: 'remote',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Zeichen_125_-_Gegenverkehr,_StVO_1992.svg',
+      licence: 'Public Domain',
+    },
+  },
+  {
     osmValuePart: '138-10',
     signId: '138-10',
     name: 'Zeichen 138-10',
