@@ -1,38 +1,54 @@
 ---
 name: touch-ipad-review
 description: >-
-  Reviews React web apps for iPad and touchscreen usability with Tailwind CSS
-  fixes. Audits touch targets, hover failures, touch-over list highlighting
-  (Headless UI data-focus, Radix data-highlighted, inline rows), Safari/iPadOS
-  quirks, layout fluidity, and FMC cursor conventions. Use when the user asks to
-  review an app for touch, iPad, tablet, or touchscreen-optimized usage.
+  Review React + Tailwind apps for iPad and touch: touch targets, hover failures, Safari quirks,
+  app-like feel. Use for touch, iPad, tablet or mobile-app reviews, or when building a mobile version that should feel like an app.
+user-invocable: true
 ---
 
 # Touch & iPad review
 
-Audit React + Tailwind apps for **finger-first** interaction on iPad and touch screens. Skip generic advice (use semantic HTML, be responsive, etc.) — only flag non-obvious gaps.
+Audit React + Tailwind apps for finger-first use on iPad and touch screens. Report only non-obvious gaps, not generic advice.
 
-**Checklist:** [references/tailwind-touch-checklist.md](references/tailwind-touch-checklist.md)
+- Checklist: [tailwind-touch-checklist.md](references/tailwind-touch-checklist.md)
+- Phone app feel: [ios-app-feel.md](references/ios-app-feel.md). Read it when building a mobile version, or when a review asks why an app feels like a website.
 
-## When to run
+## FMC defaults (check on every review)
 
-User prompt like: _"review app for touch/iPad usage"_ or _"review app for this use case"_ with touch/tablet context.
+- `cursor-pointer` on every `<a>`, `<button>` and tappable custom control.
+- `select-none` on buttons, icon buttons, tabs and chips, so iOS does not flash a text selection.
+- Essential UI never depends on bare `hover:`. Limit hover to fine pointers: `[@media(hover:hover)_and_(pointer:fine)]:hover:…` or the project's variant.
+- Menu and list rows show touch-over with `data-focus:` / `focus` (Headless UI) or `data-[highlighted]:` (Radix), not `hover:` alone.
 
-## Review workflow
+## Workflow
 
-1. **Scan interactive UI** — buttons, links, icon buttons, tabs, map controls, **dropdowns / menus / Listbox**, **inline selectable sidebar rows**, drag handles, form controls, custom click targets (`onClick` on non-button elements).
-2. **Walk the checklist** — classify lists as **Bucket A** (Headless UI / Radix) vs **Bucket B** (custom `<button>` rows); grep helps (`hover:`, `data-focus:`, `focus &&`, `MenuItem`, `ListboxOption`, `onClick`, `cursor-`, `group-hover`).
-3. **Test mentally for iPad** — Split View width changes, sticky hover, **touch-over highlight** (press-drag-release in open menus and inline lists), double-tap zoom, keyboard covering inputs, thumb reach for primary actions.
-4. **Emit the report** using the template below — every finding must have **location**, **issue**, and **concrete Tailwind/React fix**.
+1. Scan interactive UI: buttons, links, icon buttons, tabs, map controls, menus and listboxes, inline selectable sidebar rows, drag handles, form controls, `onClick` on non-buttons.
+2. Walk the checklist. Sort lists into Bucket A (Headless UI / Radix) and Bucket B (custom `<button>` rows).
+3. Think through iPad use: Split View widths, sticky hover, press-drag-release in menus and lists, double-tap zoom, keyboard over inputs, thumb reach.
+4. Write the report below. Every finding has a location, the issue and a concrete Tailwind or React fix.
 
-Do **not** list passing generic practices. Group duplicates (e.g. "12 icon buttons missing `min size`") into one finding with representative files.
+Group duplicates into one finding with sample files (e.g. "12 icon buttons below 44 px"). Do not list passing generic practices.
+
+```bash
+rg 'hover:' --glob '*.{tsx,jsx}'                                   # hover without fine-pointer guard
+rg '<(button|a)[^>]*(size-[0-9]|h-[0-9]|w-[0-9])' --glob '*.tsx'   # small tap targets
+rg 'onClick' --glob '*.tsx' | rg -v '<button|<a '                  # click handlers on non-buttons
+rg '<(button|a) ' --glob '*.tsx' | rg -v 'cursor-pointer'          # missing cursor (heuristic)
+rg 'MenuItem|ListboxOption|menuItemClasses' --glob '*.tsx'         # Bucket A rows
+rg 'hover:bg' --glob '*Menu*.tsx' --glob '*Listbox*.tsx' --glob '*Dropdown*.tsx'
+rg "hover:bg.*onClick|onClick.*hover:bg" --glob '*.tsx'            # Bucket B rows
+```
+
+## Severity
+
+- Critical: broken on touch, a tap that cannot reach the control, hidden functionality, mis-tap risk in primary flows.
+- Warning: usable but weak: sticky hover, targets slightly small, missing press feedback.
+- Nice to have: consistency, thumb-zone polish.
 
 ## Report template
 
-Copy this structure into the response:
-
 ```markdown
-# Touch / iPad review — [app or scope]
+# Touch / iPad review: [app or scope]
 
 ## Summary
 
@@ -42,79 +58,27 @@ Copy this structure into the response:
 
 ### Critical
 
-| #   | File / component | Issue | Suggested fix                   |
-| --- | ---------------- | ----- | ------------------------------- |
-| 1   | `path:line`      | …     | Tailwind classes or code change |
+1. `path:line`: [issue]. Fix: [Tailwind classes or code change]
 
 ### Warning
 
-| #   | File / component | Issue | Suggested fix |
-| --- | ---------------- | ----- | ------------- |
-
 ### Nice to have
 
-| #   | File / component | Issue | Suggested fix |
-| --- | ---------------- | ----- | ------------- |
+## FMC defaults
 
-## FMC conventions verified
-
-- [ ] All `<a>` and `<button>` (and tappable custom controls) use `cursor-pointer` on desktop
-- [ ] Interactive controls use `select-none` where text selection would flash on iPad
-- [ ] Hover-only affordances gated with fine-pointer media (see checklist)
-- [ ] Menu/list rows: touch-over via `data-focus:` / `focus` (Headless UI) or `data-[highlighted]:` (Radix) — not `hover:` alone
-- [ ] Inline sidebar pickers flagged if hover-only (Bucket B)
+- [ ] `cursor-pointer` on links, buttons and tappable controls
+- [ ] `select-none` on controls
+- [ ] Hover limited to fine pointers
+- [ ] Menu rows use the library's touch-over state
+- [ ] Hover-only inline pickers (Bucket B) flagged
 
 ## Passed (non-obvious)
 
-[Only items you explicitly checked and that are correct — keep short]
-```
-
-**Severity**
-
-| Level        | When                                                                                   |
-| ------------ | -------------------------------------------------------------------------------------- |
-| Critical     | Broken on touch, inaccessible tap, hidden functionality, mis-tap risk on primary flows |
-| Warning      | Substandard but usable; sticky hover; targets slightly small; missing feedback         |
-| Nice to have | Consistency, thumb-zone polish, haptics N/A on web                                     |
-
-## FMC defaults (always check)
-
-Apply on **every** review:
-
-| Rule                                    | Tailwind / code                                                                                                                        |
-| --------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| Desktop pointer on links & buttons      | `cursor-pointer` on `<a>`, `<button>`, and tappable custom controls                                                                    |
-| No iOS text-selection flash on controls | `select-none` on buttons, icon buttons, tabs, chips used as controls                                                                   |
-| Fine-pointer-only hover                 | Do not use bare `hover:` for essential UI; use `[@media(hover:hover)_and_(pointer:fine)]:hover:…` (or project variant — see checklist) |
-
-## Quick grep hints
-
-```bash
-# Hover without fine-pointer guard (manual triage)
-rg 'hover:' --glob '*.{tsx,jsx}'
-
-# Small tap targets
-rg '<(button|a)[^>]*(size-[0-9]|h-[0-9]|w-[0-9])' --glob '*.tsx'
-
-# Div click traps
-rg 'onClick' --glob '*.tsx' | rg -v '<button|<a '
-
-# Missing cursor on interactives (heuristic)
-rg '<(button|a) ' --glob '*.tsx' | rg -v 'cursor-pointer'
-
-# Headless UI menus: hover without touch-over styling
-rg 'MenuItem|ListboxOption|menuItemClasses' --glob '*.tsx'
-rg 'hover:bg' --glob '*Menu*.tsx' --glob '*Listbox*.tsx' --glob '*Dropdown*.tsx'
-
-# Inline sidebar rows: hover-only selection feedback
-rg "hover:bg.*onClick|onClick.*hover:bg" --glob '*.tsx'
+[Only items you checked and found correct. Keep it short.]
 ```
 
 ## External references
 
-- [Apple HIG — Accessibility (44×44 pt targets)](https://developer.apple.com/design/human-interface-guidelines/accessibility)
-- [Apple HIG — Designing for iPadOS](https://developer.apple.com/design/human-interface-guidelines/designing-for-ipados)
-- [WCAG 2.2 — Target Size (2.5.8)](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html)
-- [Touch target practices (Capi Product)](https://www.capiproduct.com/post/10-best-practices-for-designing-effective-touch-targets-in-mobile-ui)
-- [Design for Touch (Design+Code / iOS handbook)](https://designcode.io/ios-design-handbook-design-for-touch)
-- [Mobile app design best practices (RapidNative)](https://www.rapidnative.com/blogs/mobile-app-design-best-practices)
+- [Apple HIG: Accessibility (44×44 pt targets)](https://developer.apple.com/design/human-interface-guidelines/accessibility)
+- [Apple HIG: Designing for iPadOS](https://developer.apple.com/design/human-interface-guidelines/designing-for-ipados)
+- [WCAG 2.2: Target Size (2.5.8)](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html)

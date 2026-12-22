@@ -1,52 +1,58 @@
 {
-  "version": 1,
   "skills": {
-    "finish-work": {
+    "clean-commits": {
+      "commit": "1ed668764bac0fa10f68abc5311defd45d6cef35",
+      "computedHash": "015e0be6396281fa1b95e096f019577a32c2268a81e3986c5861cc11071deaf5",
+      "skillPath": "skills/clean-commits/SKILL.md",
       "source": "FixMyBerlin/fixmyskills",
-      "ref": "main",
-      "sourceType": "github",
-      "skillPath": "skills/finish-work/SKILL.md",
-      "computedHash": "a58aaf4d46abeb1498b6d6abe3262f5881288f87f13c3e235b0701c8c2dc26f7"
+      "sourceType": "github"
     },
     "playwright-skill": {
-      "source": "FixMyBerlin/fixmyskills",
-      "sourceType": "github",
+      "commit": "1ed668764bac0fa10f68abc5311defd45d6cef35",
+      "computedHash": "56821a5baa4049faada8aef67b4b4da54b7e88a84d9e5b162d7c2e2c9d95d60c",
       "skillPath": "skills/playwright-skill/SKILL.md",
-      "computedHash": "f196cced3533f9082d316543e5af0934d428fdb6b9190a08d5629ee3af01294e"
+      "source": "FixMyBerlin/fixmyskills",
+      "sourceType": "github"
     },
     "react-dev": {
-      "source": "FixMyBerlin/fixmyskills",
+      "commit": "1ed668764bac0fa10f68abc5311defd45d6cef35",
+      "computedHash": "fe6c75cd925930cf052479038ffccd8630223e4073261d63c131c646f33b0e0f",
       "ref": "main",
-      "sourceType": "github",
       "skillPath": "skills/react-dev/SKILL.md",
-      "computedHash": "e87957bc8783afe17e6ed19df5c3a22bb50de8c6fed681b4907cd4b21b98f109"
+      "source": "FixMyBerlin/fixmyskills",
+      "sourceType": "github"
     },
     "review-dependabot": {
-      "source": "FixMyBerlin/fixmyskills",
+      "commit": "1ed668764bac0fa10f68abc5311defd45d6cef35",
+      "computedHash": "64bf7f8707b6fc80a20bce79bc61e4c37a895750c4b9e7bd2c9cef74ab24e4ce",
       "ref": "main",
-      "sourceType": "github",
       "skillPath": "skills/review-dependabot/SKILL.md",
-      "computedHash": "24075b958c648c11c62bfa70b3632a92bb196c316eb4a3ca57c104f6be67a285"
+      "source": "FixMyBerlin/fixmyskills",
+      "sourceType": "github"
     },
     "tech-stack": {
-      "source": "FixMyBerlin/fixmyskills",
+      "commit": "1ed668764bac0fa10f68abc5311defd45d6cef35",
+      "computedHash": "afdc486684f6bea35912a5f74c80ab475ae92d0c0b239fa2c96088a1bd7ba2bf",
       "ref": "main",
-      "sourceType": "github",
       "skillPath": "skills/tech-stack/SKILL.md",
-      "computedHash": "26de8c9f08b797937b88af26b59adfc219b5812611c01663609b937c6122b835"
+      "source": "FixMyBerlin/fixmyskills",
+      "sourceType": "github"
     },
     "touch-ipad-review": {
-      "source": "FixMyBerlin/fixmyskills",
-      "sourceType": "github",
+      "commit": "1ed668764bac0fa10f68abc5311defd45d6cef35",
+      "computedHash": "07dfea2de2691848e620acd0e8d7b7b33f2f54a07dddd33f62b07d3cb2e9c80b",
       "skillPath": "skills/touch-ipad-review/SKILL.md",
-      "computedHash": "89d1764e780ae3e1d1a261ce3cbff8399a959b1b93d38e98359e37a5231ab005"
+      "source": "FixMyBerlin/fixmyskills",
+      "sourceType": "github"
     },
     "zustand-state-management": {
-      "source": "FixMyBerlin/fixmyskills",
+      "commit": "1ed668764bac0fa10f68abc5311defd45d6cef35",
+      "computedHash": "d14dd3a40700de8ec3eda255e7a2f9ddcd3895235e7539b633d7039e3c9e44d7",
       "ref": "main",
-      "sourceType": "github",
       "skillPath": "skills/zustand-state-management/SKILL.md",
-      "computedHash": "7d6d64aee41189884cad34afb26214245b55d2e2118af833538c714631c467bd"
+      "source": "FixMyBerlin/fixmyskills",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }

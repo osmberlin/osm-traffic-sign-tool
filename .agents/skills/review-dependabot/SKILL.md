@@ -1,169 +1,97 @@
 ---
 name: review-dependabot
 description: >-
-  Review and merge open Dependabot PRs in the current workspace repo:
-  changelog triage, risk classification, CI verification, and rebase merge.
-  Use for "/review dependabot" or similar — always scoped to the repo you have
-  open. Weekly Bun/GitHub Actions/Docker bumps, grouped patches, security
-  updates, semver-major upgrades.
+  Review and merge the open Dependabot PRs of the current repo: changelog triage, risk tiers, CI,
+  rebase merge. Use for "review dependabot" or Dependabot PRs in this repo.
+user-invocable: true
 ---
 
 # Review Dependabot PRs
 
-Workflow for FMC geo React apps. Dependabot **config** (groups, schedule, ignores) lives in skill `tech-stack` — [dependabot.md](../tech-stack/references/dependabot.md). This skill covers **review and merge decisions**.
+This skill covers review and merge decisions. Dependabot config (groups, schedule, ignores) lives in skill `tech-stack` → `references/dependabot.md`.
 
-After merge, use skill `babysit` only if the PR needs conflict/CI/comment follow-up on a feature branch — not for routine weekly bumps on `develop`.
+## Scope
 
-## Repo scope
+- Work only in the repo of the current workspace. Run `gh` from the project root without `--repo`. Stop if there is no git repo or no `.github/dependabot.yml`.
+- FMC app repos merge into `develop`, never `main`. Check `baseRefName` on each PR and use AskUserQuestion if it looks wrong.
+- The config allows one open PR per ecosystem (`open-pull-requests-limit: 1`). Merge or defer each PR, so the next one can open.
 
-**Work only in the Git repository of the current workspace.** List, review, and merge Dependabot PRs for that repo — never for other repos.
-
-Run all `gh` commands from the project root **without `--repo`** so GitHub CLI uses the checkout. Stop if the workspace is not a git repo or has no `.github/dependabot.yml`.
-
-Typical FMC app repos target **`develop`** — never merge Dependabot PRs to `main`. Confirm `baseRefName` on each PR; use **AskQuestion** if it looks wrong.
-
-Policy: **one open Dependabot PR per ecosystem** — merge or explicitly defer (close + ignore) before the next opens.
-
-## Review workflow
-
-Copy and track:
-
-```
-- [ ] List open Dependabot PRs in this repo
-- [ ] Identify PR type (security / grouped patch / major / actions / docker)
-- [ ] Read release notes from the PR body (primary changelog source)
-- [ ] Classify risk (see below)
-- [ ] Scan lockfile + manifest diff for surprises
-- [ ] Confirm CI green on latest commit
-- [ ] Run extra local checks if risk ≥ medium
-- [ ] Merge with rebase, or AskQuestion / defer
-```
-
-### 1. Gather context
+## 1. Gather
 
 ```bash
 gh pr list --author app/dependabot --state open --json number,title,baseRefName,headRefName,labels
-```
-
-For each open PR:
-
-```bash
-gh pr view <number> --json title,body,baseRefName,headRefName,mergeable,statusCheckRollup,author,labels
+gh pr view <number> --json title,body,baseRefName,mergeable,statusCheckRollup,labels   # per PR
 gh pr diff <number> --name-only
+
+# Open security alerts; an empty PR list does not mean nothing is open
+gh api repos/{owner}/{repo}/dependabot/alerts \
+  --jq '.[] | select(.state=="open") | "\(.dependency.package.name) \(.security_advisory.severity) \(.dependency.manifest_path) fixed in \(.security_vulnerability.first_patched_version.identifier)"'
 ```
 
-**The PR body is the changelog.** Dependabot embeds release notes for every bumped package (version range, compare link, and excerpted release notes). Read `body` from `gh pr view` first and use that text for triage — do **not** fetch GitHub releases, npm pages, or other external changelogs unless the body is empty or clearly incomplete for a package you must decide on.
+The PR body is the changelog. Fetch external release notes only when the body is empty or incomplete for a package you must decide on. A grouped PR (group name in the title, e.g. `app-framework-minor-patch`) has one section per package: read all of them, since one risky entry blocks the group. Read the breaking-change, migration and deprecation headings first.
 
-In grouped PRs, each package has its own section — scan all of them; one risky entry can block the whole group. Follow **breaking change**, **migration**, and **deprecation** headings in the body before reading the diff or grepping the codebase.
+## 2. Classify risk
 
-Note **group name** in the title (e.g. `app-framework-minor-patch`).
+- **Low:** patch of dev tools (`knip`, `husky`), typings, isolated utilities. CI green → merge.
+- **Medium:** grouped minor/patch framework deps, `vite`, `oxlint`/`oxfmt`, Playwright. Read the notes and spot-check usage. Run `bun run build` and `bun oxlint` if the notes mention behavior changes.
+- **High:** `react`, `@tanstack/*`, `maplibre-gl`, `react-map-gl`, `prisma`, `better-auth`, `zod`, `tailwindcss`, `typescript` majors. Read all notes and migration sections, grep for affected APIs, run build, lint and unit tests, and Playwright if maps, auth or routing are touched. Then merge when green.
+- **Ask:** semver major, explicit breaking change, peer-dep conflict, red CI, unclear changelog. Use AskUserQuestion and do not merge until the user chooses. This is the only tier that asks.
 
-### 2. Classify risk
+Security updates are medium at least. They skip the cooldown, so they may propose very fresh releases.
 
-| Tier                  | Examples                                                                                                                  | Action                                                                                                                                             |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Low**               | Patch dev tools (`knip`, `husky`), typings, isolated utilities                                                            | CI green → merge                                                                                                                                   |
-| **Medium**            | Grouped minor/patch framework deps, `vite`, `oxlint`/`oxfmt`, Playwright                                                  | Read PR-body release notes; spot-check usage; `bun run build` + `bun oxlint` locally if notes mention behavior changes                             |
-| **High**              | `react`, `@tanstack/*`, `maplibre-gl`, `react-map-gl`, `prisma`, `better-auth`, `zod`, `tailwindcss`, `typescript` majors | Read all PR-body notes + migration sections; grep codebase for affected APIs; run build, lint, unit tests; Playwright if maps/auth/routing touched |
-| **Critical decision** | Semver **major**, explicit breaking changes, peer-dep conflicts, CI red, or changelog unclear                             | **AskQuestion** — do not merge until human chooses                                                                                                 |
+## 3. Investigate
 
-Security updates: treat as **medium** minimum — still read notes; do not merge blind even when labeled security.
+When the tier calls for it:
 
-### 3. Investigate in code
+1. `gh pr diff <number>`: look at `package.json`, not the lockfile noise.
+2. Grep the checkout for APIs named in breaking sections (props, exports, config keys).
+3. Load the FMC skill for the touched area (`react-dev`, `react-map-gl`, `tanstack-router-conventions`, `tanstack-start-conventions`, `playwright-skill`, …).
+4. Check CI logs for peer-dependency warnings.
 
-When PR-body release notes or tier say investigate:
+- **browserslist:** Dependabot never changes the query, but the lockfile may refresh `caniuse-lite`. After merge, `bun oxlint` and `bun run build` must still pass (skill `tech-stack` → `references/browser-target.md`).
+- **GitHub Actions:** check release notes for renamed inputs or runners. The workflow must keep working with org secrets and `permissions`.
+- **Docker:** monthly base images. Check OS and package changes; rebuild locally if the app ships containers.
 
-1. `gh pr diff <number>` — focus on `package.json`, `bun.lock`, not only lockfile noise.
-2. Grep the local checkout for APIs mentioned in breaking sections (deprecated props, renamed exports, config keys).
-3. Load the relevant FMC skill if the bump touches that area (`react-dev`, `react-map-gl`, `tanstack-start-conventions`, `playwright-skill`, etc.).
-4. Check **peer dependency** warnings in CI logs.
+## 4. Security alerts without a PR (Bun)
 
-**browserslist** bumps: Dependabot does not change the browserslist query — but lockfile may refresh `caniuse-lite`. After merge, ensure `bun oxlint` and `bun run build` still pass ([browser-target.md](../tech-stack/references/browser-target.md)).
+Dependabot cannot open security PRs in Bun repos. GitHub files the alert under `npm`, so the security job runs as `npm_and_yarn`, ignores the `bun` entry and aborts on `bun.lock`. This shows as a failed run named `npm_and_yarn in /<dir> for <packages> - Update #…` on every push while the alert is open. Neither `dependabot.yml` nor a workflow can fix this, so do not try. Keep the failed run as the signal and bump by hand:
 
-**GitHub Actions** bumps: prefer grouped minor/patch; verify action release notes for runner/input renames; workflow must stay compatible with org secrets and `permissions`.
+1. Take package, directory and fixed version from the alert list.
+2. Direct dependency: set the fixed version in `package.json` and run `bun install` in that directory. Transitive (`bun why <package>`): bump the parent, or use AskUserQuestion before you add an `overrides` entry.
+3. Treat it as at least medium risk. There is no PR body, so read the advisory: `gh api repos/{owner}/{repo}/dependabot/alerts/<number>`.
+4. Run the project check and commit via skill `clean-commits` as `Dev: Bump <package> to <version>`, with a body line saying it is a security fix. Push the way the repo normally takes changes.
+5. Confirm the alert list is empty and the next push has no failed `npm_and_yarn` run.
 
-**Docker** bumps: monthly base images — check OS/package changes; rebuild locally if the app ships containers.
+Report the work as done only when no security alert is open.
 
-### 4. When to use AskQuestion
+## 5. AskUserQuestion
 
-Use Cursor **AskQuestion** when the agent cannot safely decide alone:
+Ask when you cannot decide safely alone, and offer concrete options (merge after a local build, close and add an `ignore`, defer to next week):
 
-- Semver **major** for any production or framework dependency
-- Breaking change affects code paths you cannot fully verify in session
-- CI fails and fix is not obvious or would widen scope beyond the bump
-- Grouped PR mixes safe and risky packages — merge all vs split vs close and reconfigure groups
-- PR-body release notes missing or contradictory for a package you must decide on
-- Proposed **ignore** rule vs taking the update now
-- Merge vs wait for a sibling PR / upstream fix
+- Semver major of a production or framework dependency
+- A breaking change in code paths you cannot verify in this session
+- Red CI where the fix is not obvious or goes beyond the bump
+- A grouped PR that mixes safe and risky packages (merge all, split, or close and regroup)
+- Missing or contradictory release notes
+- Adding an `ignore` rule instead of taking the update
+- Merging now vs waiting for a sibling PR or an upstream fix
+- A known release with no PR yet (it may be in cooldown or waiting for the next scheduled run)
 
-Present concrete options, e.g. merge after local build, close and add `ignore`, or defer until next week.
+## 6. Merge
 
-### 5. Merge
-
-Requirements:
-
-- All required checks **success**
-- Risk tier handled per table above
-- No unresolved review threads that block merge
-
-**Use rebase merge** to keep history linear:
+Merge only when all required checks pass, the tier is handled and no review thread blocks. Never merge red to unblock the queue. Review each PR before you merge it.
 
 ```bash
-gh pr merge <number> --rebase --delete-branch
+gh pr merge <number> --rebase --delete-branch   # or "Rebase and merge" in the GitHub UI
 ```
 
-If the repo disallows rebase via CLI, use the GitHub UI with **Rebase and merge**.
+Use rebase merge, not squash: one commit per bump keeps bisect easy. After the merge, act again only if CI on the base branch fails.
 
-Do **not** squash Dependabot PRs — preserve one commit per dependency bump for easier bisect.
+## 7. Defer
 
-After merge on `develop`, no further action unless CI on the base branch fails (then treat as a hotfix follow-up).
+Close without merging when a major needs its own migration time, a group is too large for one pass, or upstream has a known regression (link the issue in a PR comment). Add a targeted `ignore` to `.github/dependabot.yml` and give the reason in a PR comment. Do not leave the PR open: it blocks the queue.
 
-### 6. Defer instead of merging
+## Limits
 
-Close without merging when:
-
-- Major needs dedicated migration time
-- Group is too large to review in one pass
-- Known upstream regression (link issue in PR comment)
-
-Prefer adding a targeted `ignore` in `.github/dependabot.yml` (document why in PR comment) over leaving the PR open — remember `open-pull-requests-limit: 1` blocks the queue.
-
-Config changes: follow skill `tech-stack` [dependabot.md](../tech-stack/references/dependabot.md).
-
-## Quick decision flow
-
-```mermaid
-flowchart TD
-  start[Dependabot PR] --> ci{CI green?}
-  ci -->|no| fix{Fix in scope?}
-  fix -->|yes| fixCi[Fix + push]
-  fix -->|no| ask[AskQuestion]
-  ci -->|yes| notes[Read PR body release notes]
-  notes --> major{Major or breaking?}
-  major -->|yes| investigate[Code + migration check]
-  investigate --> ask
-  major -->|no| tier{Risk tier}
-  tier -->|low| merge[Rebase merge]
-  tier -->|medium| local[Spot-check + build/lint]
-  local --> merge
-  tier -->|high| deep[Tests + domain skill]
-  deep --> ask
-  fixCi --> ci
-```
-
-## What not to do
-
-- Do not fetch external changelogs when the PR body already has release notes — use `gh pr view` `body` first
-- Do not review or merge Dependabot PRs outside the **current workspace repo**
-- Do not merge with failing required checks “to unblock the queue”
-- Do not refactor app code in the same session as a routine Dependabot merge unless the bump **requires** it
-- Do not change CI workflows to make a bad bump pass — flag instead
-- Do not batch-merge multiple open Dependabot PRs without reviewing each (limit should be 1 per ecosystem anyway)
-
-## Related skills
-
-| Skill              | When                                                           |
-| ------------------ | -------------------------------------------------------------- |
-| `tech-stack`       | dependabot.yml, groups, ignores, browserslist                  |
-| `babysit`          | Feature PR stuck on CI/comments — not standard Dependabot flow |
-| `playwright-skill` | After bumps to Playwright, maps, or auth-related deps          |
+- Refactor app code only when the bump requires it.
+- Do not change CI workflows to make a bad bump pass; flag it instead.

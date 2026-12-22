@@ -1,180 +1,138 @@
 ---
 name: tech-stack
 description: >-
-  Default FMC tech stack for geo-heavy React SPAs: Bun/Vite, React 19, TanStack,
-  maps, styling, TypeScript editor/CLI alignment, tsconfig templates,
-  browserslist client targets, Cursor MCP (Postgres, agent-browser), and
-  when to pick sibling skills. Use when scaffolding a new app, evaluating
-  libraries, changing supported browsers or compat lint, setting up Cursor MCP,
-  or making stack/architecture decisions on existing apps.
+  Default FMC stack for geo-heavy React apps: Bun, Vite, React 19, TanStack, maps, tsconfig,
+  browserslist, Knip, Claude Code MCP. Use when scaffolding an app, choosing libraries or making
+  stack decisions.
+user-invocable: true
 ---
 
 # FMC tech stack
 
-Default stack for **geo-heavy React SPAs** at FixMyBerlin / FMC. Use for tech decisions when **creating** or **changing** an app — not as a deep dive into any one library.
+The default stack for geo-heavy React SPAs at FixMyBerlin / FMC. Use it for stack decisions when you create or change an app; library details live in the specialized skills.
 
-Install sibling skills separately: `bunx skills add FixMyBerlin/fixmyskills --skill <name> -a cursor -y`
+Install a missing sibling skill with `bunx skills add FixMyBerlin/fixmyskills --skill <name> -g -a claude-code -y`.
 
-## When to apply
-
-- Greenfield app scaffold (dependencies, tooling, folder layout)
-- Library or pattern choice (“should we use X?”)
-- Cross-cutting convention review on an existing app
-- Cursor MCP setup for Postgres schema inspection, agent DB queries, or browser exploration MCP
-
-## LLM resources
-
-Load [references/llm-resources.md](references/llm-resources.md) **only for the area the task touches**.
-
-**Maps:** load skill `react-map-gl` (and upstream [React Map GL docs](https://visgl.github.io/react-map-gl/) when the skill points there).
+For library docs, load only the entry of [references/llm-resources.md](references/llm-resources.md) that the task touches.
 
 ## Specialized skills
 
-Prefer installed skill names when present; otherwise fetch from git.
-
-| Area                                     | Skill                        | GitHub                                                                                                                         |
-| ---------------------------------------- | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| Rust/WASM geo                            | `rust-wasm-geo`              | <https://github.com/FixMyBerlin/fixmyskills/tree/main/skills/rust-wasm-geo>                                                    |
-| Maps (react-map-gl)                      | `react-map-gl`               | <https://github.com/FixMyBerlin/fixmyskills/tree/main/skills/react-map-gl>                                                     |
-| React TS patterns, useEffect discipline  | `react-dev`                  | <https://github.com/FixMyBerlin/fixmyskills/tree/main/skills/react-dev>                                                        |
-| TanStack Start (layout, boundaries, SSR) | `tanstack-start-conventions` | <https://github.com/FixMyBerlin/fixmyskills/tree/main/skills/tanstack-start-conventions>                                       |
-| Router search params (UI routes)         | —                            | <https://github.com/FixMyBerlin/fixmyskills/blob/main/skills/tanstack-start-conventions/references/params-search-ui-vs-api.md> |
-| Router + Query loaders                   | —                            | <https://github.com/FixMyBerlin/fixmyskills/blob/main/skills/tanstack-start-conventions/references/router-and-query.md>        |
-| Devtools debug panel                     | —                            | <https://github.com/FixMyBerlin/fixmyskills/blob/main/skills/tanstack-start-conventions/references/devtools.md>                |
-| URL state (Next.js / shared libs)        | `nuqs`                       | <https://github.com/FixMyBerlin/fixmyskills/tree/main/skills/nuqs>                                                             |
-| Client global state                      | `zustand-state-management`   | <https://github.com/FixMyBerlin/fixmyskills/tree/main/skills/zustand-state-management>                                         |
-| E2E / Playwright                         | `playwright-skill`           | <https://github.com/FixMyBerlin/fixmyskills/tree/main/skills/playwright-skill>                                                 |
-| Next → Start migration                   | `tanstack-start-migration`   | <https://github.com/FixMyBerlin/fixmyskills/tree/main/skills/tanstack-start-migration>                                         |
+- **Maps (react-map-gl):** `react-map-gl`
+- **Rust/WASM geo:** `rust-wasm-geo`
+- **React TS patterns, useEffect discipline:** `react-dev`
+- **TanStack Router (search, loaders, Query):** `tanstack-router-conventions` (refs: `params-search-ui-routes.md`, `router-search-serialization.md` for pretty URLs, `router-and-query.md`, `devtools.md`)
+- **TanStack Start (boundaries, SSR, server):** `tanstack-start-conventions` (ref: `app-structure.md` for folder layout)
+- **URL state with TanStack Router:** `tanstack-router-conventions` → `params-search-ui-routes.md`
+- **URL state in a Vite app without Router:** `nuqs`
+- **Client global state:** `zustand-state-management`
+- **Prisma schema naming, migrations:** `prisma`
+- **E2E / Playwright:** `playwright-skill`
 
 ## Runtime and build
 
-- **Runtime / package manager:** [Bun](https://bun.sh)
-- **Build:** latest Vite (8+)
-- **Bun security:** `minimumReleaseAge = 5` in `bunfig.toml` (432000 seconds)
-- **Lint / format:** oxlint and oxfmt with fix flags; Prettier-compatible defaults:
-  - class sorting, import sorting, `package.json` sorting
-  - `printWidth` 100, semicolons `asNeeded`, single quotes
+- **Runtime and package manager:** [Bun](https://bun.sh) ≥ 1.3.14, one exact version pinned in `.bun-version`, with the global store, `bun --bun` for Vite, and `.nvmrc` for Prisma and Playwright. Pinning, Docker and Netlify installs: [references/bun-install.md](references/bun-install.md).
+- **Build:** latest Vite.
+- **Lint and format:** oxlint and oxfmt with fix flags. Templates: [examples/oxfmt.config.mjs](examples/oxfmt.config.mjs), [examples/oxlint.config.mjs](examples/oxlint.config.mjs); setup and per-project tuning: [references/oxc-config.md](references/oxc-config.md). Key settings:
+  - class, import and `package.json` sorting
+  - `printWidth` 100, no semicolons, single quotes
   - `'typescript/switch-exhaustiveness-check': 'error'`
-  - React Compiler: native oxlint rule `'react/react-compiler': 'error'` on `**/*.tsx` (not `eslint-plugin-react-compiler`)
-  - Templates: [examples/oxfmt.config.mjs](examples/oxfmt.config.mjs), [examples/oxlint.config.mjs](examples/oxlint.config.mjs)
-  - Setup and per-project tuning: [references/oxc-config.md](references/oxc-config.md)
-- **Client browser target:** `browserslist` in `package.json` drives Vite client `build.target` and `eslint-plugin-compat` in oxlint — [references/browser-target.md](references/browser-target.md)
+  - React Compiler: oxlint `react` plugin + `'react/unsupported-syntax': 'error'`; in Vite `viteReact({ compiler: true })` + `oxc-transform-react`, not Babel
+- **Client browser target:** `browserslist` in `package.json` drives the Vite client `build.target` and `eslint-plugin-compat` in oxlint: [references/browser-target.md](references/browser-target.md).
 
 ## React and TypeScript
 
-- **UI:** React 19
-- **TypeScript (default):** `typescript@7.0.1-rc` (Go-native 7.x). Typecheck with `tsc --noEmit` via `bun run type-check`. The workspace `typescript` package provides both CLI and editor language service — do not add `@typescript/native-preview` or a separate `tsgo` binary for type-check.
-- **Editor/CLI alignment:** both SDK paths must resolve to the same `devDependencies.typescript` install:
-  - `typescript.tsdk` → `node_modules/typescript/lib`
-  - `typescript.native-preview.tsdk` → `node_modules/typescript` (package root)
-  - Misalignment makes IDE diagnostics disagree with `bun run type-check`.
-- **Scaffold (TS 7 RC):** `package.json` — `devDependencies.typescript` `7.0.1-rc`, script `"type-check": "tsc --noEmit"` (add `-p` when using split tsconfigs); `optionalDependencies` — `@typescript/typescript-darwin-arm64` and `@typescript/typescript-linux-x64` at the same version (extend for other CI/dev platforms). `bunfig.toml` — `minimumReleaseAgeExcludes = ["typescript", "@typescript/typescript-*"]`. Commit `.vscode/settings.json` (templates: [examples/vscode.settings.typescript.json.template](examples/vscode.settings.typescript.json.template)) and recommend `TypeScriptTeam.native-preview` in `.vscode/extensions.json` ([examples/vscode.extensions.json.template](examples/vscode.extensions.json.template)).
-- **Monorepos:** when TypeScript lives in a package subfolder, prefix both SDK paths to that package’s `node_modules` (e.g. `app/node_modules/typescript/lib` — [tilda-geo](https://github.com/FixMyBerlin/tilda-geo/blob/develop/.vscode/settings.json)).
-- **Cursor / VS Code:** install **TypeScript (Native Preview)** (`TypeScriptTeam.native-preview`). Copy [examples/vscode.settings.typescript.json.template](examples/vscode.settings.typescript.json.template) into `.vscode/settings.json` (merge with oxc keys from [references/oxc-config.md](references/oxc-config.md)).
-- **Cursor MCP (user-level):** `~/.cursor/mcp.json` only — [examples/mcp.json.template](examples/mcp.json.template). Postgres: [references/cursor-mcp.md](references/cursor-mcp.md). Browser exploration: [references/agent-browser-mcp.md](references/agent-browser-mcp.md). Never commit MCP config to a repo.
+- **UI:** React 19, React Compiler on (skill `react-dev`).
+- **TypeScript:** `typescript@^7` (the native port; [7.0 release](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/)). The workspace `typescript` package provides both `tsc` and the editor language service; add no separate compiler binary. Nightlies: `typescript@next`, not `@typescript/native-preview`. Add `typescript` only to repos with TS source.
+- **Scaffold:** in `package.json`, `devDependencies.typescript` `^7` and `"type-check": "tsc --noEmit"` (add `-p` with split tsconfigs). When CI runs on another platform than dev, pin `@typescript/typescript-darwin-arm64` and `@typescript/typescript-linux-x64` in `optionalDependencies` at the same version. `bunfig.toml`: [references/bun-install.md](references/bun-install.md).
+- **Editor (VS Code / Cursor):** commit `.vscode/settings.json` from [examples/vscode.settings.typescript.json.template](examples/vscode.settings.typescript.json.template) (merge with the oxc keys from [references/oxc-config.md](references/oxc-config.md)) and recommend the **TypeScript 7** extension (`TypeScriptTeam.native-preview`) via [examples/vscode.extensions.json.template](examples/vscode.extensions.json.template). `js/ts.tsdk.path` must point to the same `typescript` package root as `tsc` (not `lib/`); otherwise editor diagnostics disagree with `bun run type-check`. In a monorepo, prefix it with the package folder (`app/node_modules/typescript`, as in [tilda-geo](https://github.com/FixMyBerlin/tilda-geo/blob/develop/.vscode/settings.json)). Switch back with **Disable TypeScript 7 Language Server** when an editor plugin still needs TS 6 (Vue, Astro, Svelte, Angular templates).
+- **Verify:** the first two print 7.x, `type-check` passes, and the editor shows TypeScript 7 as enabled:
 
-**Verify:** `node -e "console.log(require('typescript/package.json').version)"`, `tsc --version`, and `bun run type-check` — all 7.x. After `bun install`, accept **Use Workspace Version** if prompted. Do not add `typescript` to repos that have no TS source (e.g. this skills monorepo).
+  ```bash
+  node -e "console.log(require('typescript/package.json').version)"
+  tsc --version
+  bun run type-check
+  ```
 
-- **React Compiler:** on by default — see skill `react-dev` for memoization and typing conventions
-- **GeoJSON:** `@types/geojson` for all GeoJSON payloads
-- **Dates / times:** `@date-fns/tz`
-- **Validation:** Zod 4
+- **GeoJSON:** `@types/geojson` for all GeoJSON payloads.
+- **Dates and times:** `@date-fns/tz`.
+- **Validation:** Zod 4.
 
 ### tsconfig templates
 
-Use **two profiles** — do not merge app and scripts into one config.
+Use two profiles; do not merge app and scripts into one config.
 
-| Profile                   | Template                                                         | Profile analogue                  |
+| Profile                   | Template                                                         | Analogue                          |
 | ------------------------- | ---------------------------------------------------------------- | --------------------------------- |
 | App (DOM, TanStack Start) | [examples/tsconfig.app.json](examples/tsconfig.app.json)         | total-typescript `bundler/dom`    |
 | Scripts (CLI, no DOM)     | [examples/tsconfig.scripts.json](examples/tsconfig.scripts.json) | total-typescript `bundler/no-dom` |
 
-Copy and adapt on scaffold. Adjust `paths` to project layout (`./src/*` vs `./*`). Add `allowJs: true` only when the repo still has `.js` files.
-
-**TanStack Start (app only):** `verbatimModuleSyntax: false` — type-only imports can become empty runtime imports and leak server code into client bundles. See header comments in `tsconfig.app.json`.
-
-**Never** install or `extends` `@total-typescript/tsconfig` — keep settings inlined with deviation comments.
-
-**Typecheck:**
+Type-check both:
 
 ```bash
 tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.scripts.json
 ```
 
-Single-config repos (e.g. one root `tsconfig.json` covering app + scripts) are acceptable; greenfield TanStack Start apps should prefer split configs.
+- Copy and adapt on scaffold: set `paths` to the layout (`./src/*` or `./*`); add `allowJs: true` only while the repo has `.js` files. An optional root `tsconfig.json` may reference both.
+- Never install or `extends` `@total-typescript/tsconfig`; keep the settings inline with comments on each deviation.
+- An existing single-config repo is fine. Greenfield TanStack Start apps use the split.
+- **TanStack Start (app only):** `verbatimModuleSyntax: false`; otherwise type-only imports can become empty runtime imports and leak server code into client bundles. See the header comments in `tsconfig.app.json`.
+- **Astro (single config):** keep `extends: astro/tsconfigs/strict`, set `types` to `["bun-types", "web"]`, and do not add `vite/client` (Astro's client types come from `.astro/types.d.ts`).
+- **ES2025:** keep `target` and `lib` in sync. New ES2025 runtime APIs are fine on server, Bun and scripts; on the client, use them deliberately ([references/browser-target.md](references/browser-target.md)).
 
-Optional root `tsconfig.json` with `"references"` to both child configs.
+When `compilerOptions.types` lists `bun-types` or `web`, install these as **direct** `devDependencies` (Knip and `globalStore` ignore transitive deps: [knip.md](references/knip.md), [bun-install.md](references/bun-install.md)):
 
-**ES2025:** `target` and `lib` stay in sync. `lib` adds typings only; new ES2025 **runtime** APIs in client bundles are not auto-polyfilled — use deliberately on the client; fine on server/Bun/scripts. Which browsers get that client bundle: [references/browser-target.md](references/browser-target.md).
+- `@types/bun`, pinned to the Bun floor (`1.3.14`)
+- `bun-types` (`^` that floor): `types` looks up the package name `bun-types`, so `@types/bun` alone is not enough
+- `@types/web` if the config lists `"web"`
 
-Component typing, Compiler, oxlint React rules, and useEffect discipline: skill `react-dev`. Map camera, clicks, and layers: skill `react-map-gl` (not `useEffect` + `map.on()`).
+The scripts profile needs both Bun packages too. Without them, `Glob` and `Bun.file()` are untyped and agents fall back to `node:fs`.
 
 ## Data and state
 
-| Need                                        | Choice                                                                                                                                                                                        |
-| ------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Server / async data                         | TanStack Query — no raw `useEffect` fetch; Suspense where the router supports it                                                                                                              |
-| Forms (non-trivial)                         | TanStack Form                                                                                                                                                                                 |
-| Routing                                     | TanStack Router / Start                                                                                                                                                                       |
-| Shareable URL state (TanStack apps)         | Route `validateSearch` (Zod) — see [params-search-ui-vs-api.md](https://github.com/FixMyBerlin/fixmyskills/blob/main/skills/tanstack-start-conventions/references/params-search-ui-vs-api.md) |
-| Shareable URL state (Next.js / shared libs) | nuqs — see skill `nuqs`                                                                                                                                                                       |
-| Global client state                         | Zustand (tkdodo patterns) — skill `zustand-state-management`                                                                                                                                  |
-| Local UI state                              | `useState`                                                                                                                                                                                    |
-
-Loader + Query integration: [router-and-query.md](https://github.com/FixMyBerlin/fixmyskills/blob/main/skills/tanstack-start-conventions/references/router-and-query.md).
+- **Server and async data:** TanStack Query, no raw `useEffect` fetch; Suspense where the router supports it. Loader + Query: skill `tanstack-router-conventions` → `router-and-query.md`.
+- **Non-trivial forms:** TanStack Form.
+- **Routing:** TanStack Router / Start.
+- **Shareable URL state with TanStack Router:** route `validateSearch` (Zod), never nuqs (skill `tanstack-router-conventions` → `params-search-ui-routes.md`).
+- **Shareable URL state in a Vite app without TanStack Router:** nuqs (skill `nuqs`).
+- **High-frequency URL updates:** [`@tanstack/react-pacer`](https://tanstack.com/pacer/latest).
+- **Global client state:** Zustand, tkdodo patterns (skill `zustand-state-management`).
+- **Local UI state:** `useState`.
+- **Prisma schema and migrations:** skill `prisma`.
 
 ## Styling and UI
 
 - **CSS:** Tailwind CSS, `@tailwindcss/forms`, `@tailwindcss/typography`
 - **Class merging:** `tailwind-merge` with `twJoin`, `twMerge`
 - **Fonts:** Fontsource imports
-- **Accessibility:** semantic HTML; keyboard-accessible map controls; do not rely on color alone
+- **Accessibility:** semantic HTML; keyboard-accessible map controls
 
 ## Maps and geo (JS)
 
-Stack choices only — map component patterns, layers, events, URL viewport: skill `react-map-gl`.
+Stack choices only. Map components, layers, events and URL viewport: skill `react-map-gl`.
 
-| Choice          | Default                                                                                                                                                                                                                  |
-| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Library         | `react-map-gl/maplibre` (not raw MapLibre in components)                                                                                                                                                                 |
-| Basemap         | [OpenFreeMap](https://openfreemap.org/); Maptiler if required                                                                                                                                                            |
-| Coordinates     | WGS84, `[lng, lat]` at API boundaries; validate with Zod                                                                                                                                                                 |
-| Turf            | `@turf/*` per-function imports — not `import * as turf`                                                                                                                                                                  |
-| Feature editing | [tilda-geo drawing](https://github.com/FixMyBerlin/tilda-geo/tree/develop/app/src/components/regionen/pageRegionSlug/Map/Calculator/drawing), [maplibre-gl-terradraw](https://github.com/watergis/maplibre-gl-terradraw) |
+- **Library:** `react-map-gl/maplibre`, not raw MapLibre in components.
+- **Basemap:** [OpenFreeMap](https://openfreemap.org/); Maptiler if required.
+- **Coordinates:** WGS84 at API boundaries, validated with Zod.
+- **Turf:** per-function `@turf/*` imports, not `import * as turf`.
+- **Feature editing:** [`@osm-editor-kit/react-map-gl-draw`](https://github.com/osm-editor-kit/react-map-gl-draw/tree/main/packages/react-map-gl-draw) (controlled `value` / `onChange`, styles as layer styles). Example: [tilda-geo drawing](https://github.com/FixMyBerlin/tilda-geo/tree/develop/app/src/components/regionen/pageRegionSlug/Map/Calculator/drawing). Alternative: [TerraDraw](https://github.com/JamesLMilner/terra-draw) with [maplibre-gl-terradraw](https://github.com/watergis/maplibre-gl-terradraw).
+- **Rust / WASM:** Turf vs WASM, crates, Vite wiring: skill `rust-wasm-geo`.
 
-## Rust / WASM geo
+## Tooling for agents
 
-Turf vs WASM, crates, Vite wiring: skill `rust-wasm-geo`.
+- **Claude Code MCP:** user scope only (`claude mcp add --scope user`, stored in `~/.claude.json`), template [examples/mcp.json.template](examples/mcp.json.template). Postgres: [references/postgres-mcp.md](references/postgres-mcp.md). No browser MCP.
+- **Browser exploration:** Claude Code uses its built-in browser (desktop app). Cursor and sessions without that pane use the `agent-browser` CLI (`brew install agent-browser`, then `agent-browser doctor`). It is also the tool for React tree and render profiling (`open --enable react-devtools`, `react tree`).
+- **Script-name rule:** on scaffold, copy [examples/package-json-scripts.md.template](examples/package-json-scripts.md.template) to `.claude/rules/package-json-scripts.md` ([references/package-json-scripts.md](references/package-json-scripts.md)).
 
 ## Dependency updates (Dependabot)
 
-- Weekly Monday 07:00 Europe/Berlin; **one open PR at a time** per ecosystem (`open-pull-requests-limit: 1`).
-- Template: [examples/dependabot.yml.template](examples/dependabot.yml.template)
-- Grouping, monorepo tuning, and ignores: [references/dependabot.md](references/dependabot.md)
-- **Reviewing and merging PRs:** skill `review-dependabot` (changelog triage, risk tiers, rebase merge)
+Template [examples/dependabot.yml.template](examples/dependabot.yml.template); schedule per project type and per-project tuning: [references/dependabot.md](references/dependabot.md). Reviewing and merging PRs: skill `review-dependabot`.
 
 ## CI (GitHub Actions)
 
-- PR dependency review: permissive `allow-licenses` (not deprecated `deny-licenses`) — template: [examples/ci.yml.template](examples/ci.yml.template)
+PR dependency review uses a permissive `allow-licenses` list (not the deprecated `deny-licenses`) that includes `AGPL-3.0` and `AGPL-3.0-or-later` for AGPL projects. Template: [examples/ci.yml.template](examples/ci.yml.template).
 
 ## Tests and quality
 
-| Need                            | Skill / tool             |
-| ------------------------------- | ------------------------ |
-| Unit / component tests          | Vitest (always)          |
-| Cross-route, map, or auth flows | `playwright-skill`       |
-| Pure logic / utils only         | Vitest — skip Playwright |
-
-## Quick decisions
-
-```mermaid
-flowchart TD
-  start[Tech decision] --> maps{Maps involved?}
-  maps -->|yes| reactMapGl[react-map-gl skill]
-  maps -->|no| data{Server or URL state?}
-  data -->|server| tanstackQuery[router-and-query.md]
-  data -->|URL TanStack| validateSearch[params-search-ui-vs-api.md]
-  data -->|URL Next/shared| nuqsSkill[nuqs skill]
-  data -->|client global| zustandSkill[zustand-state-management]
-  maps -->|slow geo compute| rustWasm[rust-wasm-geo skill]
-```
+- **Unit and component tests:** Vitest, always.
+- **Cross-route, map or auth flows:** skill `playwright-skill`. Pure logic and utils need no Playwright.
+- **Explicit deps and dead exports:** [knip.md](references/knip.md). Verify scripts: [package-json-scripts.md](references/package-json-scripts.md).

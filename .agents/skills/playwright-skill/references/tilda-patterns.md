@@ -1,35 +1,40 @@
-# TILDA Playwright patterns (reference)
+# tilda-geo Playwright patterns
 
-Canonical repo: **tilda-geo** `app/`. Trassenscout will align with these patterns when migrated to TanStack Start.
-
-## Scripts
-
-From `app/package.json` (typical):
-
-- `e2e` → `playwright test --project=chromium`
-- `e2e -- --ui` / `e2e -- --debug` → pass Playwright flags after `--`
-- `e2e -- tests/smoke` → run a subset of specs
+Paths are relative to tilda-geo `app/`.
 
 ## Environment
 
-| File              | Purpose                                                     |
-| ----------------- | ----------------------------------------------------------- |
-| Repo `.env`       | `VITE_PLAYWRIGHT_ENABLED=true`, DB, app config              |
-| `app/.env.test`   | `TEST_OSM_USERNAME`, `TEST_OSM_PASSWORD` (OAuth setup only) |
-| `RUN_OAUTH_E2E=1` | Gate real OSM login in `auth-setup.spec.ts`                 |
+- Repo `.env`: `VITE_PLAYWRIGHT_ENABLED=true`, database, app config. Vitest reads it too.
+- `app/.env.test`: `TEST_OSM_USERNAME`, `TEST_OSM_PASSWORD`. Playwright only; used by the OAuth setup.
+- `RUN_OAUTH_E2E=1`: turns on the real OSM login in `auth-setup.spec.ts` and `regions.spec.ts`.
+
+## Specs
+
+- `tests/smoke/public-routes.spec.ts`
+- `tests/smoke/trailing-slash-redirect.spec.ts`
+- `tests/smoke/region-before-load.spec.ts`
+- `tests/pages/admin.stubbed-auth.spec.ts`: stubbed admin and role auth.
+- `tests/pages/regions.spec.ts`: regions and map with real OAuth (`RUN_OAUTH_E2E=1`).
+- `tests/pages/docs-region-downloads.spec.ts`
+- `tests/pages/contact-profile-modal.spec.ts`
 
 ## Stubbed session flow
 
-1. `createStubbedAdminSession(page, baseURL, { identityKey: route })` creates Prisma user + signed cookies.
+1. `createStubbedAdminSession` or `createStubbedUserSession(page, baseURL, { identityKey })`.
 2. `collectConsoleErrors` / `collectServerErrors` before `goto`.
-3. Assert `main` visible and no blocking errors.
-4. `cleanupStubbedSessionData('ADMIN', identityKey)` in route-scoped `afterEach`.
+3. Assert `main` is visible and no blocking error occurred.
+4. `cleanupStubbedSessionData('ADMIN' | 'USER', identityKey)` in the route's own `afterEach`.
 
 ## Map
 
-1. App: `firePlaywrightMapLoadedEvent()` on map load when `VITE_PLAYWRIGHT_ENABLED`.
-2. Test: `waitForMapLoad(page)` listens for `mapLoaded` or falls back to `.maplibregl-canvas`.
+1. `waitForMapLoad(page)` waits for the `mapLoaded` event, else for `.maplibregl-canvas`.
+2. Optional: `getMapLayerIds(page)` reads `window.__mainMap.getStyle().layers` to assert layer order.
+3. Optional: `verifyMapRendered(page)`, then `verifyMapNetworkRequests(page)` for tile and API requests (see `regions.spec.ts`).
 
-## Smoke route list
+## Route fixtures
 
-`tests/fixtures/routes.ts` — `PUBLIC_SMOKE_ROUTES`, `ADMIN_ROUTES`, `ADMIN_REDIRECT_SMOKE_ROUTE`.
+`tests/fixtures/routes.ts` exports:
+
+- `PUBLIC_SMOKE_ROUTES`: unauthenticated smoke list, including a docs topic with `?r=`, the OAuth error page and preview routes.
+- `ADMIN_ROUTES`, `ADMIN_REDIRECT_SMOKE_ROUTE`.
+- `TEST_REGION_URL`, `TEST_REGION_URL_WITH_CONFIG`: map-heavy region URLs.
