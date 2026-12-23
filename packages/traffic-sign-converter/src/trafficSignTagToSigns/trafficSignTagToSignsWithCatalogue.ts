@@ -8,7 +8,10 @@ import { getSignBySignIdAndCheckValue } from '../utils/getSignBySignIdAndCheckVa
 import { transformToSignState } from '../utils/transformToSignState.js'
 import { removeCountryPrefix } from './utils/removeCountryPrefix.js'
 import { removeKeys } from './utils/removeKeys.js'
-import { splitIntoSignValueParts } from './utils/splitIntoSignValueParts.js'
+import {
+  splitIntoSignValuePartsWithSeparator,
+  type SignValuePart,
+} from './utils/splitIntoSignValueParts.js'
 import { splitSignIdSignValue } from './utils/splitSignIdSignValue.js'
 
 type CatalogueLookup = {
@@ -66,11 +69,12 @@ export const trafficSignTagToSignsWithCatalogue = (
   const { signsMap, redirects, dashValueSignIds } = getCatalogueLookup(countryPrefix, catalogue)
 
   // PART 1: Cleanup
-  let cleaned = input
-  cleaned = removeKeys(cleaned)
-  cleaned = removeCountryPrefix(cleaned, countryPrefix)
-
-  const workingValueParts = splitIntoSignValueParts(cleaned)
+  const workingValueParts = splitIntoSignValuePartsWithSeparator(removeKeys(input))
+    .map(({ value, separator }) => ({
+      value: removeCountryPrefix(value, countryPrefix),
+      separator,
+    }))
+    .filter(({ value }) => Boolean(value))
 
   // PART 2: Normalize values
   // We rename our osmValueParts based on redirects (sign-specific + general)
@@ -78,8 +82,13 @@ export const trafficSignTagToSignsWithCatalogue = (
 
   // Each part keeps the sign it was redirected to. `signsMap` and its signs are never changed:
   // the same sign can appear several times with different custom values.
-  type WorkingPart = { osmValuePart: string; sign?: SignStateType; alternativeKey?: string }
-  const workingParts = workingValueParts.filter(Boolean).map((osmValuePart): WorkingPart => {
+  type WorkingPart = {
+    osmValuePart: string
+    separator: SignValuePart['separator']
+    sign?: SignStateType
+    alternativeKey?: string
+  }
+  const workingParts = workingValueParts.map(({ value: osmValuePart, separator }): WorkingPart => {
     const alternativeValuePart =
       redirects.get(osmValuePart.toLowerCase()) ??
       (signsMap.has(osmValuePart) ? undefined : dashValueRedirect(dashValueSignIds, osmValuePart))
@@ -94,16 +103,21 @@ export const trafficSignTagToSignsWithCatalogue = (
       }
 
       if (data) {
-        return { osmValuePart: alternativeValuePart, sign: data, alternativeKey: osmValuePart }
+        return {
+          osmValuePart: alternativeValuePart,
+          separator,
+          sign: data,
+          alternativeKey: osmValuePart,
+        }
       }
 
       // Special case:
       // If `alternativeValuePart` is a `namedTrafficSignValues`, then overwrite
       if (namedTrafficSignValues.includes(alternativeValuePart)) {
-        return { osmValuePart: alternativeValuePart }
+        return { osmValuePart: alternativeValuePart, separator }
       }
     }
-    return { osmValuePart }
+    return { osmValuePart, separator }
   })
 
   // PART 3: Return the signs
@@ -111,7 +125,7 @@ export const trafficSignTagToSignsWithCatalogue = (
   // - Apply custom values and redirects per part, on a copy of the sign
   // - Replace unrecognized signs
   const signs: SignStateType[] = workingParts.map(
-    ({ osmValuePart, sign: redirectedSign, alternativeKey }) => {
+    ({ osmValuePart, separator, sign: redirectedSign, alternativeKey }, index) => {
       // The lookup has to happen just based on `signId` so custom values don't prevent the match
       const { signId, signValue } = splitSignIdSignValue(osmValuePart)
       const directMatch = signsMap.get(osmValuePart)
@@ -146,8 +160,8 @@ export const trafficSignTagToSignsWithCatalogue = (
         signValue: osmValuePart,
         signId: null,
         descriptiveName: osmValuePart,
-        // When the initial string (`cleaned`) includes our unkown values when split by the `traffic_sign` separator (`;`) then it is this, all else is a modifier sign (we pick a `exception_modifier`); which would include `traffic_sign=foobar` as modifier.
-        kind: cleaned.split(';').includes(osmValuePart) ? 'traffic_sign' : 'exception_modifier',
+        // The separator is all we know about an unknown sign: `,` adds a modifier sign (we pick `exception_modifier`), `;` and the start of the value begin a new main sign.
+        kind: index > 0 && separator === ',' ? 'exception_modifier' : 'traffic_sign',
         svgName: null,
       }
       return unkownSign

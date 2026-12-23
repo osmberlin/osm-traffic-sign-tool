@@ -417,3 +417,27 @@ describe('trafficSignTagToSigns() same sign repeated', () => {
     )
   })
 })
+
+describe('trafficSignTagToSigns() unknown signs', () => {
+  test.each([
+    ['DE:237;foo', 'traffic_sign'],
+    ['DE:237;foo,1022-10', 'traffic_sign'],
+    ['DE:237; foo', 'traffic_sign'],
+    ['DE:237;DE:foo', 'traffic_sign'],
+    ['DE:237;no', 'traffic_sign'],
+    ['DE:237,foo', 'exception_modifier'],
+    ['DE:237, foo;239', 'exception_modifier'],
+  ])('the separator decides the kind in %s', (input, kind) => {
+    expect(trafficSignTagToSigns(input, 'DE')[1]).toMatchObject({ recognized: false, kind })
+  })
+
+  test('free text keeps its content', () => {
+    const signs = trafficSignTagToSigns('DE:437[Straße am Ende: 5]', 'DE')
+    expect(signs[0]?.signValue).toBe('Straße am Ende: 5')
+  })
+
+  test('every AU sign with `traffic_sign` in its id is recognized', () => {
+    const [sign] = trafficSignTagToSigns('AU:Australian_traffic_signal', 'AU')
+    expect(sign?.recognized).toBe(true)
+  })
+})

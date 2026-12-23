@@ -35,9 +35,17 @@ describe('removeCountryPrefix()', () => {
     expect(result).toMatch('111,1234-56;222')
   })
 
-  test('Tagging Error with multiple countryPrefix"', () => {
-    const result = removeCountryPrefix('DE:111,DE:1234-56;DE:222', countryPrefix)
-    expect(result).toMatch('111,1234-56;222')
+  test('Repeated prefix and mixed case', () => {
+    expect(removeCountryPrefix('DE:DE:274.1[30]', countryPrefix)).toBe('274.1[30]')
+    expect(removeCountryPrefix('De:239', countryPrefix)).toBe('239')
+    expect(removeCountryPrefix('DE: 239', countryPrefix)).toBe('239')
+  })
+
+  test('Keeps text that only looks like a prefix', () => {
+    expect(removeCountryPrefix('DE:437[Straße am Ende: 5]', countryPrefix)).toBe(
+      '437[Straße am Ende: 5]',
+    )
+    expect(removeCountryPrefix('"Gemeinde: frei"', countryPrefix)).toBe('"Gemeinde: frei"')
   })
 })
 

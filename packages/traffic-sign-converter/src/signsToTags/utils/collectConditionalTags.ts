@@ -3,6 +3,24 @@ import { type SignStateType } from '../../data-definitions/TrafficSignDataTypes.
 import { isOpeningHoursValuePromptFormat } from '../../data-definitions/valuePromptFormats.js'
 import { normalizeConditionalTimeRestriction } from '../../utils/normalizeTimeRestriction.js'
 import { getRecommendations } from './getRecommendations.js'
+import { signValueForTags } from './signValueForTags.js'
+
+/**
+ * The condition of a modifier sign. A custom value only replaces the number of a static condition:
+ * `1053-33[12]` is `maxweightrating>12`, not `12`, and `1010-51[5]` stays `hgv`.
+ */
+const conditionFromModifier = (
+  sign: SignStateType,
+  modifierValue: string | undefined,
+  modifierValueFromValuePrompt: boolean | undefined,
+) => {
+  const signValue = signValueForTags(sign)
+  if (!signValue) return modifierValue ?? ''
+  if (!modifierValue || modifierValueFromValuePrompt) return signValue
+
+  const number = /\d+(?:[.,]\d+)?/.exec(signValue)?.[0].replace(',', '.')
+  return number ? modifierValue.replace(/([<>=])\d+(?:\.\d+)?$/, `$1${number}`) : modifierValue
+}
 
 export const collectConditionalTags = (signs: SignStateType[], geometry: GeometryType) => {
   const mergedConditionalTags: Map<string, { key: string; value: string }> = new Map()
@@ -20,7 +38,7 @@ export const collectConditionalTags = (signs: SignStateType[], geometry: Geometr
       for (const conditionalTag of recs.conditionalTags) {
         mergedConditionalTags.set(conditionalTag.key, {
           key: conditionalTag.key,
-          value: sign.signValue === undefined ? conditionalTag.value : String(sign.signValue),
+          value: signValueForTags(sign) || conditionalTag.value,
         })
       }
     } else {
@@ -33,7 +51,8 @@ export const collectConditionalTags = (signs: SignStateType[], geometry: Geometr
         for (const conditionalTag of recs.accessTags) {
           mergedConditionalTags.set(conditionalTag.key, {
             key: conditionalTag.key,
-            value: sign.signValue === undefined ? conditionalTag.value : String(sign.signValue),
+            // Access values like `no` are not the number on the sign
+            value: conditionalTag.value,
           })
         }
       }
@@ -52,7 +71,11 @@ export const collectConditionalTags = (signs: SignStateType[], geometry: Geometr
 
     if (applyModfier) {
       if (sign.kind === 'condition_modifier') {
-        const modifierRawValue = String(sign.signValue ?? recs.modifierValue)
+        const modifierRawValue = conditionFromModifier(
+          sign,
+          recs.modifierValue,
+          recs.modifierValueFromValuePrompt,
+        )
         const modifierValue = isOpeningHoursValuePromptFormat(sign.valuePrompt?.format ?? '')
           ? normalizeConditionalTimeRestriction(modifierRawValue)
           : modifierRawValue
@@ -69,7 +92,12 @@ export const collectConditionalTags = (signs: SignStateType[], geometry: Geometr
 
         for (const [_, mergedTag] of mergedConditionalTags) {
           const key = `${mergedTag.key}:conditional`
-          const value = `none @ (${sign.signValue || recs.modifierValue})`
+          const condition = conditionFromModifier(
+            sign,
+            recs.modifierValue,
+            recs.modifierValueFromValuePrompt,
+          )
+          const value = `none @ (${condition})`
           additionalTags.set(key, { key, value })
         }
 

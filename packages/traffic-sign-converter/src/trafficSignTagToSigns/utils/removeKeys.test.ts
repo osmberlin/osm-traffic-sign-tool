@@ -32,6 +32,10 @@ describe('removeKeys()', () => {
     expect(result === 'foo').toBeTruthy()
   })
 
+  test('Value that contains traffic_sign', () => {
+    expect(removeKeys('Australian_traffic_signal')).toBe('Australian_traffic_signal')
+  })
+
   test('Just value with =', () => {
     const result = removeKeys('some value with = sign')
     expect(result === 'some value with = sign').toBeTruthy()

@@ -1,7 +1,17 @@
 import opening_hours from 'opening_hours'
 
+/**
+ * `6-18:15` → `6:00-18:15`. The plate format drops `:00`, but opening_hours reads no range with minutes
+ * on one side only.
+ */
+const expandMixedTimeRanges = (value: string) => {
+  return value
+    .replace(/(?<![\d:.])(\d{1,2})(\s*-\s*\d{1,2}:\d{2})(?!\d)/g, '$1:00$2')
+    .replace(/(?<!\d)(\d{1,2}:\d{2}\s*-\s*\d{1,2})(?![\d:.])/g, '$1:00')
+}
+
 const cleanWithOpeningHours = (value: string) => {
-  const trimmed = value.trim()
+  const trimmed = expandMixedTimeRanges(value.trim())
   if (!trimmed) return null
 
   try {

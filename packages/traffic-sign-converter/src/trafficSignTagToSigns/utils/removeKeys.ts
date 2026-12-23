@@ -4,6 +4,8 @@
  */
 export const removeKeys = (input: string) => {
   const split = input.split('=')
+  // Without a "=" there is no key: `Australian_traffic_signal` is a value
+  if (split.length === 1) return input
 
   const likelyTag = split[0]
 

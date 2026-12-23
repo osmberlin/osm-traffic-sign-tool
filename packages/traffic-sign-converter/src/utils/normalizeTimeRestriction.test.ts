@@ -26,7 +26,13 @@ describe('normalizeTimeRestriction', () => {
     })
 
     test('returns input unchanged when opening_hours parsing fails', () => {
-      expect(normalizePlateTimeRestriction('Su 6-22:00')).toBe('Su 6-22:00')
+      expect(normalizePlateTimeRestriction('Su foo-22:00')).toBe('Su foo-22:00')
+    })
+
+    test('reads back its own output with minutes on one side', () => {
+      const plate = normalizePlateTimeRestriction('06:00-18:15')
+      expect(plate).toBe('6-18:15')
+      expect(normalizePlateTimeRestriction(plate)).toBe(plate)
     })
   })
 
@@ -50,7 +56,16 @@ describe('normalizeTimeRestriction', () => {
     })
 
     test('returns input unchanged when opening_hours parsing fails', () => {
-      expect(normalizeConditionalTimeRestriction('Su 6-22:00')).toBe('Su 6-22:00')
+      expect(normalizeConditionalTimeRestriction('Su foo-22:00')).toBe('Su foo-22:00')
+    })
+
+    test.each([
+      ['6-18:15', '06:00-18:15'],
+      ['8:30-9', '08:30-09:00'],
+      ['Mo-Sa 8:30-9,16-18:30', 'Mo-Sa 08:30-09:00,16:00-18:30'],
+      ['Su 6-22:00', 'Su 06:00-22:00'],
+    ])('expands a range with minutes on one side: %s', (input, output) => {
+      expect(normalizeConditionalTimeRestriction(input)).toBe(output)
     })
   })
 

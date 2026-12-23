@@ -470,7 +470,9 @@ export const validateTrafficSignValueWithCatalogue = (
         '',
       )
       // Do not add the catalogue's example value to a sign written without one: `1004-30` ↛ `1004-30[100]`
-      const addsDefaultValue = !part.core.includes('[') && normalized.startsWith(`${part.core}[`)
+      const coreWithoutValue = part.core.replace(/\[\s*\]$/, '')
+      const addsDefaultValue =
+        !coreWithoutValue.includes('[') && normalized.startsWith(`${coreWithoutValue}[`)
       if (normalized !== part.core && !addsDefaultValue) {
         add(sign.matchdByAlternativeKey ? 'alternative_value' : 'value_format', {
           start: part.coreStart,

@@ -79,6 +79,15 @@ export const signsToTags = (
     // Handle Conditional Tags
     const conditionalTag = collectConditionalTags(signGroup, geometry)
     conditionalTag.forEach((tag) => {
+      // Conditions of several sign groups are one list: `30 @ (22:00-06:00); 50 @ (06:00-22:00)`
+      const previous = tagMap.get(tag.key)
+      const isList = tag.key.endsWith(':conditional') && typeof previous === 'string' && previous
+      if (isList) {
+        // Conditions can contain `;` themselves (`Mo-Sa;PH off`), but only entries are separated by `; `
+        const isListed = `; ${previous}; `.includes(`; ${tag.value}; `)
+        tagMap.set(tag.key, isListed ? previous : `${previous}; ${tag.value}`)
+        return
+      }
       tagMap.set(tag.key, tag.value)
     })
 

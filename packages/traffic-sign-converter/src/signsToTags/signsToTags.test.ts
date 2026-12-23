@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'vitest'
 import { countryDefinitions } from '../data-definitions/countryDefinitions.js'
 import type { SignStateType } from '../data-definitions/TrafficSignDataTypes.js'
+import { trafficSignTagToSigns } from '../trafficSignTagToSigns/trafficSignTagToSigns.js'
 import { combineSignIdSignValue } from '../utils/combineSignIdSignValue.js'
 import { signsStateByDescriptiveName } from '../utils/signsByDescriptiveName.js'
 import { signsToOptionalTagsBySign } from './signsToOptionalTags.js'
@@ -271,5 +272,63 @@ describe('signsToTags()', () => {
         ]),
       )
     })
+  })
+})
+
+describe('signsToTags() from a traffic_sign value', () => {
+  const tags = (value: string) => {
+    const result = signsToTags(trafficSignTagToSigns(value, 'DE'), 'DE', 'way')
+    return Object.fromEntries(result)
+  }
+
+  test.each(['DE:260,1026-32,1020-30', 'DE:260,1020-30,1026-32'])(
+    'exceptions do not depend on their order: %s',
+    (value) => {
+      expect(tags(value)).toMatchObject({ motor_vehicle: 'destination', bus: 'yes' })
+    },
+  )
+
+  test('does not repeat an exception', () => {
+    expect(tags('DE:250,1020-12,1020-30').vehicle).toBe('destination')
+  })
+
+  test('an unknown sign after `;` does not change the sign before', () => {
+    const value = 'DE:260,1020-30;9999,1020-30'
+    const { highway: _, ...rest } = tags(value)
+    expect(rest).toEqual({ motor_vehicle: 'destination', traffic_sign: value })
+  })
+
+  test.each([
+    ['DE:253,1053-33', 'no @ (maxweightrating>7.5)'],
+    ['DE:253,1053-33[7.5]', 'no @ (maxweightrating>7.5)'],
+    ['DE:253,1053-33[12]', 'no @ (maxweightrating>12)'],
+    ['DE:253,1053-33[2,8]', 'no @ (maxweightrating>2.8)'],
+    ['DE:253,1053-33[foo]', 'no @ (maxweightrating>7.5)'],
+    ['DE:253,1053-33[ab 12 t]', 'no @ (maxweightrating>12)'],
+    ['DE:253[3.5],1040-30[6-18]', 'no @ (06:00-18:00)'],
+  ])('keeps the condition of the modifier: %s', (value, conditional) => {
+    expect(tags(value)['hgv:conditional']).toBe(conditional)
+  })
+
+  test('collects the conditions of several sign groups', () => {
+    expect(tags('DE:274-30,1040-30[22-6];274-50,1040-30[6-22]')['maxspeed:conditional']).toBe(
+      '30 @ (22:00-06:00); 50 @ (06:00-22:00)',
+    )
+  })
+
+  test('lists a condition once when several sign groups repeat it', () => {
+    const signs = trafficSignTagToSigns('DE:274-30,1010-51;274-30,1010-57;274-30,1010-51', 'DE')
+    expect(signsToTags(signs, 'DE', 'way').get('maxspeed:conditional')).toBe(
+      '30 @ (hgv); 30 @ (bus)',
+    )
+  })
+
+  test.each([
+    ['DE:262[7,5]', 'maxweight', '7.5'],
+    ['DE:108[10%]', 'incline', '-10%'],
+    ['DE:108[-12]', 'incline', '-12%'],
+    ['DE:110[8]', 'incline', '8%'],
+  ])('writes a valid number: %s', (value, key, expected) => {
+    expect(tags(value)[key]).toBe(expected)
   })
 })

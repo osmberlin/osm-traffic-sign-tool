@@ -1,6 +1,7 @@
 import type { GeometryType } from '../../data-definitions/geometryTypes.js'
 import { type SignStateType } from '../../data-definitions/TrafficSignDataTypes.js'
 import { getRecommendations } from './getRecommendations.js'
+import { fillValueTemplate, signValueForTags } from './signValueForTags.js'
 
 export const collectUniqueTags = (signs: SignStateType[], geometry: GeometryType) => {
   const mergedUniqueTags: Map<string, { key: string; value: string }> = new Map()
@@ -16,7 +17,10 @@ export const collectUniqueTags = (signs: SignStateType[], geometry: GeometryType
         const value =
           'value' in uniqueTag
             ? uniqueTag.value
-            : template.replace('$', String(sign.signValue) || sign.valuePrompt?.defaultValue || '')
+            : fillValueTemplate(
+                template,
+                signValueForTags(sign) || sign.valuePrompt?.defaultValue || '',
+              )
 
         if (!value) {
           console.warn('ERROR', Boolean(value), 'should never be empty')
