@@ -1,11 +1,10 @@
 import type { CountryPrefixType } from '../data-definitions/countryDefinitions.js'
 import { namedTrafficSignValues } from '../data-definitions/namedTrafficSignValues.js'
 import type { SignStateType, SignType } from '../data-definitions/TrafficSignDataTypes.js'
-import { buildRedirectMap } from '../utils/buildRedirectMap.js'
 import { combineSignIdSignValue } from '../utils/combineSignIdSignValue.js'
 import { createSvgImportname } from '../utils/createSvgImportname.js'
+import { getCatalogueLookup } from '../utils/getCatalogueLookup.js'
 import { getSignBySignIdAndCheckValue } from '../utils/getSignBySignIdAndCheckValue.js'
-import { transformToSignState } from '../utils/transformToSignState.js'
 import { removeCountryPrefix } from './utils/removeCountryPrefix.js'
 import { removeKeys } from './utils/removeKeys.js'
 import {
@@ -13,41 +12,6 @@ import {
   type SignValuePart,
 } from './utils/splitIntoSignValueParts.js'
 import { splitSignIdSignValue } from './utils/splitSignIdSignValue.js'
-
-type CatalogueLookup = {
-  signsMap: Map<string, SignStateType>
-  /** Lowercase `from` → `to`, sign-specific and general redirects */
-  redirects: Map<string, string>
-  dashValueSignIds: Set<string>
-}
-
-// Cache per catalogue (and country, which names the SVGs) to avoid rebuilding on every call
-const lookupCache = new WeakMap<readonly SignType[], Map<CountryPrefixType, CatalogueLookup>>()
-
-const getCatalogueLookup = (countryPrefix: CountryPrefixType, catalogue: readonly SignType[]) => {
-  let byCountry = lookupCache.get(catalogue)
-  if (!byCountry) {
-    byCountry = new Map()
-    lookupCache.set(catalogue, byCountry)
-  }
-  let lookup = byCountry.get(countryPrefix)
-  if (!lookup) {
-    const signsMap = new Map<string, SignStateType>()
-    for (const sign of catalogue) {
-      signsMap.set(sign.osmValuePart, transformToSignState(countryPrefix, sign))
-    }
-    const redirects = new Map<string, string>()
-    for (const [from, to] of buildRedirectMap([...catalogue])) {
-      redirects.set(from.toLowerCase(), to)
-    }
-    const dashValueSignIds = new Set(
-      catalogue.filter((sign) => sign.redirectDashValues).map((sign) => sign.signId),
-    )
-    lookup = { signsMap, redirects, dashValueSignIds }
-    byCountry.set(countryPrefix, lookup)
-  }
-  return lookup
-}
 
 /** `262-7.5` → `262[7.5]` for signs with `redirectDashValues` */
 const dashValueRedirect = (dashValueSignIds: Set<string>, osmValuePart: string) => {

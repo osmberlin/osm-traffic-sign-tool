@@ -1,5 +1,8 @@
-import type { CountryPrefixType } from '../data-definitions/countryDefinitions.js'
-import { getSignsMap } from './getSignsMap.js'
+import {
+  countryDefinitions,
+  type CountryPrefixType,
+} from '../data-definitions/countryDefinitions.js'
+import { getCatalogueLookup } from './getCatalogueLookup.js'
 
 /**
  * @description Returns all alternative keys that redirect to the given sign
@@ -13,7 +16,7 @@ export const getRedirectsForSign = (
 ) => {
   if (!countryPrefix) return []
 
-  const signsMap = getSignsMap(countryPrefix)
+  const { signsMap } = getCatalogueLookup(countryPrefix, countryDefinitions[countryPrefix])
   const sign = signsMap.get(osmValuePart)
 
   if (!sign || !sign.redirects) return []

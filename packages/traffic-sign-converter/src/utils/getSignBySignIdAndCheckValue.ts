@@ -1,8 +1,7 @@
-import type { SignType } from '../data-definitions/TrafficSignDataTypes.js'
-import type { getSignsMap } from './getSignsMap.js'
+import type { SignStateType, SignType } from '../data-definitions/TrafficSignDataTypes.js'
 
 export const getSignBySignIdAndCheckValue = (
-  map: ReturnType<typeof getSignsMap>,
+  map: Map<string, SignStateType>,
   signId: SignType['signId'],
   signValue: SignType['signValue'],
 ) => {

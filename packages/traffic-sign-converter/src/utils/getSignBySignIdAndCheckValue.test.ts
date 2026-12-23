@@ -1,9 +1,10 @@
 import { describe, expect, test } from 'vitest'
+import { countryDefinitions } from '../data-definitions/countryDefinitions.js'
+import { getCatalogueLookup } from './getCatalogueLookup.js'
 import { getSignBySignIdAndCheckValue } from './getSignBySignIdAndCheckValue.js'
-import { getSignsMap } from './getSignsMap.js'
 
 describe('getSignBySignIdAndCheckValue()', () => {
-  const signsMap = getSignsMap('DE')
+  const { signsMap } = getCatalogueLookup('DE', countryDefinitions.DE)
 
   test('Pick the one of one', () => {
     const sign = getSignBySignIdAndCheckValue(signsMap, '237', undefined)

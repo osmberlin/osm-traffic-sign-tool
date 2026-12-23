@@ -1,29 +1,30 @@
 import type { CountryPrefixType } from './data-definitions/countryDefinitions.js'
 import {
-  SvgLoadersAT,
-  SvgLoadersAU,
-  SvgLoadersBE,
-  SvgLoadersBR,
-  SvgLoadersCA,
-  SvgLoadersDE,
-  SvgLoadersFR,
-  SvgLoadersIT,
-  SvgLoadersPL,
+  SvgDimensionsAT,
+  SvgDimensionsAU,
+  SvgDimensionsBE,
+  SvgDimensionsBR,
+  SvgDimensionsCA,
+  SvgDimensionsDE,
+  SvgDimensionsFR,
+  SvgDimensionsIT,
+  SvgDimensionsPL,
 } from './data-svgs/index.js'
 import { isSignImageMissing } from './signImage.js'
 import { svgNameOfSign, type SignWithImage } from './utils/svgNameOfSign.js'
 import { svgNameOfString } from './utils/svgNameOfString.js'
 
-const svgLoaderMaps = {
-  AT: SvgLoadersAT,
-  AU: SvgLoadersAU,
-  BE: SvgLoadersBE,
-  BR: SvgLoadersBR,
-  CA: SvgLoadersCA,
-  DE: SvgLoadersDE,
-  FR: SvgLoadersFR,
-  IT: SvgLoadersIT,
-  PL: SvgLoadersPL,
+// The dimensions have the same keys as the loaders, but do not pull one chunk per SVG into a bundle
+const svgDimensionMaps = {
+  AT: SvgDimensionsAT,
+  AU: SvgDimensionsAU,
+  BE: SvgDimensionsBE,
+  BR: SvgDimensionsBR,
+  CA: SvgDimensionsCA,
+  DE: SvgDimensionsDE,
+  FR: SvgDimensionsFR,
+  IT: SvgDimensionsIT,
+  PL: SvgDimensionsPL,
 } satisfies Record<CountryPrefixType, Record<string, unknown>>
 
 /** Wiki SVG file is known absent (`image: 'missing'` in catalogue). */
@@ -43,10 +44,10 @@ export const hasBundledSvg = (
     typeof signOrOsmValuePart === 'string'
       ? svgNameOfString(countryPrefix, signOrOsmValuePart)
       : svgNameOfSign(countryPrefix, signOrOsmValuePart)
-  return svgName !== undefined && Object.hasOwn(svgLoaderMaps[countryPrefix], svgName)
+  return svgName !== undefined && Object.hasOwn(svgDimensionMaps[countryPrefix], svgName)
 }
 
-/** No bundled SVG in the tool (missing loader), regardless of wiki flag. */
+/** No bundled SVG in the tool (missing file), regardless of wiki flag. */
 export const isSignSvgUnavailable = (
   countryPrefix: CountryPrefixType,
   sign: SignWithImage,
