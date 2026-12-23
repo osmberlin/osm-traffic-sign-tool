@@ -94,6 +94,9 @@ export const createTrafficSignField = (
     return Array.isArray(value) ? undefined : value
   }
 
+  /** Several features with differing values: editing would overwrite all of them */
+  const hasMultipleValues = () => Array.isArray(_tags[field.key])
+
   const translate = (key: string, fallback: string, replacements: Record<string, string> = {}) =>
     t(key, { default: fallback, ...replacements }).replace(
       /\{(\w+)\}/g,
@@ -111,7 +114,7 @@ export const createTrafficSignField = (
   }
 
   const dispatchTagChange = (signs: SignStateType[]) => {
-    if (!_converter) return
+    if (!_converter || hasMultipleValues()) return
     _signs = signs
     renderSignRows()
     renderToolLink()
@@ -441,6 +444,8 @@ export const createTrafficSignField = (
       .on('blur', function (event: Event, d: unknown) {
         const rowData = d as SignRowData
         const input = event.target as HTMLInputElement
+        // Every edit schedules an update; without a pending one there is nothing to write
+        if (!_signValueUpdateTimers.has(rowData.index)) return
         cancelPendingSignValueUpdate(rowData.index)
         updateSignValue(rowData.index, input.value)
       })
@@ -491,22 +496,30 @@ export const createTrafficSignField = (
 
     const emptyHint = _list
       .selectAll('.traffic-sign-empty')
-      .data(_signs.length === 0 ? [0] : []) as unknown as D3Selection
+      .data(_signs.length === 0 || hasMultipleValues() ? [0] : []) as unknown as D3Selection
     emptyHint.exit().remove()
+    const value = _tags[field.key]
     ;(emptyHint.enter() as D3Selection)
       .append('li')
       .attr('class', 'traffic-sign-empty')
+      .merge(emptyHint)
+      .attr('title', Array.isArray(value) ? value.filter(Boolean).join('\n') : null)
       .text(
-        translate(
-          'traffic_sign_field.empty',
-          'No signs yet. Search below by name or sign ID to add one.',
-        ),
+        hasMultipleValues()
+          ? translate(
+              'traffic_sign_field.multiple_values',
+              'Multiple values. Select a single feature to edit its signs.',
+            )
+          : translate(
+              'traffic_sign_field.empty',
+              'No signs yet. Search below by name or sign ID to add one.',
+            ),
       )
+    _input.property('disabled', hasMultipleValues())
 
-    const rows = _list.selectAll<HTMLElement, SignRowData>('.traffic-sign-row').data(
-      _signs.map((sign, index) => ({ index, sign })),
-      getRowKey,
-    )
+    const rows = _list
+      .selectAll<HTMLElement, SignRowData>('.traffic-sign-row')
+      .data(hasMultipleValues() ? [] : _signs.map((sign, index) => ({ index, sign })), getRowKey)
 
     rows.exit().remove()
 

@@ -91,7 +91,7 @@ A complete integration is in the iD fork: [`modules/ui/fields/traffic_sign.ts`](
 
 ### Texts
 
-The field calls `t()` with keys below `traffic_sign_field.*` (`add_sign`, `drag`, `empty`, `no_sign`, `no_sign_description`, `open_tool`, `order_hint`, `unknown_sign`, `suggestions.*`) and falls back to English when a key is missing. Add them to your locale files to translate the field.
+The field calls `t()` with keys below `traffic_sign_field.*` (`add_sign`, `drag`, `empty`, `multiple_values`, `no_sign`, `no_sign_description`, `open_tool`, `order_hint`, `unknown_sign`, `suggestions.*`) and falls back to English when a key is missing. Add them to your locale files to translate the field.
 
 ### Styles
 
