@@ -3,6 +3,17 @@ import type { SignStateType } from '../../data-definitions/TrafficSignDataTypes.
 import { getRecommendations } from './getRecommendations.js'
 import { uniqueArray } from './uniqueArray.js'
 
+/** A way for pedestrians, cyclists or riders, closed for everybody else without a ban of its own. */
+const isDesignatedPath = (sign: SignStateType, geometry: GeometryType) => {
+  if (!sign.recognized) return false
+  const { highwayValues = [], uniqueTags = [] } = getRecommendations(sign, geometry) ?? {}
+  if (highwayValues.includes('bridleway')) return true
+  return uniqueTags.some(
+    (tag) =>
+      (tag.key === 'foot' || tag.key === 'bicycle') && 'value' in tag && tag.value === 'designated',
+  )
+}
+
 export const collectAccessTags = (signs: SignStateType[], geometry: GeometryType) => {
   const mergedAccessTags: Map<string, { key: string; value: string }> = new Map()
   // Keys of the main sign that no modifier sign has replaced. Only those are open for a `modifierValue`:
@@ -22,6 +33,13 @@ export const collectAccessTags = (signs: SignStateType[], geometry: GeometryType
       }
     }
   }
+
+  // "Anlieger frei" next to a way for pedestrians, cyclists or riders opens this way for others, so it becomes
+  // `access=destination`. Next to a sign that bans nobody (`331.1,1026-36`) or that we do not know
+  // (`256,1020-30`) it says nothing about general access.
+  const canOpenGeneralAccess = signs
+    .filter((sign) => sign.kind === 'traffic_sign')
+    .every((sign) => isDesignatedPath(sign, geometry))
 
   // Handle modifier signs `exception_modifier`
   // Ignore `condition_modifier`, they are handled by `collectConditionalTags.ts`
@@ -70,14 +88,9 @@ export const collectAccessTags = (signs: SignStateType[], geometry: GeometryType
       return recs?.conditionalTags !== undefined
     })
 
-    // `256,1020-30`: an exception of a sign we do not know says nothing about general access
-    const hasUnknownMainSign = signs.some((otherSign) => {
-      return !otherSign.recognized && otherSign.kind === 'traffic_sign'
-    })
-
     if (
       !hasConditionalTagProp &&
-      !hasUnknownMainSign &&
+      canOpenGeneralAccess &&
       mergedAccessTags.size === 0 &&
       tags.modifierValue
     ) {

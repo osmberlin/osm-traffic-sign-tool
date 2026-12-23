@@ -292,6 +292,17 @@ describe('signsToTags() from a traffic_sign value', () => {
     expect(tags('DE:250,1020-12,1020-30').vehicle).toBe('destination')
   })
 
+  test.each([
+    ['DE:240,1020-30', 'destination'],
+    ['DE:1020-30', 'destination'],
+    ['DE:238,1026-36', 'agricultural'],
+    ['DE:331.1,1026-36', undefined],
+    ['DE:267,1020-30', undefined],
+    ['DE:9999,1020-30', undefined],
+  ])('an exception opens general access only next to the sign of a path: %s', (value, access) => {
+    expect(tags(value).access).toBe(access)
+  })
+
   test('an unknown sign after `;` does not change the sign before', () => {
     const value = 'DE:260,1020-30;9999,1020-30'
     const { highway: _, ...rest } = tags(value)
