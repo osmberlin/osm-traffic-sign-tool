@@ -178,4 +178,21 @@ describe('SelectedSignValuePrompt', () => {
 
     expect(mockUpdateSignValue).toHaveBeenCalledWith('264#0', '7.25')
   })
+
+  test('allows to delete a unit in a float field', async () => {
+    const user = userEvent.setup()
+    const floatSign = {
+      ...integerValueSign,
+      signValue: '7.5 t',
+      valuePrompt: { prompt: 'Gewicht in t', defaultValue: '7.5', format: 'float' as const },
+    }
+
+    render(<SelectedSignValuePrompt sign={floatSign} rowKey="262#0" />)
+
+    const input = screen.getByRole<HTMLInputElement>('textbox')
+    await user.click(input)
+    await user.keyboard('{End}{Backspace}{Backspace}')
+
+    expect(input.value).toBe('7.5')
+  })
 })

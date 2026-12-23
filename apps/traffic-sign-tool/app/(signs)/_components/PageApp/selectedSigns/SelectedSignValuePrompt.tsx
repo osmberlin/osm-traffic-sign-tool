@@ -47,7 +47,9 @@ const SelectedSignValuePromptFields = ({
 
   const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const nextValue = event.target.value
-    if (isDecimal && !decimalDraftPattern.test(nextValue)) return
+    // A value from a link can hold a unit (`7.5 t`), deleting it has to work
+    const isDeleting = nextValue.length < String(inputValue ?? '').length
+    if (isDecimal && !isDeleting && !decimalDraftPattern.test(nextValue)) return
     setDraftValue(nextValue)
     updateSignValueDebounced(rowKey, toSignValue(nextValue))
   }
