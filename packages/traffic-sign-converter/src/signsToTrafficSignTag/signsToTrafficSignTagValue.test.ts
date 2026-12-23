@@ -180,4 +180,30 @@ describe('signsToTrafficSignTag()', () => {
       expect(result).toBe('DE:1040-30[1-12:30]')
     })
   })
+
+  test('a sign of another country keeps its prefix, the next one gets the country prefix', () => {
+    const input = [
+      { osmValuePart: 'ES:R101', kind: 'traffic_sign' },
+      { osmValuePart: '240', kind: 'traffic_sign' },
+    ] as SignStateType[]
+
+    expect(signsToTrafficSignTagValue(input, countryPrefixes)).toBe('ES:R101;DE:240')
+  })
+
+  test('modifier signs of a sign of another country get no prefix, the next main sign does', () => {
+    const input = [
+      { osmValuePart: '240', kind: 'traffic_sign' },
+      { osmValuePart: 'ES:R101', kind: 'traffic_sign' },
+      { osmValuePart: 'S800', kind: 'exception_modifier' },
+      { osmValuePart: '241', kind: 'traffic_sign' },
+    ] as SignStateType[]
+
+    expect(signsToTrafficSignTagValue(input, countryPrefixes)).toBe('DE:240;ES:R101,S800;DE:241')
+  })
+
+  test('only a sign of another country => no country prefix', () => {
+    const input = [{ osmValuePart: 'ES:R101', kind: 'traffic_sign' }] as SignStateType[]
+
+    expect(signsToTrafficSignTagValue(input, countryPrefixes)).toBe('ES:R101')
+  })
 })

@@ -40,14 +40,23 @@ export const signsToTrafficSignTagValue = (
 ) => {
   if (!countryPrefix) return ''
   let countryPrefixSet: boolean = false
+  let isInForeignGroup = false
 
   const signStrings = signs.map((sign, index) => {
     const normalizedOsmValuePart = normalizeTimeRestrictionOsmValuePart(sign)
 
     // Handle Contry Prefix with special treatment for named signs
     const isNamedValue = namedTrafficSignValues.includes(normalizedOsmValuePart)
+    // A sign of another country and its modifier signs stay as they are, e.g. `ES:R101,S800`. The next
+    // main sign needs the country prefix again.
+    if (/^[A-Z]{2}:/.test(normalizedOsmValuePart)) {
+      isInForeignGroup = true
+      countryPrefixSet = false
+    } else if (sign.kind === 'traffic_sign') {
+      isInForeignGroup = false
+    }
     let countryPrefixString = ''
-    if (countryPrefixSet === false && !isNamedValue) {
+    if (countryPrefixSet === false && !isNamedValue && !isInForeignGroup) {
       countryPrefixString = `${countryPrefix}:`
       countryPrefixSet = true
     }
