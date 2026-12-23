@@ -53,6 +53,9 @@ export const writeTaginfoSnapshot = async (
   countryPrefix: keyof typeof countryTaginfoConfigs,
   entries: TaginfoEntry[],
 ) => {
+  if (entries.length === 0) {
+    throw new Error(`No taginfo values for ${countryPrefix}, keeping the existing snapshot`)
+  }
   const outputPath = taginfoSnapshotPath(countryPrefix)
   await Bun.write(outputPath, JSON.stringify(entries, undefined, 2))
   console.log(`Wrote ${entries.length} values to ${outputPath}`)

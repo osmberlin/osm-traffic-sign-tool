@@ -7,6 +7,7 @@ import {
   type SignType,
 } from '@osm-traffic-signs/converter'
 import { downloadAndOptimizeSvg } from './utils/downloadAndOptimizeSvg.js'
+import { keepExistingExportItems } from './utils/keepExistingExportItems.js'
 import { prepareDirectoryCountry } from './utils/prepareDirectoryCountry.js'
 import { writeSvgDimensionsFile } from './utils/svgDimensions.js'
 
@@ -120,13 +121,23 @@ async function downloadAllSvgs(
   console.log('-- WRITE ERRORS', errors.length, errors.length ? errorsFile : undefined)
   if (errors.length > 0) {
     await Bun.write(errorsFile, JSON.stringify(errors, null, 2))
+    process.exitCode = 1
   } else if (await Bun.file(errorsFile).exists()) {
     await unlink(errorsFile)
     console.log('-- REMOVED OLD ERROR FILE', errorsFile)
   }
 
   // TYPES: WRITE TYPES FILE – one export line per file
-  const signs = downloadResult.filter((r) => r.success === true)
+  // A failed download keeps its entry as long as the SVG from an earlier run is on disk
+  const { createSvgFilename, createSvgImportname } = await import('@osm-traffic-signs/converter')
+  const keptItems = await keepExistingExportItems(
+    errors.map(({ sign }) => ({
+      importName: createSvgImportname(countryPrefix, sign),
+      fileName: createSvgFilename(countryPrefix, sign),
+    })),
+    (fileName) => Bun.file(path.join(countryDirectory, 'svgs', fileName)).exists(),
+  )
+  const signs = [...downloadResult.filter((r) => r.success === true), ...keptItems]
   const typesFile = path.join(countryDirectory, 'index.ts')
   const loaderFile = path.join(countryDirectory, 'loaders.ts')
   console.log('-- WRITE TYPES', signs.length, typesFile)

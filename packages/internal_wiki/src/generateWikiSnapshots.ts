@@ -62,6 +62,9 @@ const wikiSnapshotMetaPath = (countryPrefix: CountryPrefixType) =>
 
 export const writeWikiSnapshot = async (countryPrefix: string, signs: WikiSign[]) => {
   const prefix = countryPrefix as CountryPrefixType
+  if (signs.length === 0) {
+    throw new Error(`No wiki signs for ${prefix}, keeping the existing snapshot`)
+  }
   const outputPath = wikiSnapshotPath(prefix)
   await Bun.write(outputPath, JSON.stringify(signs, null, 2))
   console.log(`Wrote ${signs.length} signs to ${outputPath}`)
