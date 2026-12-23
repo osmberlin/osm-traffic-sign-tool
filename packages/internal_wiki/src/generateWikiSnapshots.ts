@@ -50,6 +50,9 @@ export const generateWikiSnapshotForCountry = async (
     let html = await fetchWikiPage(page.slug)
     const signs = parseWikiHtml(html, config.prefix, parseMode)
 
+    if (signs.length === 0) {
+      throw new Error(`No signs on ${page.slug}, keeping the existing snapshot of ${countryPrefix}`)
+    }
     console.log(`  ${signs.length} signs`)
     allSigns.push(...signs)
   }

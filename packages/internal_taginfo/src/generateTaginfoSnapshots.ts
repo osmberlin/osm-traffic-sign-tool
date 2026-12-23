@@ -35,12 +35,16 @@ export const fetchTaginfoSnapshotForCountry = async (
   const config = countryTaginfoConfigs[countryPrefix]
   const results = new Map<string, number>()
 
-  for (const url of buildUrls(config)) {
+  for (const [index, url] of buildUrls(config).entries()) {
     const response = await fetch(url)
     if (!response.ok) {
       throw new Error(`Failed to fetch ${url}: ${response.status}`)
     }
     const { data } = ValueSchema.parse(await response.json())
+    // The first URL is `traffic_sign` itself, the values of `:forward` and `:backward` cannot stand in for it
+    if (index === 0 && data.length === 0) {
+      throw new Error(`No traffic_sign values for ${countryPrefix}, keeping the existing snapshot`)
+    }
     for (const entry of data) {
       results.set(entry.value, (results.get(entry.value) ?? 0) + entry.count)
     }
