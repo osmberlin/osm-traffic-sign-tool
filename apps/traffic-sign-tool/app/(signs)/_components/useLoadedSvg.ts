@@ -21,11 +21,13 @@ export const useLoadedSvg = (countryPrefix: CountryPrefixType, svgName: string) 
       }
     }
 
-    void loadSvgForSign(countryPrefix, svgName).then((loadedSvg) => {
+    const finish = (file: string | undefined) => {
       if (!isCancelled) {
-        setLoadedFileState({ cacheKey, file: loadedSvg, loadAttempted: true })
+        setLoadedFileState({ cacheKey, file, loadAttempted: true })
       }
-    })
+    }
+
+    loadSvgForSign(countryPrefix, svgName).then(finish, () => finish(undefined))
 
     return () => {
       isCancelled = true

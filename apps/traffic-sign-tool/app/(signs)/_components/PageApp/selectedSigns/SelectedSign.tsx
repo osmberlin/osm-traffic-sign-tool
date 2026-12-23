@@ -1,4 +1,5 @@
 import { useParamSigns } from '@app/app/(signs)/_components/store/useParamSigns.search'
+import * as m from '@app/paraglide/messages'
 import { TrashIcon } from '@heroicons/react/16/solid'
 import { Bars4Icon } from '@heroicons/react/20/solid'
 import { SignStateType } from '@osm-traffic-signs/converter'
@@ -11,16 +12,17 @@ import { useRaisedShadow } from './utils/useRaisedShadow'
 
 type Props = {
   sign: SignStateType
+  rowKey: string
 }
 
 const dragSurfaceHighlight = (isDragging: boolean) => (isDragging ? 'cursor-move bg-stone-100' : '')
 
-export const SelectedSign = ({ sign }: Props) => {
+export const SelectedSign = ({ sign, rowKey }: Props) => {
   const y = useMotionValue(0)
   const boxShadow = useRaisedShadow(y)
   const controls = useDragControls()
 
-  const { toggleOsmValuePart } = useParamSigns()
+  const { removeSign } = useParamSigns()
 
   const [isDragging, setIsDragging] = useState(false)
 
@@ -39,8 +41,8 @@ export const SelectedSign = ({ sign }: Props) => {
 
   return (
     <Reorder.Item
-      value={sign.osmValuePart}
-      id={sign.osmValuePart}
+      value={rowKey}
+      id={rowKey}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -56,6 +58,7 @@ export const SelectedSign = ({ sign }: Props) => {
             type="button"
             data-drag-surface
             onPointerDown={startDrag}
+            aria-label={m.selected_sign_drag({ sign: sign.osmValuePart })}
             className={clsx(
               'flex touch-none items-center justify-center py-3 text-stone-400 group-hover/sign:text-stone-900 max-md:px-0 md:px-1',
               dragSurfaceHighlight(isDragging),
@@ -65,7 +68,8 @@ export const SelectedSign = ({ sign }: Props) => {
           </button>
           <button
             type="button"
-            onClick={() => toggleOsmValuePart(sign.osmValuePart)}
+            onClick={() => removeSign(rowKey)}
+            aria-label={m.selected_sign_remove({ sign: sign.osmValuePart })}
             className={clsx(
               'flex items-center justify-center py-3 text-stone-400 group-hover/sign:text-stone-900 max-md:px-0 md:px-1',
               'hover:bg-stone-100',
@@ -94,7 +98,7 @@ export const SelectedSign = ({ sign }: Props) => {
 
           <div className="min-w-0 flex-1 leading-tight max-md:text-left md:w-full md:text-center">
             <SelectedSignLabels sign={sign} />
-            <SelectedSignValuePrompt sign={sign} />
+            <SelectedSignValuePrompt sign={sign} rowKey={rowKey} />
           </div>
         </div>
       </div>

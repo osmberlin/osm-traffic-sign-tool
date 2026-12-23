@@ -16,19 +16,24 @@ import { coerceAnswersSearchParam } from './answersParam'
 export const combinationQaFilters = ['actionable', 'blocked', 'all'] as const
 export type CombinationQaFilter = (typeof combinationQaFilters)[number]
 
+// routerSearch uses JSON.parse on param values; bare numbers (e.g. q=241) become number
+const searchString = z
+  .preprocess((value) => (typeof value === 'number' ? String(value) : value), z.string().optional())
+  .catch(undefined)
+
+// Every field falls back to `undefined`, so a malformed URL does not end on the error page
 export const deSearchSchema = z.object({
-  // routerSearch uses JSON.parse on param values; bare numbers (e.g. q=241) become number
-  q: z.coerce.string().optional(),
-  signs: z.string().optional(),
-  answers: z.preprocess(coerceAnswersSearchParam, z.string().optional()),
-  focus: z.string().optional(),
-  qa: z.enum(taggingSuggestionsQaFilters).optional(),
-  qqa: z.enum(questionsQaFilters).optional(),
-  comb: z.enum(combinationQaFilters).optional(),
+  q: z.coerce.string().optional().catch(undefined),
+  signs: searchString,
+  answers: z.preprocess(coerceAnswersSearchParam, z.string().optional()).catch(undefined),
+  focus: searchString,
+  qa: z.enum(taggingSuggestionsQaFilters).optional().catch(undefined),
+  qqa: z.enum(questionsQaFilters).optional().catch(undefined),
+  comb: z.enum(combinationQaFilters).optional().catch(undefined),
   /** Selected sign `osmValuePart` on check-sign-combinations and questions-qa */
-  primary: z.coerce.string().optional(),
+  primary: z.coerce.string().optional().catch(undefined),
   /** Demo delay for `/$lang/pending` loader (ms) */
-  hold: z.coerce.number().int().min(0).max(30_000).optional(),
+  hold: z.coerce.number().int().min(0).max(30_000).optional().catch(undefined),
 })
 
 export { taggingSuggestionsQaFilters, type TaggingSuggestionsQaFilter }

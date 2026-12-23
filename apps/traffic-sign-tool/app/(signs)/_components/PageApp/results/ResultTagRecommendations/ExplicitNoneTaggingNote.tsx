@@ -1,4 +1,5 @@
 import { useCatalogueHtmlLang } from '@app/app/(signs)/_components/store/CountryPrefixContext'
+import { useUiLocale } from '@app/app/_components/i18n/useUiLocale'
 import * as m from '@app/paraglide/messages'
 import { InformationCircleIcon } from '@heroicons/react/20/solid'
 import { classifyTaggingSuggestionsQa, type SignStateType } from '@osm-traffic-signs/converter'
@@ -7,22 +8,20 @@ type Props = {
   paramSigns: SignStateType[]
 }
 
-const renderSignKeys = (keys: string[], catalogueLang: string) =>
-  keys.map((key, index) => {
-    const isLast = index === keys.length - 1
-    const isSecondLast = index === keys.length - 2
-    const separator = index === 0 ? '' : isLast ? ' and ' : isSecondLast ? ', and ' : ', '
-
-    return (
-      <span key={key}>
-        {separator}
-        <code lang={catalogueLang}>{key}</code>
-      </span>
-    )
-  })
+const renderSignKeys = (keys: string[], catalogueLang: string, uiLocale: string) =>
+  new Intl.ListFormat(uiLocale).formatToParts(keys).map((part, index) =>
+    part.type === 'element' ? (
+      <code key={index} lang={catalogueLang}>
+        {part.value}
+      </code>
+    ) : (
+      part.value
+    ),
+  )
 
 export const ExplicitNoneTaggingNote = ({ paramSigns }: Props) => {
   const catalogueLang = useCatalogueHtmlLang()
+  const uiLocale = useUiLocale()
   const hasMultipleSelectedSigns = paramSigns.length > 1
   const trafficSignKey = 'traffic_sign'
 
@@ -54,7 +53,7 @@ export const ExplicitNoneTaggingNote = ({ paramSigns }: Props) => {
         ) : (
           <>
             {m.explicit_none_multiple_prefix()}
-            {renderSignKeys(explicitNoneSignKeys, catalogueLang)}{' '}
+            {renderSignKeys(explicitNoneSignKeys, catalogueLang, uiLocale)}{' '}
             {m.explicit_none_multiple_suffix({ trafficSignKey })}
           </>
         )}

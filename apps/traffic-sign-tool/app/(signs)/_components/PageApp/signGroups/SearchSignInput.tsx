@@ -23,10 +23,8 @@ export const SearchSignInput = () => {
     const signs = signsFromSearchInput(value, countryPrefix)
     if (!signs) return false
 
-    const selected = new Set(paramSigns.map((sign) => sign.osmValuePart))
-    const newParts = [
-      ...new Set(signs.map((sign) => sign.osmValuePart).filter((part) => !selected.has(part))),
-    ]
+    const added = appendSigns(paramSigns, signs).filter((sign) => !paramSigns.includes(sign))
+    const newParts = [...new Set(added.map((sign) => sign.osmValuePart))]
     setParamSigns((prevSigns) => appendSigns(prevSigns, signs), { clearSearchQuery: true })
     if (searchInputRef.current) {
       searchInputRef.current.value = ''
@@ -39,10 +37,10 @@ export const SearchSignInput = () => {
     return true
   }
 
-  // Keyboard shortcut: CMD + K
+  // Keyboard shortcut: CMD + K or Ctrl + K
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.metaKey && event.key === 'k') {
+      if ((event.metaKey || event.ctrlKey) && event.key === 'k') {
         event.preventDefault()
         if (searchInputRef.current) {
           searchInputRef.current.focus()
@@ -102,6 +100,8 @@ export const SearchSignInput = () => {
           </kbd>
           {paramQ && (
             <button
+              type="button"
+              aria-label={m.search_clear()}
               onClick={() => {
                 setParamQ(null)
                 if (searchInputRef.current) {
@@ -115,9 +115,9 @@ export const SearchSignInput = () => {
           )}
         </div>
       </div>
-      {addedNotice && !paramQ && (
-        <div className="absolute right-0.5 -bottom-4 text-xs text-indigo-700">{addedNotice}</div>
-      )}
+      <output className="absolute right-0.5 -bottom-4 text-xs text-indigo-700">
+        {!paramQ && addedNotice}
+      </output>
       {paramQ && !searchSignsCount && (
         <div className="absolute right-0.5 -bottom-4 text-xs text-indigo-700">
           {m.search_no_results()}

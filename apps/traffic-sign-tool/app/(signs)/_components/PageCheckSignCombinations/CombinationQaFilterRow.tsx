@@ -1,15 +1,16 @@
 import { useParamCombinationQa } from '@app/app/(signs)/_components/store/useParamCombinationQa.search'
+import * as m from '@app/paraglide/messages'
 import type { CombinationQaFilter } from '@app/src/features/searchParams/deSearch'
 import { clsx } from 'clsx'
 import type { CombinationQaCounts } from './combinationQaFilters'
 
 const combinationFilterOptions: {
   filter: CombinationQaFilter
-  label: string
+  label: () => string
 }[] = [
-  { filter: 'actionable', label: 'With reviewable combinations' },
-  { filter: 'blocked', label: 'With blocked combinations' },
-  { filter: 'all', label: 'All primary signs' },
+  { filter: 'actionable', label: () => m.combinations_filter_actionable() },
+  { filter: 'blocked', label: () => m.combinations_filter_blocked() },
+  { filter: 'all', label: () => m.combinations_filter_all() },
 ]
 
 type Props = {
@@ -30,7 +31,7 @@ export const CombinationQaFilterRow = ({ counts, onFilterChange }: Props) => {
 
   return (
     <nav
-      aria-label="Filter primary signs"
+      aria-label={m.combinations_filter_nav_label()}
       className="w-full rounded-sm px-2 py-1.5 outline -outline-offset-1 outline-stone-500/50"
     >
       <div className="flex flex-wrap gap-x-4 gap-y-1">
@@ -51,7 +52,7 @@ export const CombinationQaFilterRow = ({ counts, onFilterChange }: Props) => {
                   : 'text-stone-400 hover:bg-stone-700/60 hover:text-stone-100',
               )}
             >
-              {label} ({count})
+              {label()} ({count})
             </button>
           )
         })}

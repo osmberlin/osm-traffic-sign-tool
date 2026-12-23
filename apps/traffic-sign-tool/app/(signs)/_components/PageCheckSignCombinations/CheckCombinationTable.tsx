@@ -254,7 +254,7 @@ export const CheckCombinationTable = ({ rows, feedback, onFeedbackChange }: Prop
                 )}
                 {blockReason === 'no_modifiers' && (
                   <p>
-                    <small>Sign cannot be combined with modifier signs</small>
+                    <small>{m.combinations_sign_no_modifiers()}</small>
                   </p>
                 )}
               </ContentTableCell>

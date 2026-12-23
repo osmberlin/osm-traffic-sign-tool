@@ -309,5 +309,14 @@
   "question_signDirection_prompt": "Ausrichtung",
   "question_signDirection_answer_nil": "Keine Angabe",
   "question_signDirection_answer_forward": "In Fahrtrichtung (Linienrichtung) (direction=forward)",
-  "question_signDirection_answer_backward": "Gegen die Fahrtrichtung (direction=backward)"
+  "question_signDirection_answer_backward": "Gegen die Fahrtrichtung (direction=backward)",
+  "selected_sign_drag": "Zeichen {sign} verschieben",
+  "selected_sign_remove": "Zeichen {sign} entfernen",
+  "search_clear": "Suche leeren",
+  "combinations_filter_nav_label": "Hauptzeichen filtern",
+  "combinations_filter_actionable": "Mit prüfbaren Kombinationen",
+  "combinations_filter_blocked": "Mit gesperrten Kombinationen",
+  "combinations_filter_all": "Alle Hauptzeichen",
+  "combinations_sign_no_modifiers": "Zeichen kann nicht mit Zusatzzeichen kombiniert werden",
+  "wiki_source_image_title": "Bild von der Quell-URL"
 }

@@ -57,7 +57,14 @@ const loadCountrySvgLoaders = (
   if (activeLoad) return activeLoad
 
   const importLoader = countrySvgLoaderImports[countryPrefix]
-  const loadPromise = importLoader().then((module) => module.default)
+  const loadPromise = importLoader().then(
+    (module) => module.default,
+    (error: unknown) => {
+      // Retry on the next call instead of keeping the failure until reload
+      countrySvgLoaderCache.delete(countryPrefix)
+      throw error
+    },
+  )
 
   countrySvgLoaderCache.set(countryPrefix, loadPromise)
   return loadPromise

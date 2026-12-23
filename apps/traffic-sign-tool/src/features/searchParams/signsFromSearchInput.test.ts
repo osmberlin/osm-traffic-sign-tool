@@ -28,6 +28,33 @@ describe('signsFromSearchInput', () => {
 })
 
 describe('appendSigns', () => {
+  const append = (prev: string, next: string) =>
+    appendSigns(signsFromSearchInput(prev, 'DE') ?? [], signsFromSearchInput(next, 'DE') ?? []).map(
+      (sign) => sign.osmValuePart,
+    )
+
+  test('takes the signs unchanged when nothing is selected', () => {
+    expect(append('', 'DE:240,1022-10;DE:241-30,1022-10')).toEqual([
+      '240',
+      '1022-10',
+      '241-30',
+      '1022-10',
+    ])
+  })
+
+  test('keeps a modifier that belongs to a second sign', () => {
+    expect(append('DE:240,1022-10', 'DE:241-30,1022-10')).toEqual([
+      '240',
+      '1022-10',
+      '241-30',
+      '1022-10',
+    ])
+  })
+
+  test('adds a new modifier to the group of its sign', () => {
+    expect(append('DE:240;DE:250', 'DE:240,1022-10')).toEqual(['240', '1022-10', '250'])
+  })
+
   test('skips signs that are already selected', () => {
     const prev = signsFromSearchInput('DE:250', 'DE') ?? []
     const next = signsFromSearchInput('DE:250,1022-10,1022-10', 'DE') ?? []

@@ -22,14 +22,16 @@ const isStoredAnswers = (value: unknown): value is StoredAnswers =>
   value !== null &&
   'version' in value &&
   'answers' in value &&
-  typeof (value as StoredAnswers).answers === 'object'
+  typeof (value as StoredAnswers).answers === 'object' &&
+  (value as StoredAnswers).answers !== null
 
 export const readAnswersCache = (countryPrefix: CountryPrefixType): QuestionAnswersBySign => {
-  if (typeof localStorage === 'undefined') {
-    return {}
-  }
-
+  // Even `typeof localStorage` throws when the browser blocks storage
   try {
+    if (typeof localStorage === 'undefined') {
+      return {}
+    }
+
     const raw = localStorage.getItem(answersStorageKey(countryPrefix))
     if (!raw) {
       return {}
@@ -50,16 +52,20 @@ export const writeAnswersCache = (
   countryPrefix: CountryPrefixType,
   answers: QuestionAnswersBySign,
 ) => {
-  if (typeof localStorage === 'undefined') {
-    return
-  }
-
   const payload: StoredAnswers = {
     version: STORAGE_VERSION,
     answers,
   }
 
-  localStorage.setItem(answersStorageKey(countryPrefix), JSON.stringify(payload))
+  try {
+    if (typeof localStorage === 'undefined') {
+      return
+    }
+
+    localStorage.setItem(answersStorageKey(countryPrefix), JSON.stringify(payload))
+  } catch {
+    // Ignore quota errors or blocked storage; the answers stay in the URL.
+  }
 }
 
 const signHasQuestion = (sign: SignStateType, questionId: string): boolean =>

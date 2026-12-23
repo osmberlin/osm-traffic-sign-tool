@@ -180,7 +180,7 @@ export const PageWikiComparison = ({ trafficSignData }: CataloguePageProps) => {
                             src={sign.imageSvg}
                             alt={sign.name}
                             className="absolute top-1 right-1 h-14 w-14 object-contain"
-                            title="Image from source URL"
+                            title={m.wiki_source_image_title()}
                           />
                         ) : (
                           <MissingSvgPlaceholder

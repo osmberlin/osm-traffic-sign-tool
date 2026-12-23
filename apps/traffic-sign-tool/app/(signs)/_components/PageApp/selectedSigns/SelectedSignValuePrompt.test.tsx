@@ -120,7 +120,7 @@ describe('SelectedSignValuePrompt', () => {
   test('shows error feedback for invalid opening_hours input', async () => {
     const user = userEvent.setup()
 
-    render(<SelectedSignValuePrompt sign={openingHoursSign} />)
+    render(<SelectedSignValuePrompt sign={openingHoursSign} rowKey="1042-31#0" />)
 
     const input = screen.getByRole('textbox')
     await user.clear(input)
@@ -132,7 +132,7 @@ describe('SelectedSignValuePrompt', () => {
   test('clears error feedback for valid opening_hours input', async () => {
     const user = userEvent.setup()
 
-    render(<SelectedSignValuePrompt sign={openingHoursSign} />)
+    render(<SelectedSignValuePrompt sign={openingHoursSign} rowKey="1042-31#0" />)
 
     const input = screen.getByRole('textbox')
     await user.clear(input)
@@ -146,13 +146,36 @@ describe('SelectedSignValuePrompt', () => {
   })
 
   test('commits value on form submit without native navigation', () => {
-    render(<SelectedSignValuePrompt sign={integerValueSign} />)
+    render(<SelectedSignValuePrompt sign={integerValueSign} rowKey="274.1#0" />)
 
     const form = screen.getByRole('spinbutton').closest('form')
     expect(form).toBeTruthy()
     fireEvent.submit(form!)
 
-    expect(mockCancelPendingSignValueUpdate).toHaveBeenCalledWith('274.1[47]')
-    expect(mockUpdateSignValue).toHaveBeenCalledWith('274.1[47]', '47')
+    expect(mockCancelPendingSignValueUpdate).toHaveBeenCalledWith('274.1#0')
+    expect(mockUpdateSignValue).toHaveBeenCalledWith('274.1#0', '47')
+  })
+
+  test('labels the input', () => {
+    render(<SelectedSignValuePrompt sign={integerValueSign} rowKey="274.1#0" />)
+
+    expect(screen.getByLabelText(/Geschwindigkeit/)).toBe(screen.getByRole('spinbutton'))
+  })
+
+  test('reads a decimal comma in a float field', async () => {
+    const user = userEvent.setup()
+    const floatSign = {
+      ...integerValueSign,
+      valuePrompt: { prompt: 'Breite in Metern', defaultValue: '2', format: 'float' as const },
+    }
+
+    render(<SelectedSignValuePrompt sign={floatSign} rowKey="264#0" />)
+
+    const input = screen.getByRole('textbox')
+    await user.clear(input)
+    await user.type(input, '7,25')
+    await user.tab()
+
+    expect(mockUpdateSignValue).toHaveBeenCalledWith('264#0', '7.25')
   })
 })

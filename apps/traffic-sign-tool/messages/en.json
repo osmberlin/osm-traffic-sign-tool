@@ -309,5 +309,14 @@
   "question_signDirection_prompt": "Orientation",
   "question_signDirection_answer_nil": "Not specified",
   "question_signDirection_answer_forward": "In direction of travel (way direction) (direction=forward)",
-  "question_signDirection_answer_backward": "Against direction of travel (direction=backward)"
+  "question_signDirection_answer_backward": "Against direction of travel (direction=backward)",
+  "selected_sign_drag": "Reorder sign {sign}",
+  "selected_sign_remove": "Remove sign {sign}",
+  "search_clear": "Clear search",
+  "combinations_filter_nav_label": "Filter primary signs",
+  "combinations_filter_actionable": "With reviewable combinations",
+  "combinations_filter_blocked": "With blocked combinations",
+  "combinations_filter_all": "All primary signs",
+  "combinations_sign_no_modifiers": "Sign cannot be combined with modifier signs",
+  "wiki_source_image_title": "Image from source URL"
 }

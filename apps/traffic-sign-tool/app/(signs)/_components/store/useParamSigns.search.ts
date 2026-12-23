@@ -4,12 +4,11 @@ import {
   writeAnswersCache,
 } from '@app/src/features/searchParams/answersStorage'
 import { parseSignsParam, serializeSignsParam } from '@app/src/features/searchParams/deSearch'
+import { removeSignRow, updateSignRowValue } from '@app/src/features/searchParams/signRows'
 import {
-  combineSignIdSignValue,
   type CountryPrefixType,
   QuestionAnswersBySign,
   SignStateType,
-  splitSignIdSignValue,
   trafficSignTagToSigns,
 } from '@osm-traffic-signs/converter'
 import { useNavigate, useSearch } from '@tanstack/react-router'
@@ -67,33 +66,19 @@ export const useParamSigns = () => {
     })
   }
 
-  const updateSignValue = (currentOsmValuePart: string, newValue: string) => {
-    setParamSigns((prevSigns) =>
-      prevSigns.map((paramSign) => {
-        if (paramSign.osmValuePart === currentOsmValuePart) {
-          const { signId } = splitSignIdSignValue(currentOsmValuePart)
-          const defaultValue =
-            'valuePrompt' in paramSign && paramSign?.valuePrompt
-              ? paramSign.valuePrompt.defaultValue
-              : undefined
-          const newOrFallbackValue = newValue ? newValue : defaultValue
-
-          return {
-            ...paramSign,
-            signValue: newValue,
-            osmValuePart: combineSignIdSignValue(signId, newOrFallbackValue),
-          } as SignStateType
-        }
-        return paramSign satisfies SignStateType
-      }),
-    )
+  const updateSignValue = (rowKey: string, newValue: string) => {
+    setParamSigns((prevSigns) => updateSignRowValue(prevSigns, rowKey, newValue))
   }
 
-  const cancelPendingSignValueUpdate = (osmValuePart: string) => {
-    const pending = signValueUpdateTimersRef.current.get(osmValuePart)
+  const removeSign = (rowKey: string) => {
+    setParamSigns((prevSigns) => removeSignRow(prevSigns, rowKey))
+  }
+
+  const cancelPendingSignValueUpdate = (rowKey: string) => {
+    const pending = signValueUpdateTimersRef.current.get(rowKey)
     if (pending) {
       clearTimeout(pending)
-      signValueUpdateTimersRef.current.delete(osmValuePart)
+      signValueUpdateTimersRef.current.delete(rowKey)
     }
   }
 
@@ -102,16 +87,16 @@ export const useParamSigns = () => {
    * @see https://tanstack.com/router/latest/docs/framework/react/guide/search-params
    */
   const updateSignValueDebounced = (
-    osmValuePart: string,
+    rowKey: string,
     newValue: string,
     debounceMs: number = DEFAULT_SIGN_VALUE_DEBOUNCE_MS,
   ) => {
-    cancelPendingSignValueUpdate(osmValuePart)
+    cancelPendingSignValueUpdate(rowKey)
     signValueUpdateTimersRef.current.set(
-      osmValuePart,
+      rowKey,
       setTimeout(() => {
-        signValueUpdateTimersRef.current.delete(osmValuePart)
-        updateSignValue(osmValuePart, newValue)
+        signValueUpdateTimersRef.current.delete(rowKey)
+        updateSignValue(rowKey, newValue)
       }, debounceMs),
     )
   }
@@ -149,6 +134,7 @@ export const useParamSigns = () => {
     paramSigns,
     setParamSigns,
     toggleOsmValuePart,
+    removeSign,
     updateSignValue,
     updateSignValueDebounced,
     cancelPendingSignValueUpdate,

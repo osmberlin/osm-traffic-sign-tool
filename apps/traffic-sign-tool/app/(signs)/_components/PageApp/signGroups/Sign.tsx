@@ -34,6 +34,7 @@ export const Sign = ({ sign }: Props) => {
       <button
         type="button"
         lang={catalogueLang}
+        aria-pressed={active}
         onClick={() => toggleSignPart(sign.osmValuePart)}
         className={clsx(
           'group/item relative flex h-20 w-full cursor-pointer items-center justify-center rounded-sm border border-stone-200 p-2 hover:bg-stone-200',
