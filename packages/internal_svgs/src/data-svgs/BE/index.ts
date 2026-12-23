@@ -1,4 +1,3 @@
-export { default as BE__ } from './svgs/BE__.svg'
 export { default as BE_A11 } from './svgs/BE_A11.svg'
 export { default as BE_A13 } from './svgs/BE_A13.svg'
 export { default as BE_A14 } from './svgs/BE_A14.svg'

@@ -4,7 +4,7 @@ import { getRecommendations } from './getRecommendations.js'
 import { normalizeOptionalTags } from './normalizeOptionalTags.js'
 
 export const collectOptionalTags = (signs: SignStateType[], geometry: GeometryType) => {
-  const merged: Map<string, { key: string; value: string }> = new Map()
+  const merged: { key: string; value: string }[] = []
 
   for (const sign of signs) {
     if (!sign.recognized) {
@@ -13,14 +13,8 @@ export const collectOptionalTags = (signs: SignStateType[], geometry: GeometryTy
 
     const recs = getRecommendations(sign, geometry)
     const { tags } = normalizeOptionalTags(recs?.optionalTags)
-    if (!tags.length) {
-      continue
-    }
-
-    for (const tag of tags) {
-      merged.set(tag.key, tag)
-    }
+    merged.push(...tags)
   }
 
-  return Array.from(merged.values())
+  return merged
 }

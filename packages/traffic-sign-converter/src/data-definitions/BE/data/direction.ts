@@ -1,7 +1,4 @@
-import {
-  sharedAccessBanRecommendation,
-  sharedMaxspeedRecommendation,
-} from '../../sharedRecommendationPresets.js'
+import { sharedMaxspeedRecommendation } from '../../sharedRecommendationPresets.js'
 import type { SignType } from '../../TrafficSignDataTypes.js'
 
 export const _direction: SignType[] = [
@@ -131,7 +128,17 @@ export const _direction: SignType[] = [
     descriptiveName: 'Start of motorway',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: sharedMaxspeedRecommendation('120'),
+    tagRecommendationsByGeometry: [
+      {
+        geometries: ['way'],
+        highwayValues: ['motorway', 'motorway_link'],
+        uniqueTags: [
+          { key: 'source:maxspeed', value: 'BE:motorway' },
+          { key: 'minspeed', value: '70' },
+        ],
+        conditionalTags: [{ key: 'maxspeed', value: '120' }],
+      },
+    ],
     catalogue: { signCategory: 'traffic_sign' },
     image: {
       kind: 'remote',
@@ -146,7 +153,8 @@ export const _direction: SignType[] = [
     descriptiveName: 'End of motorway',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: sharedMaxspeedRecommendation('120'),
+    tagRecommendationsByGeometry: 'none',
+    taggingSuggestionsQa: 'none',
     catalogue: { signCategory: 'traffic_sign' },
     image: {
       kind: 'remote',
@@ -201,9 +209,8 @@ export const _direction: SignType[] = [
     descriptiveName: 'End of "autoweg"/"route pour automobiles"',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [
-      { geometries: ['way'], uniqueTags: [{ key: 'motorroad', value: 'yes' }] },
-    ],
+    tagRecommendationsByGeometry: 'none',
+    taggingSuggestionsQa: 'none',
     catalogue: { signCategory: 'traffic_sign' },
     image: {
       kind: 'remote',
@@ -218,7 +225,15 @@ export const _direction: SignType[] = [
     descriptiveName: 'Start of "woonerf"/"zone résidentielle" or "erf"/"zone de rencontre"',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: sharedMaxspeedRecommendation('20'),
+    tagRecommendationsByGeometry: [
+      {
+        geometries: ['way'],
+        highwayValues: ['living_street'],
+        uniqueTags: [{ key: 'source:maxspeed', value: 'BE:living_street' }],
+        accessTags: [{ key: 'foot', value: 'designated' }],
+        conditionalTags: [{ key: 'maxspeed', value: '20' }],
+      },
+    ],
     catalogue: { signCategory: 'traffic_sign' },
     image: {
       kind: 'remote',
@@ -283,9 +298,8 @@ export const _direction: SignType[] = [
       "Indicating the direction you're heading to if you follow the lanes below the arrows",
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [
-      { geometries: ['way'], uniqueTags: [{ key: 'cycleway', value: 'asl' }] },
-    ],
+    tagRecommendationsByGeometry: 'none',
+    taggingSuggestionsQa: 'none',
     catalogue: { signCategory: 'traffic_sign' },
     image: {
       kind: 'remote',
@@ -319,9 +333,8 @@ export const _direction: SignType[] = [
       'Traffic signs lose their meaning F17 (text) Replaced by F17(symbol) on 01/01/2027 wegcode.be Indicating lanes reserved for public transport vehicles',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [
-      { geometries: ['way'], uniqueTags: [{ key: 'psv:lanes', value: 'designated' }] },
-    ],
+    tagRecommendationsByGeometry: 'none',
+    taggingSuggestionsQa: 'none',
     catalogue: { signCategory: 'traffic_sign' },
     image: {
       kind: 'remote',
@@ -339,15 +352,9 @@ export const _direction: SignType[] = [
     tagRecommendationsByGeometry: [
       {
         geometries: ['way'],
-        uniqueTags: [
-          { key: 'oneway', value: 'yes' },
-          { key: 'oneway', value: 'yes' },
-          { key: 'oneway', value: '-1' },
-          { key: 'oneway:bicycle', value: '*' },
-          { key: 'oneway:mofa', value: '*' },
-          { key: 'oneway:moped', value: '*' },
-          { key: 'oneway:speed_pedelec', value: '*' },
-        ],
+        highwayValues: [],
+        uniqueTags: [{ key: 'oneway', value: 'yes' }],
+        optionalTags: [{ key: 'oneway', value: '-1' }],
       },
     ],
     catalogue: { signCategory: 'traffic_sign' },
@@ -364,20 +371,8 @@ export const _direction: SignType[] = [
     descriptiveName: 'Allowed to pass the sign left or right',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [
-      {
-        geometries: ['way'],
-        uniqueTags: [
-          { key: 'oneway', value: 'yes' },
-          { key: 'oneway', value: 'yes' },
-          { key: 'oneway', value: '-1' },
-          { key: 'oneway:bicycle', value: '*' },
-          { key: 'oneway:mofa', value: '*' },
-          { key: 'oneway:moped', value: '*' },
-          { key: 'oneway:speed_pedelec', value: '*' },
-        ],
-      },
-    ],
+    tagRecommendationsByGeometry: 'none',
+    taggingSuggestionsQa: 'none',
     catalogue: { signCategory: 'traffic_sign' },
     image: {
       kind: 'remote',
@@ -762,13 +757,7 @@ export const _direction: SignType[] = [
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
-      {
-        geometries: ['way'],
-        uniqueTags: [
-          { key: 'noexit', value: 'yes' },
-          { key: 'noexit', value: 'yes' },
-        ],
-      },
+      { geometries: ['way'], uniqueTags: [{ key: 'noexit', value: 'yes' }] },
     ],
     catalogue: { signCategory: 'signpost' },
     image: {
@@ -785,13 +774,7 @@ export const _direction: SignType[] = [
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
-      {
-        geometries: ['way'],
-        uniqueTags: [
-          { key: 'noexit', value: 'yes' },
-          { key: 'noexit', value: 'yes' },
-        ],
-      },
+      { geometries: ['way'], uniqueTags: [{ key: 'noexit', value: 'yes' }] },
     ],
     catalogue: { signCategory: 'signpost' },
     image: {
@@ -807,15 +790,8 @@ export const _direction: SignType[] = [
     descriptiveName: 'End of road works',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [
-      {
-        geometries: ['way'],
-        uniqueTags: [
-          { key: 'noexit', value: 'yes' },
-          { key: 'noexit', value: 'yes' },
-        ],
-      },
-    ],
+    tagRecommendationsByGeometry: 'none',
+    taggingSuggestionsQa: 'none',
     catalogue: { signCategory: 'signpost' },
     image: {
       kind: 'remote',
@@ -833,10 +809,8 @@ export const _direction: SignType[] = [
     tagRecommendationsByGeometry: [
       {
         geometries: ['node'],
-        uniqueTags: [
-          { key: 'highway', value: 'crossing' },
-          { key: 'crossing_ref', value: 'zebra' },
-        ],
+        highwayValues: ['crossing'],
+        uniqueTags: [{ key: 'crossing_ref', value: 'zebra' }],
       },
     ],
     catalogue: { signCategory: 'signpost' },
@@ -856,10 +830,8 @@ export const _direction: SignType[] = [
     tagRecommendationsByGeometry: [
       {
         geometries: ['node'],
-        uniqueTags: [
-          { key: 'highway', value: 'crossing' },
-          { key: 'bicycle', value: '3=yes' },
-        ],
+        highwayValues: ['crossing'],
+        uniqueTags: [{ key: 'bicycle', value: 'yes' }],
       },
     ],
     catalogue: { signCategory: 'traffic_sign' },
@@ -892,9 +864,7 @@ export const _direction: SignType[] = [
     descriptiveName: 'Underground pedestrian crossing',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [
-      { geometries: ['way'], uniqueTags: [{ key: 'highway', value: 'steps' }] },
-    ],
+    tagRecommendationsByGeometry: [{ geometries: ['way'], highwayValues: ['steps'] }],
     catalogue: { signCategory: 'traffic_sign' },
     image: {
       kind: 'remote',
@@ -909,9 +879,7 @@ export const _direction: SignType[] = [
     descriptiveName: 'Elevated pedestrian crossing',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [
-      { geometries: ['way'], uniqueTags: [{ key: 'highway', value: 'steps' }] },
-    ],
+    tagRecommendationsByGeometry: [{ geometries: ['way'], highwayValues: ['steps'] }],
     catalogue: { signCategory: 'traffic_sign' },
     image: {
       kind: 'remote',
@@ -929,10 +897,8 @@ export const _direction: SignType[] = [
     tagRecommendationsByGeometry: [
       {
         geometries: ['node'],
-        uniqueTags: [
-          { key: 'entrance', value: 'emergency' },
-          { key: 'exit', value: 'emergency' },
-        ],
+        uniqueTags: [{ key: 'entrance', value: 'emergency' }],
+        optionalTags: [{ key: 'exit', value: 'emergency' }],
       },
     ],
     catalogue: { signCategory: 'traffic_sign' },
@@ -949,15 +915,8 @@ export const _direction: SignType[] = [
     descriptiveName: 'Announcing nearest emergency exit in tunnels',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [
-      {
-        geometries: ['node'],
-        uniqueTags: [
-          { key: 'entrance', value: 'emergency' },
-          { key: 'exit', value: 'emergency' },
-        ],
-      },
-    ],
+    tagRecommendationsByGeometry: 'none',
+    taggingSuggestionsQa: 'none',
     catalogue: { signCategory: 'traffic_sign' },
     image: {
       kind: 'remote',
@@ -989,9 +948,8 @@ export const _direction: SignType[] = [
     descriptiveName: 'Aid post',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [
-      { geometries: ['node'], uniqueTags: [{ key: 'amenity', value: 'hospital' }] },
-    ],
+    tagRecommendationsByGeometry: 'none',
+    taggingSuggestionsQa: 'none',
     catalogue: { signCategory: 'traffic_sign' },
     image: {
       kind: 'remote',
@@ -1023,9 +981,8 @@ export const _direction: SignType[] = [
     descriptiveName: 'Waterway',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [
-      { geometries: ['node'], uniqueTags: [{ key: 'emergency', value: 'fire_extinguisher' }] },
-    ],
+    tagRecommendationsByGeometry: 'none',
+    taggingSuggestionsQa: 'none',
     catalogue: { signCategory: 'signpost' },
     image: {
       kind: 'remote',
@@ -1060,8 +1017,8 @@ export const _direction: SignType[] = [
     tagRecommendationsByGeometry: [
       {
         geometries: ['node'],
-        uniqueTags: [
-          { key: 'amenity', value: 'parking' },
+        uniqueTags: [{ key: 'amenity', value: 'parking' }],
+        optionalTags: [
           { key: 'parking', value: 'multi-storey' },
           { key: 'parking', value: 'underground' },
         ],
@@ -1135,10 +1092,8 @@ export const _direction: SignType[] = [
     tagRecommendationsByGeometry: [
       {
         geometries: ['node'],
-        uniqueTags: [
-          { key: 'tourism', value: 'hotel' },
-          { key: 'tourism', value: 'motel' },
-        ],
+        uniqueTags: [{ key: 'tourism', value: 'hotel' }],
+        optionalTags: [{ key: 'tourism', value: 'motel' }],
       },
     ],
     catalogue: { signCategory: 'signpost' },
@@ -1175,10 +1130,8 @@ export const _direction: SignType[] = [
     tagRecommendationsByGeometry: [
       {
         geometries: ['node'],
-        uniqueTags: [
-          { key: 'amenity', value: 'cafe' },
-          { key: 'amenity', value: 'pub' },
-        ],
+        uniqueTags: [{ key: 'amenity', value: 'cafe' }],
+        optionalTags: [{ key: 'amenity', value: 'pub' }],
       },
     ],
     catalogue: { signCategory: 'signpost' },
@@ -1263,9 +1216,8 @@ export const _direction: SignType[] = [
     descriptiveName: 'Temporary road works sign indicating lane decrease',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [
-      { geometries: ['node'], uniqueTags: [{ key: 'tourism', value: 'information' }] },
-    ],
+    tagRecommendationsByGeometry: 'none',
+    taggingSuggestionsQa: 'none',
     catalogue: { signCategory: 'traffic_sign' },
     image: {
       kind: 'remote',
@@ -1280,9 +1232,8 @@ export const _direction: SignType[] = [
     descriptiveName: 'Temporary road works sign indicating lane deviation',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [
-      { geometries: ['node'], uniqueTags: [{ key: 'tourism', value: 'information' }] },
-    ],
+    tagRecommendationsByGeometry: 'none',
+    taggingSuggestionsQa: 'none',
     catalogue: { signCategory: 'traffic_sign' },
     image: {
       kind: 'remote',
@@ -1297,9 +1248,8 @@ export const _direction: SignType[] = [
     descriptiveName: 'Temporary road works sign indicating crossing of median on dual carriageway',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [
-      { geometries: ['node'], uniqueTags: [{ key: 'tourism', value: 'information' }] },
-    ],
+    tagRecommendationsByGeometry: 'none',
+    taggingSuggestionsQa: 'none',
     catalogue: { signCategory: 'traffic_sign' },
     image: {
       kind: 'remote',
@@ -1315,9 +1265,8 @@ export const _direction: SignType[] = [
       'Temporary road works sign indicating two-way traffic on road which is usually one-way only',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [
-      { geometries: ['node'], uniqueTags: [{ key: 'tourism', value: 'information' }] },
-    ],
+    tagRecommendationsByGeometry: 'none',
+    taggingSuggestionsQa: 'none',
     catalogue: { signCategory: 'traffic_sign' },
     image: {
       kind: 'remote',
@@ -1335,7 +1284,7 @@ export const _direction: SignType[] = [
     tagRecommendationsByGeometry: [
       {
         geometries: ['way'],
-        uniqueTags: [
+        optionalTags: [
           { key: 'traffic_calming', value: 'bump' },
           { key: 'traffic_calming', value: 'hump' },
           { key: 'traffic_calming', value: 'table' },
@@ -1357,17 +1306,8 @@ export const _direction: SignType[] = [
     descriptiveName: 'Announces rules or dangers on specific lanes only',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [
-      {
-        geometries: ['way'],
-        uniqueTags: [
-          { key: 'traffic_calming', value: 'bump' },
-          { key: 'traffic_calming', value: 'hump' },
-          { key: 'traffic_calming', value: 'table' },
-          { key: 'traffic_calming', value: 'cushion' },
-        ],
-      },
-    ],
+    tagRecommendationsByGeometry: 'none',
+    taggingSuggestionsQa: 'none',
     catalogue: { signCategory: 'traffic_sign' },
     image: {
       kind: 'remote',
@@ -1415,9 +1355,7 @@ export const _direction: SignType[] = [
       '"Noodstopstrook"/"Piste de détresse": emergency stop strip (where you can stop when brakes don\'t work during a descent)',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [
-      { geometries: ['way'], uniqueTags: [{ key: 'highway', value: 'escape' }] },
-    ],
+    tagRecommendationsByGeometry: [{ geometries: ['way'], highwayValues: ['escape'] }],
     catalogue: { signCategory: 'traffic_sign' },
     image: {
       kind: 'remote',
@@ -1449,9 +1387,7 @@ export const _direction: SignType[] = [
       '"Vluchthaven"/"Garage": where you can stop along the road in case of emergency',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [
-      { geometries: ['way'], uniqueTags: [{ key: 'highway', value: 'emergency_bay' }] },
-    ],
+    tagRecommendationsByGeometry: [{ geometries: ['way'], highwayValues: ['emergency_bay'] }],
     catalogue: { signCategory: 'traffic_sign' },
     image: {
       kind: 'remote',
@@ -1467,7 +1403,25 @@ export const _direction: SignType[] = [
       'Road reserved for pedestrians, speed pedelecs, bicycles, and horses (vehicles only have access by exception: emergency vehicles and vehicles with written permission)',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: sharedAccessBanRecommendation('vehicle'),
+    tagRecommendationsByGeometry: [
+      {
+        geometries: ['way'],
+        highwayValues: [],
+        accessTags: [
+          { key: 'vehicle', value: 'no' },
+          { key: 'foot', value: 'yes' },
+          { key: 'speed_pedelec', value: 'yes' },
+          { key: 'bicycle', value: 'yes' },
+          { key: 'horse', value: 'yes' },
+        ],
+        uniqueTags: [
+          { key: 'emergency', value: 'yes' },
+          { key: 'access:conditional', value: 'yes @ permit' },
+          { key: 'source:maxspeed', value: 'sign' },
+        ],
+        conditionalTags: [{ key: 'maxspeed', value: '30' }],
+      },
+    ],
     catalogue: { signCategory: 'traffic_sign' },
     image: {
       kind: 'remote',
@@ -1483,7 +1437,25 @@ export const _direction: SignType[] = [
       'Road reserved for pedestrian and bicycles on indicated part of the road (vehicles only have access by exception: emergency vehicles and vehicles with written permission) Can be adapted according to different categories',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: sharedAccessBanRecommendation('vehicle'),
+    tagRecommendationsByGeometry: [
+      {
+        geometries: ['way'],
+        highwayValues: [],
+        accessTags: [
+          { key: 'vehicle', value: 'no' },
+          { key: 'horse', value: 'no' },
+          { key: 'foot', value: 'yes' },
+          { key: 'bicycle', value: 'yes' },
+        ],
+        uniqueTags: [
+          { key: 'emergency', value: 'yes' },
+          { key: 'segregated', value: 'yes' },
+          { key: 'access:conditional', value: 'yes @ permit' },
+          { key: 'source:maxspeed', value: 'sign' },
+        ],
+        conditionalTags: [{ key: 'maxspeed', value: '30' }],
+      },
+    ],
     catalogue: { signCategory: 'traffic_sign' },
     image: {
       kind: 'remote',
@@ -1500,7 +1472,25 @@ export const _direction: SignType[] = [
       'Road reserved for agriculture vehicles, speed pedelecs, pedestrians, horses and bicycles (emergency vehicles and local traffic allowed). Can be adapted according to different categories.',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: sharedMaxspeedRecommendation('30'),
+    tagRecommendationsByGeometry: [
+      {
+        geometries: ['way'],
+        highwayValues: [],
+        accessTags: [
+          { key: 'motor_vehicle', value: 'destination' },
+          { key: 'agricultural', value: 'yes' },
+          { key: 'speed_pedelec', value: 'yes' },
+          { key: 'foot', value: 'yes' },
+          { key: 'horse', value: 'yes' },
+          { key: 'bicycle', value: 'yes' },
+        ],
+        uniqueTags: [
+          { key: 'emergency', value: 'yes' },
+          { key: 'source:maxspeed', value: 'sign' },
+        ],
+        conditionalTags: [{ key: 'maxspeed', value: '30' }],
+      },
+    ],
     catalogue: { signCategory: 'traffic_sign' },
     image: {
       kind: 'remote',
@@ -1509,20 +1499,17 @@ export const _direction: SignType[] = [
     },
   },
   {
-    osmValuePart: '(',
-    signId: '(',
-    name: 'Sign (',
+    osmValuePart: 'F101a',
+    signId: 'F101a',
+    name: 'Sign F101a',
     descriptiveName:
       'End of road reserved for pedestrians, bicycles and horses Can be adapted according to different categories',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: sharedMaxspeedRecommendation('30'),
+    tagRecommendationsByGeometry: 'none',
+    taggingSuggestionsQa: 'none',
     catalogue: { signCategory: 'traffic_sign' },
-    image: {
-      kind: 'remote',
-      sourceUrl: 'https://wiki.openstreetmap.org/wiki/File:Belgian_traffic_sign_F101c.svg',
-      licence: 'Public Domain',
-    },
+    image: 'missing',
   },
   {
     osmValuePart: 'F101c',
@@ -1532,7 +1519,8 @@ export const _direction: SignType[] = [
       'End of road reserved for agriculture vehicles, speed pedelecs, pedestrians, bicycles and horses.',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: sharedMaxspeedRecommendation('30'),
+    tagRecommendationsByGeometry: 'none',
+    taggingSuggestionsQa: 'none',
     catalogue: { signCategory: 'traffic_sign' },
     image: {
       kind: 'remote',
@@ -1550,20 +1538,18 @@ export const _direction: SignType[] = [
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
       {
-        geometries: ['node'],
-        accessTags: [{ key: 'bus', value: 'yes' }],
-        uniqueTags: [
-          { key: 'highway', value: 'pedestrian' },
+        geometries: ['way'],
+        highwayValues: ['pedestrian'],
+        accessTags: [
           { key: 'vehicle', value: 'permit' },
           { key: 'foot', value: 'designated' },
-          { key: 'emergency', value: 'yes' },
-          { key: 'bicycle', value: 'yes @ (xx:xx-xx:xx)' },
-          { key: 'bicycle', value: '3=yes @ (18:30-11:00)' },
+          { key: 'bus', value: 'yes' },
+        ],
+        uniqueTags: [{ key: 'emergency', value: 'yes' }],
+        optionalTags: [
+          { key: 'bicycle', value: 'yes' },
           { key: 'vehicle:conditional', value: 'yes @ delivery' },
-          { key: 'vehicle:conditional', value: 'delivery @ (18:30-11:00)' },
-          { key: 'vehicle:conditional', value: 'delivery @ (18:30-11:00 AND weight<10)' },
           { key: 'taxi', value: 'destination' },
-          { key: 'taxi:conditional', value: 'destination @ (18:30-11:00)' },
         ],
       },
     ],
@@ -1581,25 +1567,8 @@ export const _direction: SignType[] = [
     descriptiveName: 'End of pedestrian area',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [
-      {
-        geometries: ['node'],
-        accessTags: [{ key: 'bus', value: 'yes' }],
-        uniqueTags: [
-          { key: 'highway', value: 'pedestrian' },
-          { key: 'vehicle', value: 'permit' },
-          { key: 'foot', value: 'designated' },
-          { key: 'emergency', value: 'yes' },
-          { key: 'bicycle', value: 'yes @ (xx:xx-xx:xx)' },
-          { key: 'bicycle', value: '3=yes @ (18:30-11:00)' },
-          { key: 'vehicle:conditional', value: 'yes @ delivery' },
-          { key: 'vehicle:conditional', value: 'delivery @ (18:30-11:00)' },
-          { key: 'vehicle:conditional', value: 'delivery @ (18:30-11:00 AND weight<10)' },
-          { key: 'taxi', value: 'destination' },
-          { key: 'taxi:conditional', value: 'destination @ (18:30-11:00)' },
-        ],
-      },
-    ],
+    tagRecommendationsByGeometry: 'none',
+    taggingSuggestionsQa: 'none',
     catalogue: { signCategory: 'traffic_sign' },
     image: {
       kind: 'remote',
@@ -1614,25 +1583,8 @@ export const _direction: SignType[] = [
     descriptiveName: "Doesn't exist anymore",
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [
-      {
-        geometries: ['node'],
-        accessTags: [{ key: 'bus', value: 'yes' }],
-        uniqueTags: [
-          { key: 'highway', value: 'pedestrian' },
-          { key: 'vehicle', value: 'permit' },
-          { key: 'foot', value: 'designated' },
-          { key: 'emergency', value: 'yes' },
-          { key: 'bicycle', value: 'yes @ (xx:xx-xx:xx)' },
-          { key: 'bicycle', value: '3=yes @ (18:30-11:00)' },
-          { key: 'vehicle:conditional', value: 'yes @ delivery' },
-          { key: 'vehicle:conditional', value: 'delivery @ (18:30-11:00)' },
-          { key: 'vehicle:conditional', value: 'delivery @ (18:30-11:00 AND weight<10)' },
-          { key: 'taxi', value: 'destination' },
-          { key: 'taxi:conditional', value: 'destination @ (18:30-11:00)' },
-        ],
-      },
-    ],
+    tagRecommendationsByGeometry: 'none',
+    taggingSuggestionsQa: 'none',
     catalogue: { signCategory: 'traffic_sign' },
     image: {
       kind: 'remote',
@@ -1647,25 +1599,8 @@ export const _direction: SignType[] = [
     descriptiveName: "Doesn't exist anymore",
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [
-      {
-        geometries: ['node'],
-        accessTags: [{ key: 'bus', value: 'yes' }],
-        uniqueTags: [
-          { key: 'highway', value: 'pedestrian' },
-          { key: 'vehicle', value: 'permit' },
-          { key: 'foot', value: 'designated' },
-          { key: 'emergency', value: 'yes' },
-          { key: 'bicycle', value: 'yes @ (xx:xx-xx:xx)' },
-          { key: 'bicycle', value: '3=yes @ (18:30-11:00)' },
-          { key: 'vehicle:conditional', value: 'yes @ delivery' },
-          { key: 'vehicle:conditional', value: 'delivery @ (18:30-11:00)' },
-          { key: 'vehicle:conditional', value: 'delivery @ (18:30-11:00 AND weight<10)' },
-          { key: 'taxi', value: 'destination' },
-          { key: 'taxi:conditional', value: 'destination @ (18:30-11:00)' },
-        ],
-      },
-    ],
+    tagRecommendationsByGeometry: 'none',
+    taggingSuggestionsQa: 'none',
     catalogue: { signCategory: 'traffic_sign' },
     image: {
       kind: 'remote',
@@ -1681,7 +1616,21 @@ export const _direction: SignType[] = [
       'Start of road dedicated to bicycle traffic untill sign F113 or until the next junction. This sign was removed from the Wegcode on 1 April 2023. The signs have to be replaced by the ones below by 1 January 2035.',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: sharedMaxspeedRecommendation('30'),
+    tagRecommendationsByGeometry: [
+      {
+        geometries: ['way'],
+        highwayValues: [],
+        accessTags: [{ key: 'bicycle', value: 'designated' }],
+        uniqueTags: [
+          { key: 'cyclestreet', value: 'yes' },
+          { key: 'source:maxspeed', value: 'sign' },
+        ],
+        conditionalTags: [
+          { key: 'maxspeed', value: '30' },
+          { key: 'overtaking:motor_vehicle', value: 'no' },
+        ],
+      },
+    ],
     catalogue: { signCategory: 'traffic_sign' },
     image: {
       kind: 'remote',
@@ -1697,7 +1646,21 @@ export const _direction: SignType[] = [
       'Traffic signs lose their meaning ZF111 with "Zone" validity or stating "Fietsstraat" Replaced by R17 on 01/01/2035 wegcode.be Start of zone dedicated to bicycle traffic until sign F111/. This sign was removed from the Wegcode on 1 April 2023. The signs can still be kept untill 1 January 2032.',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: sharedMaxspeedRecommendation('30'),
+    tagRecommendationsByGeometry: [
+      {
+        geometries: ['way'],
+        highwayValues: [],
+        accessTags: [{ key: 'bicycle', value: 'designated' }],
+        uniqueTags: [
+          { key: 'cyclestreet', value: 'yes' },
+          { key: 'source:maxspeed', value: 'sign' },
+        ],
+        conditionalTags: [
+          { key: 'maxspeed', value: '30' },
+          { key: 'overtaking:motor_vehicle', value: 'no' },
+        ],
+      },
+    ],
     catalogue: { signCategory: 'traffic_sign' },
     image: {
       kind: 'remote',
@@ -1778,9 +1741,8 @@ export const _direction: SignType[] = [
     descriptiveName: 'Start of an airport area.',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [
-      { geometries: ['way'], uniqueTags: [{ key: 'boundary', value: 'low_emission_zone' }] },
-    ],
+    tagRecommendationsByGeometry: 'none',
+    taggingSuggestionsQa: 'none',
     catalogue: { signCategory: 'traffic_sign' },
     image: {
       kind: 'remote',
@@ -1795,9 +1757,8 @@ export const _direction: SignType[] = [
     descriptiveName: 'End of an airport area.',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [
-      { geometries: ['way'], uniqueTags: [{ key: 'boundary', value: 'low_emission_zone' }] },
-    ],
+    tagRecommendationsByGeometry: 'none',
+    taggingSuggestionsQa: 'none',
     catalogue: { signCategory: 'traffic_sign' },
     image: {
       kind: 'remote',

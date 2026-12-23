@@ -77,7 +77,7 @@ export const _Road_Works: SignType[] = [
     osmValuePart: 'T1-16',
     signId: 'T1-16',
     name: 'T1-16',
-    descriptiveName: 'Roadwork 1&nbsp;km ahead',
+    descriptiveName: 'Roadwork 1 km ahead',
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [{ geometries: ['way'], highwayValues: [] }],

@@ -45,9 +45,7 @@ export const _regulatory__Ra_series_right_of_way: SignType[] = [
     descriptiveName: 'School crossing',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [
-      { geometries: ['node'], uniqueTags: [{ key: 'highway', value: 'crossing' }] },
-    ],
+    tagRecommendationsByGeometry: [{ geometries: ['node'], highwayValues: ['crossing'] }],
     comments: [],
     catalogue: {
       signCategory: 'traffic_sign',
@@ -65,9 +63,7 @@ export const _regulatory__Ra_series_right_of_way: SignType[] = [
     descriptiveName: 'Pedestrian crosswalk',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [
-      { geometries: ['node'], uniqueTags: [{ key: 'highway', value: 'crossing' }] },
-    ],
+    tagRecommendationsByGeometry: [{ geometries: ['node'], highwayValues: ['crossing'] }],
     comments: [],
     catalogue: {
       signCategory: 'traffic_sign',
@@ -85,9 +81,7 @@ export const _regulatory__Ra_series_right_of_way: SignType[] = [
     descriptiveName: 'Pedestrian crosswalk (overhead)',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [
-      { geometries: ['node'], uniqueTags: [{ key: 'highway', value: 'crossing' }] },
-    ],
+    tagRecommendationsByGeometry: [{ geometries: ['node'], highwayValues: ['crossing'] }],
     comments: [],
     catalogue: {
       signCategory: 'traffic_sign',

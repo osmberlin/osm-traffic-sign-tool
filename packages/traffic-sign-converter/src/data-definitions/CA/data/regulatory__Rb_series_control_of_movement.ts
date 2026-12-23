@@ -10,11 +10,17 @@ export const _regulatory__Rb_series_control_of_movement: SignType[] = [
   {
     osmValuePart: 'Rb-1',
     signId: 'Rb-1',
+    signValue: 50,
     name: 'Rb-1',
     descriptiveName: 'Maximum speed',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: sharedMaxspeedRecommendation(),
+    valuePrompt: {
+      prompt: 'Speed in km/h',
+      defaultValue: '50',
+      format: 'integer',
+    },
+    tagRecommendationsByGeometry: sharedMaxspeedRecommendation('50'),
     comments: [],
     catalogue: {
       signCategory: 'traffic_sign',
@@ -28,12 +34,22 @@ export const _regulatory__Rb_series_control_of_movement: SignType[] = [
   {
     osmValuePart: 'Rb-2',
     signId: 'Rb-2',
+    signValue: 70,
     name: 'Rb-2',
     descriptiveName: 'Truck maximum speed',
     description: null,
     kind: 'traffic_sign',
+    valuePrompt: {
+      prompt: 'Speed in km/h',
+      defaultValue: '70',
+      format: 'integer',
+    },
     tagRecommendationsByGeometry: [
-      { geometries: ['way'], highwayValues: [], uniqueTags: [{ key: 'maxspeed:hgv', value: '$' }] },
+      {
+        geometries: ['way'],
+        highwayValues: [],
+        conditionalTags: [{ key: 'maxspeed:hgv', value: '70' }],
+      },
     ],
     comments: [],
     catalogue: {
@@ -48,15 +64,26 @@ export const _regulatory__Rb_series_control_of_movement: SignType[] = [
   {
     osmValuePart: 'Rb-3',
     signId: 'Rb-3',
+    signValue: 60,
     name: 'Rb-3',
     descriptiveName: 'Night maximum speed',
     description: null,
     kind: 'traffic_sign',
+    valuePrompt: {
+      prompt: 'Speed in km/h',
+      defaultValue: '60',
+      format: 'integer',
+    },
     tagRecommendationsByGeometry: [
       {
         geometries: ['way'],
         highwayValues: [],
-        uniqueTags: [{ key: 'maxspeed:conditional', value: '$' }],
+        uniqueTags: [
+          {
+            key: 'maxspeed:conditional',
+            valueTemplate: '$ @ (sunset-sunrise)',
+          },
+        ],
       },
     ],
     comments: [],
@@ -72,12 +99,22 @@ export const _regulatory__Rb_series_control_of_movement: SignType[] = [
   {
     osmValuePart: 'Rb-4',
     signId: 'Rb-4',
+    signValue: 50,
     name: 'Rb-4',
     descriptiveName: 'Minimum speed',
     description: null,
     kind: 'traffic_sign',
+    valuePrompt: {
+      prompt: 'Speed in km/h',
+      defaultValue: '50',
+      format: 'integer',
+    },
     tagRecommendationsByGeometry: [
-      { geometries: ['way'], highwayValues: [], uniqueTags: [{ key: 'minspeed', value: '$' }] },
+      {
+        geometries: ['way'],
+        highwayValues: [],
+        uniqueTags: [{ key: 'minspeed' }],
+      },
     ],
     comments: [],
     catalogue: {
@@ -97,7 +134,10 @@ export const _regulatory__Rb_series_control_of_movement: SignType[] = [
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
-      { geometries: ['node'], uniqueTags: [{ key: 'restriction', value: 'no_straight_on' }] },
+      {
+        geometries: ['node'],
+        uniqueTags: [{ key: 'restriction', value: 'no_straight_on' }],
+      },
     ],
     comments: [],
     catalogue: {
@@ -117,7 +157,10 @@ export const _regulatory__Rb_series_control_of_movement: SignType[] = [
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
-      { geometries: ['node'], uniqueTags: [{ key: 'restriction', value: 'no_right_turn' }] },
+      {
+        geometries: ['node'],
+        uniqueTags: [{ key: 'restriction', value: 'no_right_turn' }],
+      },
     ],
     comments: [],
     catalogue: {
@@ -137,7 +180,10 @@ export const _regulatory__Rb_series_control_of_movement: SignType[] = [
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
-      { geometries: ['node'], uniqueTags: [{ key: 'restriction', value: 'no_left_turn' }] },
+      {
+        geometries: ['node'],
+        uniqueTags: [{ key: 'restriction', value: 'no_left_turn' }],
+      },
     ],
     comments: [],
     catalogue: {
@@ -157,7 +203,10 @@ export const _regulatory__Rb_series_control_of_movement: SignType[] = [
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
-      { geometries: ['node'], uniqueTags: [{ key: 'restriction', value: 'only_left_turn' }] },
+      {
+        geometries: ['node'],
+        uniqueTags: [{ key: 'restriction', value: 'only_left_turn' }],
+      },
     ],
     comments: [],
     catalogue: {
@@ -177,7 +226,10 @@ export const _regulatory__Rb_series_control_of_movement: SignType[] = [
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
-      { geometries: ['node'], uniqueTags: [{ key: 'restriction', value: 'only_right_turn' }] },
+      {
+        geometries: ['node'],
+        uniqueTags: [{ key: 'restriction', value: 'only_right_turn' }],
+      },
     ],
     comments: [],
     catalogue: {
@@ -197,7 +249,10 @@ export const _regulatory__Rb_series_control_of_movement: SignType[] = [
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
-      { geometries: ['node'], uniqueTags: [{ key: 'restriction', value: 'only_straight_on' }] },
+      {
+        geometries: ['node'],
+        uniqueTags: [{ key: 'restriction', value: 'only_straight_on' }],
+      },
     ],
     comments: [],
     catalogue: {
@@ -217,7 +272,10 @@ export const _regulatory__Rb_series_control_of_movement: SignType[] = [
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
-      { geometries: ['node'], uniqueTags: [{ key: 'restriction', value: 'no_u_turn' }] },
+      {
+        geometries: ['node'],
+        uniqueTags: [{ key: 'restriction', value: 'no_u_turn' }],
+      },
     ],
     comments: [],
     catalogue: {
@@ -364,7 +422,11 @@ export const _regulatory__Rb_series_control_of_movement: SignType[] = [
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
-      { geometries: ['way'], highwayValues: [], uniqueTags: [{ key: 'oneway', value: 'no' }] },
+      {
+        geometries: ['way'],
+        highwayValues: [],
+        uniqueTags: [{ key: 'oneway', value: 'no' }],
+      },
     ],
     comments: [],
     catalogue: {
@@ -410,7 +472,13 @@ export const _regulatory__Rb_series_control_of_movement: SignType[] = [
     descriptiveName: 'Do not pass',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: sharedAccessBanRecommendation('vehicle'),
+    tagRecommendationsByGeometry: [
+      {
+        geometries: ['way'],
+        highwayValues: [],
+        conditionalTags: [{ key: 'overtaking', value: 'no' }],
+      },
+    ],
     comments: [],
     catalogue: {
       signCategory: 'traffic_sign',
@@ -429,7 +497,11 @@ export const _regulatory__Rb_series_control_of_movement: SignType[] = [
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
-      { geometries: ['way'], highwayValues: [], uniqueTags: [{ key: 'overtaking', value: 'yes' }] },
+      {
+        geometries: ['way'],
+        highwayValues: [],
+        uniqueTags: [{ key: 'overtaking', value: 'yes' }],
+      },
     ],
     comments: [],
     catalogue: {
@@ -583,7 +655,11 @@ export const _regulatory__Rb_series_control_of_movement: SignType[] = [
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
-      { geometries: ['way'], highwayValues: [], uniqueTags: [{ key: 'turn', value: 'left' }] },
+      {
+        geometries: ['way'],
+        highwayValues: [],
+        uniqueTags: [{ key: 'turn', value: 'left' }],
+      },
     ],
     comments: [],
     catalogue: {
@@ -603,7 +679,11 @@ export const _regulatory__Rb_series_control_of_movement: SignType[] = [
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
-      { geometries: ['way'], highwayValues: [], uniqueTags: [{ key: 'turn', value: 'right' }] },
+      {
+        geometries: ['way'],
+        highwayValues: [],
+        uniqueTags: [{ key: 'turn', value: 'right' }],
+      },
     ],
     comments: [],
     catalogue: {
@@ -623,7 +703,11 @@ export const _regulatory__Rb_series_control_of_movement: SignType[] = [
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
-      { geometries: ['way'], highwayValues: [], uniqueTags: [{ key: 'turn', value: '$' }] },
+      {
+        geometries: ['way'],
+        highwayValues: [],
+        uniqueTags: [{ key: 'turn', value: 'left;through' }],
+      },
     ],
     comments: [],
     catalogue: {
@@ -643,7 +727,11 @@ export const _regulatory__Rb_series_control_of_movement: SignType[] = [
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
-      { geometries: ['way'], highwayValues: [], uniqueTags: [{ key: 'turn', value: '$' }] },
+      {
+        geometries: ['way'],
+        highwayValues: [],
+        uniqueTags: [{ key: 'turn', value: 'through;right' }],
+      },
     ],
     comments: [],
     catalogue: {
@@ -663,7 +751,11 @@ export const _regulatory__Rb_series_control_of_movement: SignType[] = [
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
-      { geometries: ['way'], highwayValues: [], uniqueTags: [{ key: 'turn', value: '$' }] },
+      {
+        geometries: ['way'],
+        highwayValues: [],
+        uniqueTags: [{ key: 'turn', value: 'left;right' }],
+      },
     ],
     comments: [],
     catalogue: {
@@ -683,7 +775,11 @@ export const _regulatory__Rb_series_control_of_movement: SignType[] = [
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
-      { geometries: ['way'], highwayValues: [], uniqueTags: [{ key: 'turn', value: '$' }] },
+      {
+        geometries: ['way'],
+        highwayValues: [],
+        uniqueTags: [{ key: 'turn', value: 'left;through;right' }],
+      },
     ],
     comments: [],
     catalogue: {
@@ -703,7 +799,11 @@ export const _regulatory__Rb_series_control_of_movement: SignType[] = [
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
-      { geometries: ['way'], highwayValues: [], uniqueTags: [{ key: 'turn', value: '$' }] },
+      {
+        geometries: ['way'],
+        highwayValues: [],
+        uniqueTags: [{ key: 'turn', value: 'through' }],
+      },
     ],
     comments: [],
     catalogue: {
@@ -858,10 +958,18 @@ export const _regulatory__Rb_series_control_of_movement: SignType[] = [
       {
         geometries: ['way'],
         highwayValues: [],
-        uniqueTags: [{ key: 'parking:lane:conditional', value: '$' }],
+        uniqueTags: [
+          { key: 'parking:right:restriction:conditional', valueTemplate: 'no_parking @ ($)' },
+        ],
       },
     ],
     comments: [],
+    signValue: 'Mo-Fr 16:00-18:00',
+    valuePrompt: {
+      prompt: 'Days and times',
+      defaultValue: 'Mo-Fr 16:00-18:00',
+      format: 'text',
+    },
     catalogue: {
       signCategory: 'traffic_sign',
     },
@@ -882,10 +990,16 @@ export const _regulatory__Rb_series_control_of_movement: SignType[] = [
       {
         geometries: ['way'],
         highwayValues: [],
-        uniqueTags: [{ key: 'parking:lane:conditional', value: '$' }],
+        uniqueTags: [{ key: 'parking:right:access:conditional', valueTemplate: 'yes @ ($)' }],
       },
     ],
     comments: [],
+    signValue: 'Mo-Fr 16:00-18:00',
+    valuePrompt: {
+      prompt: 'Days and times',
+      defaultValue: 'Mo-Fr 16:00-18:00',
+      format: 'text',
+    },
     catalogue: {
       signCategory: 'traffic_sign',
     },
@@ -924,10 +1038,18 @@ export const _regulatory__Rb_series_control_of_movement: SignType[] = [
       {
         geometries: ['way'],
         highwayValues: [],
-        uniqueTags: [{ key: 'parking:lane:conditional', value: '$' }],
+        uniqueTags: [
+          { key: 'parking:right:restriction:conditional', valueTemplate: 'no_stopping @ ($)' },
+        ],
       },
     ],
     comments: [],
+    signValue: 'Mo-Fr 16:00-18:00',
+    valuePrompt: {
+      prompt: 'Days and times',
+      defaultValue: 'Mo-Fr 16:00-18:00',
+      format: 'text',
+    },
     catalogue: {
       signCategory: 'traffic_sign',
     },
@@ -944,9 +1066,7 @@ export const _regulatory__Rb_series_control_of_movement: SignType[] = [
     descriptiveName: 'No stopping in bus stop',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [
-      { geometries: ['way'], highwayValues: [], uniqueTags: [{ key: 'parking:lane', value: '$' }] },
-    ],
+    tagRecommendationsByGeometry: sharedParkingRestrictionRecommendation('no_stopping'),
     comments: [],
     catalogue: {
       signCategory: 'traffic_sign',
@@ -964,9 +1084,7 @@ export const _regulatory__Rb_series_control_of_movement: SignType[] = [
     descriptiveName: 'No stopping at tracks',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [
-      { geometries: ['way'], highwayValues: [], uniqueTags: [{ key: 'parking:lane', value: '$' }] },
-    ],
+    tagRecommendationsByGeometry: sharedParkingRestrictionRecommendation('no_stopping'),
     comments: [],
     catalogue: {
       signCategory: 'traffic_sign',
@@ -984,9 +1102,7 @@ export const _regulatory__Rb_series_control_of_movement: SignType[] = [
     descriptiveName: 'No parking in bus stop',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [
-      { geometries: ['way'], highwayValues: [], uniqueTags: [{ key: 'parking:lane', value: '$' }] },
-    ],
+    tagRecommendationsByGeometry: sharedParkingRestrictionRecommendation('no_parking'),
     comments: [],
     catalogue: {
       signCategory: 'traffic_sign',
@@ -1005,7 +1121,11 @@ export const _regulatory__Rb_series_control_of_movement: SignType[] = [
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
-      { geometries: ['way'], highwayValues: [], uniqueTags: [{ key: 'hgv', value: 'designated' }] },
+      {
+        geometries: ['way'],
+        highwayValues: [],
+        uniqueTags: [{ key: 'hgv', value: 'designated' }],
+      },
     ],
     comments: [],
     catalogue: {
@@ -1038,12 +1158,22 @@ export const _regulatory__Rb_series_control_of_movement: SignType[] = [
   {
     osmValuePart: 'Rb-63',
     signId: 'Rb-63',
+    signValue: 5,
     name: 'Rb-63',
     descriptiveName: 'Maximum weight',
     description: null,
     kind: 'traffic_sign',
+    valuePrompt: {
+      prompt: 'Weight in tonnes without unit',
+      defaultValue: '5',
+      format: 'float',
+    },
     tagRecommendationsByGeometry: [
-      { geometries: ['way'], highwayValues: [], uniqueTags: [{ key: 'maxweight', value: '$' }] },
+      {
+        geometries: ['way'],
+        highwayValues: [],
+        conditionalTags: [{ key: 'maxweight', value: '5' }],
+      },
     ],
     comments: [],
     catalogue: {
@@ -1087,7 +1217,11 @@ export const _regulatory__Rb_series_control_of_movement: SignType[] = [
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
-      { geometries: ['way'], highwayValues: [], uniqueTags: [{ key: 'snowmobile', value: 'no' }] },
+      {
+        geometries: ['way'],
+        highwayValues: [],
+        uniqueTags: [{ key: 'snowmobile', value: 'no' }],
+      },
     ],
     comments: [],
     catalogue: {
@@ -1144,7 +1278,11 @@ export const _regulatory__Rb_series_control_of_movement: SignType[] = [
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
-      { geometries: ['way'], highwayValues: [], uniqueTags: [{ key: 'hgv:lanes', value: 'no' }] },
+      {
+        geometries: ['way'],
+        highwayValues: [],
+        uniqueTags: [{ key: 'hgv:lanes', value: 'no' }],
+      },
     ],
     comments: [],
     catalogue: {
@@ -1188,7 +1326,11 @@ export const _regulatory__Rb_series_control_of_movement: SignType[] = [
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
-      { geometries: ['way'], highwayValues: [], uniqueTags: [{ key: 'hazmat', value: 'no' }] },
+      {
+        geometries: ['way'],
+        highwayValues: [],
+        uniqueTags: [{ key: 'hazmat', value: 'no' }],
+      },
     ],
     comments: [],
     catalogue: {
@@ -1345,9 +1487,8 @@ export const _regulatory__Rb_series_control_of_movement: SignType[] = [
     tagRecommendationsByGeometry: [
       {
         geometries: ['way'],
-        highwayValues: [],
+        highwayValues: ['footway'],
         uniqueTags: [
-          { key: 'highway', value: 'footway' },
           { key: 'footway', value: 'sidewalk' },
           { key: 'bicycle', value: 'no' },
         ],
@@ -1469,8 +1610,8 @@ export const _regulatory__Rb_series_control_of_movement: SignType[] = [
     osmValuePart: 'Rb-76-ON',
     signId: 'Rb-76-ON',
     name: 'Rb-76-ON',
-    descriptiveName: 'Rb-76 (Ontario)',
-    description: 'Ontario variant of Rb-76 (distinct from national truck scale advance sign).',
+    descriptiveName: 'Axle load restriction',
+    description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: 'none',
     comments: [],
@@ -1526,7 +1667,7 @@ export const _regulatory__Rb_series_control_of_movement: SignType[] = [
     osmValuePart: 'Rb-71-OHV',
     signId: 'Rb-71-OHV',
     name: 'Rb-71-OHV',
-    descriptiveName: 'No parking except OHV',
+    descriptiveName: 'Off-highway vehicles prohibited',
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: 'none',
@@ -1545,7 +1686,7 @@ export const _regulatory__Rb_series_control_of_movement: SignType[] = [
     osmValuePart: 'Rb-72-cars',
     signId: 'Rb-72-cars',
     name: 'Rb-72-cars',
-    descriptiveName: 'No stopping except cars',
+    descriptiveName: 'Cars prohibited',
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: 'none',
@@ -1588,7 +1729,11 @@ export const _regulatory__Rb_series_control_of_movement: SignType[] = [
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
-      { geometries: ['way'], highwayValues: [], uniqueTags: [{ key: 'cycleway', value: 'lane' }] },
+      {
+        geometries: ['way'],
+        highwayValues: [],
+        uniqueTags: [{ key: 'cycleway', value: 'lane' }],
+      },
     ],
     comments: [],
     catalogue: {
@@ -1604,12 +1749,10 @@ export const _regulatory__Rb_series_control_of_movement: SignType[] = [
     osmValuePart: 'Rb-75-bikelane',
     signId: 'Rb-75-bikelane',
     name: 'Rb-75-bikelane',
-    descriptiveName: 'Bike lane',
+    descriptiveName: 'Bike lane ends',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [
-      { geometries: ['way'], highwayValues: [], uniqueTags: [{ key: 'cycleway', value: 'lane' }] },
-    ],
+    tagRecommendationsByGeometry: [{ geometries: ['way'], highwayValues: [] }],
     comments: [],
     catalogue: {
       signCategory: 'traffic_sign',
@@ -1628,7 +1771,11 @@ export const _regulatory__Rb_series_control_of_movement: SignType[] = [
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
-      { geometries: ['way'], highwayValues: [], uniqueTags: [{ key: 'segregated', value: 'no' }] },
+      {
+        geometries: ['way'],
+        highwayValues: [],
+        uniqueTags: [{ key: 'segregated', value: 'no' }],
+      },
     ],
     comments: [],
     catalogue: {
@@ -1648,7 +1795,11 @@ export const _regulatory__Rb_series_control_of_movement: SignType[] = [
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
-      { geometries: ['way'], highwayValues: [], uniqueTags: [{ key: 'segregated', value: 'yes' }] },
+      {
+        geometries: ['way'],
+        highwayValues: [],
+        uniqueTags: [{ key: 'segregated', value: 'yes' }],
+      },
     ],
     comments: [],
     catalogue: {
@@ -1668,7 +1819,11 @@ export const _regulatory__Rb_series_control_of_movement: SignType[] = [
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
-      { geometries: ['way'], highwayValues: [], uniqueTags: [{ key: 'segregated', value: 'yes' }] },
+      {
+        geometries: ['way'],
+        highwayValues: [],
+        uniqueTags: [{ key: 'segregated', value: 'yes' }],
+      },
     ],
     comments: [],
     catalogue: {

@@ -336,5 +336,4 @@ export const SvgLoadersFR: FRSvgLoaderMap = {
   FR_SU3: () => import('./svgs/FR_SU3.svg'),
   FR_SU4: () => import('./svgs/FR_SU4.svg'),
   FR_SU5: () => import('./svgs/FR_SU5.svg'),
-  FR_zone30: () => import('./svgs/FR_zone30.svg'),
 }

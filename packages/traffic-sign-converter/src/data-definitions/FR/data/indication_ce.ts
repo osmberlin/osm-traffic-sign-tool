@@ -153,9 +153,16 @@ export const _indication_ce: SignType[] = [
     tagRecommendationsByGeometry: [
       {
         geometries: ['way'],
-        uniqueTags: [
+        optionalTags: [
           { key: 'tourism', value: 'bed_and_breakfast' },
           { key: 'tourism', value: 'guest_house' },
+        ],
+        comments: [
+          {
+            lang: 'fr',
+            comment:
+              'tourism=bed_and_breakfast pour un gîte, tourism=guest_house pour une chambre d’hôtes.',
+          },
         ],
       },
     ],
@@ -177,11 +184,8 @@ export const _indication_ce: SignType[] = [
     tagRecommendationsByGeometry: [
       {
         geometries: ['way'],
+        highwayValues: ['path', 'track'],
         accessTags: [{ key: 'foot', value: 'yes' }],
-        uniqueTags: [
-          { key: 'highway', value: 'path' },
-          { key: 'highway', value: 'track' },
-        ],
       },
     ],
     catalogue: { signCategory: 'signpost' },
@@ -232,9 +236,7 @@ export const _indication_ce: SignType[] = [
     descriptiveName: 'Gare auto/train.',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [
-      { geometries: ['way'], uniqueTags: [{ key: 'KEY', value: 'VALUE' }] },
-    ],
+    tagRecommendationsByGeometry: [{ geometries: ['way'] }],
     catalogue: { signCategory: 'signpost' },
     image: {
       kind: 'remote',
@@ -438,9 +440,16 @@ export const _indication_ce: SignType[] = [
     tagRecommendationsByGeometry: [
       {
         geometries: ['way'],
-        uniqueTags: [
+        optionalTags: [
           { key: 'aerialway', value: 'chair_lift' },
           { key: 'aerialway', value: 'gondola' },
+        ],
+        comments: [
+          {
+            lang: 'fr',
+            comment:
+              'aerialway=chair_lift pour un télésiège, aerialway=gondola pour une télécabine.',
+          },
         ],
       },
     ],
@@ -496,9 +505,13 @@ export const _indication_ce: SignType[] = [
     tagRecommendationsByGeometry: [
       {
         geometries: ['way'],
-        uniqueTags: [
-          { key: 'amenity', value: 'sanitary_dump_station' },
-          { key: 'sanitary_dump_station', value: '3=yes' },
+        uniqueTags: [{ key: 'amenity', value: 'sanitary_dump_station' }],
+        optionalTags: [{ key: 'sanitary_dump_station', value: 'yes' }],
+        comments: [
+          {
+            lang: 'fr',
+            comment: 'sanitary_dump_station=yes pour une station dans l’enceinte d’un camping.',
+          },
         ],
       },
     ],

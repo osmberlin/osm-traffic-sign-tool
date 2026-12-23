@@ -1,6 +1,5 @@
 /** Width and height of each bundled SVG (from its `viewBox`), keyed like `loaders.ts`. */
 export const SvgDimensionsBE: Record<string, { width: number; height: number }> = {
-  BE__: { width: 2511, height: 2503 },
   BE_A11: { width: 95.797, height: 83.713 },
   BE_A13: { width: 95.797, height: 83.703 },
   BE_A14: { width: 96.082, height: 84.307 },

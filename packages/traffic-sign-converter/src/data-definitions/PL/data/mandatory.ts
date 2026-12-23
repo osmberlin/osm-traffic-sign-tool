@@ -174,13 +174,7 @@ export const _mandatory: SignType[] = [
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
-      {
-        geometries: ['way'],
-        uniqueTags: [
-          { key: 'junction', value: 'roundabout' },
-          { key: 'highway', value: 'mini_roundabout' },
-        ],
-      },
+      { geometries: ['way'], uniqueTags: [{ key: 'junction', value: 'roundabout' }] },
     ],
     catalogue: { signCategory: 'traffic_sign' },
     image: {
@@ -196,9 +190,7 @@ export const _mandatory: SignType[] = [
     descriptiveName: 'C-13: droga dla rowerów',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [
-      { geometries: ['way'], uniqueTags: [{ key: 'highway', value: 'cycleway' }] },
-    ],
+    tagRecommendationsByGeometry: [{ geometries: ['way'], highwayValues: ['cycleway'] }],
     catalogue: { signCategory: 'traffic_sign' },
     image: {
       kind: 'remote',
@@ -228,8 +220,14 @@ export const _mandatory: SignType[] = [
     descriptiveName: 'C-14: nakaz utrzymywania prędkości minimalnej 30 km/h',
     description: null,
     kind: 'traffic_sign',
+    signValue: 30,
+    valuePrompt: {
+      prompt: 'Prędkość minimalna w km/h',
+      defaultValue: '30',
+      format: 'integer',
+    },
     tagRecommendationsByGeometry: [
-      { geometries: ['way'], uniqueTags: [{ key: 'minspeed', value: '30' }] },
+      { geometries: ['way'], conditionalTags: [{ key: 'minspeed', value: '30' }] },
     ],
     catalogue: { signCategory: 'traffic_sign' },
     image: {
@@ -261,13 +259,7 @@ export const _mandatory: SignType[] = [
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
-      {
-        geometries: ['way'],
-        uniqueTags: [
-          { key: 'highway', value: 'pedestrian' },
-          { key: 'highway', value: 'footway' },
-        ],
-      },
+      { geometries: ['way'], highwayValues: ['pedestrian', 'footway'] },
     ],
     catalogue: { signCategory: 'traffic_sign' },
     image: {
@@ -301,13 +293,11 @@ export const _mandatory: SignType[] = [
     tagRecommendationsByGeometry: [
       {
         geometries: ['way'],
+        highwayValues: ['path'],
+        uniqueTags: [{ key: 'segregated', value: 'no' }],
         accessTags: [
           { key: 'foot', value: 'designated' },
           { key: 'bicycle', value: 'designated' },
-        ],
-        uniqueTags: [
-          { key: 'highway', value: 'path' },
-          { key: 'segregated', value: 'no' },
         ],
       },
     ],

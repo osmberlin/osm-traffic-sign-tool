@@ -90,8 +90,14 @@ export const _warning: SignType[] = [
     descriptiveName: 'Steep descent (about 150m after the sign)',
     description: null,
     kind: 'traffic_sign',
+    signValue: 10,
+    valuePrompt: {
+      prompt: 'Gradient in percent without unit',
+      defaultValue: '10',
+      format: 'integer',
+    },
     tagRecommendationsByGeometry: [
-      { geometries: ['way'], uniqueTags: [{ key: 'incline', value: '-10%' }] },
+      { geometries: ['way'], uniqueTags: [{ key: 'incline', valueTemplate: '-$%' }] },
     ],
     catalogue: { signCategory: 'hazard_sign' },
     image: {
@@ -107,8 +113,14 @@ export const _warning: SignType[] = [
     descriptiveName: 'Steep ascent (about 150m after the sign)',
     description: null,
     kind: 'traffic_sign',
+    signValue: 10,
+    valuePrompt: {
+      prompt: 'Gradient in percent without unit',
+      defaultValue: '10',
+      format: 'integer',
+    },
     tagRecommendationsByGeometry: [
-      { geometries: ['way'], uniqueTags: [{ key: 'incline', value: '10%' }] },
+      { geometries: ['way'], uniqueTags: [{ key: 'incline', valueTemplate: '$%' }] },
     ],
     catalogue: { signCategory: 'hazard_sign' },
     image: {
@@ -127,7 +139,7 @@ export const _warning: SignType[] = [
     tagRecommendationsByGeometry: [
       {
         geometries: ['way'],
-        uniqueTags: [
+        optionalTags: [
           { key: 'traffic_calming', value: 'chicane' },
           { key: 'traffic_calming', value: 'choker' },
         ],
@@ -144,13 +156,13 @@ export const _warning: SignType[] = [
     osmValuePart: 'A7b',
     signId: 'A7b',
     name: 'Sign A7b',
-    descriptiveName: 'Steep ascent (about 150m after the sign)',
+    descriptiveName: 'Road narrows (about 150m after the sign)',
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
       {
         geometries: ['way'],
-        uniqueTags: [
+        optionalTags: [
           { key: 'traffic_calming', value: 'chicane' },
           { key: 'traffic_calming', value: 'choker' },
         ],
@@ -167,13 +179,13 @@ export const _warning: SignType[] = [
     osmValuePart: 'A7c',
     signId: 'A7c',
     name: 'Sign A7c',
-    descriptiveName: 'Steep ascent (about 150m after the sign)',
+    descriptiveName: 'Road narrows (about 150m after the sign)',
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
       {
         geometries: ['way'],
-        uniqueTags: [
+        optionalTags: [
           { key: 'traffic_calming', value: 'chicane' },
           { key: 'traffic_calming', value: 'choker' },
         ],
@@ -253,7 +265,7 @@ export const _warning: SignType[] = [
     tagRecommendationsByGeometry: [
       {
         geometries: ['way'],
-        uniqueTags: [
+        optionalTags: [
           { key: 'traffic_calming', value: 'bump' },
           { key: 'traffic_calming', value: 'hump' },
           { key: 'traffic_calming', value: 'table' },
@@ -329,9 +341,9 @@ export const _warning: SignType[] = [
     tagRecommendationsByGeometry: [
       {
         geometries: ['node'],
+        highwayValues: ['crossing'],
         uniqueTags: [
           { key: 'hazard', value: 'pedestrians' },
-          { key: 'highway', value: 'crossing' },
           { key: 'crossing_ref', value: 'zebra' },
         ],
       },
@@ -353,10 +365,8 @@ export const _warning: SignType[] = [
     tagRecommendationsByGeometry: [
       {
         geometries: ['way'],
-        uniqueTags: [
-          { key: 'hazard', value: 'children' },
-          { key: 'hazard', value: 'school_zone' },
-        ],
+        uniqueTags: [{ key: 'hazard', value: 'children' }],
+        optionalTags: [{ key: 'hazard', value: 'school_zone' }],
       },
     ],
     catalogue: { signCategory: 'hazard_sign' },
@@ -454,9 +464,7 @@ export const _warning: SignType[] = [
     descriptiveName: 'Traffic lights (about 150m after the sign)',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [
-      { geometries: ['node'], uniqueTags: [{ key: 'highway', value: 'traffic_signals' }] },
-    ],
+    tagRecommendationsByGeometry: [{ geometries: ['node'], highwayValues: ['traffic_signals'] }],
     catalogue: { signCategory: 'hazard_sign' },
     image: {
       kind: 'remote',

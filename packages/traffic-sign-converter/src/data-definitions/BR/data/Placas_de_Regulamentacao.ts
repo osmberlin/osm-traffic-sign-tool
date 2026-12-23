@@ -1,4 +1,8 @@
-import { sharedPriorityRecommendation } from '../../sharedRecommendationPresets.js'
+import {
+  sharedMaxspeedRecommendation,
+  sharedParkingRestrictionRecommendation,
+  sharedPriorityRecommendation,
+} from '../../sharedRecommendationPresets.js'
 import type { SignType } from '../../TrafficSignDataTypes.js'
 
 export const _Placas_de_Regulamentacao: SignType[] = [
@@ -140,7 +144,7 @@ export const _Placas_de_Regulamentacao: SignType[] = [
     descriptiveName: 'Proibido Estacionar',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [{ geometries: ['way'], highwayValues: [] }],
+    tagRecommendationsByGeometry: sharedParkingRestrictionRecommendation('no_parking'),
     comments: [],
     catalogue: {
       signCategory: 'traffic_sign',
@@ -182,7 +186,7 @@ export const _Placas_de_Regulamentacao: SignType[] = [
     descriptiveName: 'Proibido Parar e Estacionar',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [{ geometries: ['way'], highwayValues: [] }],
+    tagRecommendationsByGeometry: sharedParkingRestrictionRecommendation('no_stopping'),
     comments: [],
     catalogue: {
       signCategory: 'traffic_sign',
@@ -200,7 +204,13 @@ export const _Placas_de_Regulamentacao: SignType[] = [
     descriptiveName: 'Proibido Ultrapassar',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [{ geometries: ['way'], highwayValues: [] }],
+    tagRecommendationsByGeometry: [
+      {
+        geometries: ['way'],
+        highwayValues: [],
+        conditionalTags: [{ key: 'overtaking', value: 'no' }],
+      },
+    ],
     comments: [],
     catalogue: {
       signCategory: 'traffic_sign',
@@ -218,7 +228,13 @@ export const _Placas_de_Regulamentacao: SignType[] = [
     descriptiveName: 'Proibido mudar de faixa da esquerda para direita',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [{ geometries: ['way'], highwayValues: [] }],
+    tagRecommendationsByGeometry: [
+      {
+        geometries: ['way'],
+        highwayValues: [],
+        uniqueTags: [{ key: 'change', value: 'not_right' }],
+      },
+    ],
     comments: [],
     catalogue: {
       signCategory: 'traffic_sign',
@@ -236,7 +252,13 @@ export const _Placas_de_Regulamentacao: SignType[] = [
     descriptiveName: 'Proibido mudar de faixa da direita para esquerda',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [{ geometries: ['way'], highwayValues: [] }],
+    tagRecommendationsByGeometry: [
+      {
+        geometries: ['way'],
+        highwayValues: [],
+        uniqueTags: [{ key: 'change', value: 'not_left' }],
+      },
+    ],
     comments: [],
     catalogue: {
       signCategory: 'traffic_sign',
@@ -254,7 +276,9 @@ export const _Placas_de_Regulamentacao: SignType[] = [
     descriptiveName: 'Proibido trânsito de caminhões',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [{ geometries: ['way'], highwayValues: [] }],
+    tagRecommendationsByGeometry: [
+      { geometries: ['way'], highwayValues: [], accessTags: [{ key: 'hgv', value: 'no' }] },
+    ],
     comments: [],
     catalogue: {
       signCategory: 'traffic_sign',
@@ -272,7 +296,13 @@ export const _Placas_de_Regulamentacao: SignType[] = [
     descriptiveName: 'Proibido Trânsito de Veículos Automotores',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [{ geometries: ['way'], highwayValues: [] }],
+    tagRecommendationsByGeometry: [
+      {
+        geometries: ['way'],
+        highwayValues: [],
+        accessTags: [{ key: 'motor_vehicle', value: 'no' }],
+      },
+    ],
     comments: [],
     catalogue: {
       signCategory: 'traffic_sign',
@@ -290,7 +320,9 @@ export const _Placas_de_Regulamentacao: SignType[] = [
     descriptiveName: 'Proibido Trânsito de Veículos de Tração Animal',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [{ geometries: ['way'], highwayValues: [] }],
+    tagRecommendationsByGeometry: [
+      { geometries: ['way'], highwayValues: [], accessTags: [{ key: 'carriage', value: 'no' }] },
+    ],
     comments: [],
     catalogue: {
       signCategory: 'traffic_sign',
@@ -308,7 +340,9 @@ export const _Placas_de_Regulamentacao: SignType[] = [
     descriptiveName: 'Proibido Trânsito de Bicicletas',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [{ geometries: ['way'], highwayValues: [] }],
+    tagRecommendationsByGeometry: [
+      { geometries: ['way'], highwayValues: [], accessTags: [{ key: 'bicycle', value: 'no' }] },
+    ],
     comments: [],
     catalogue: {
       signCategory: 'traffic_sign',
@@ -326,7 +360,13 @@ export const _Placas_de_Regulamentacao: SignType[] = [
     descriptiveName: 'Proibido Trânsito de Máquinas Agrícolas',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [{ geometries: ['way'], highwayValues: [] }],
+    tagRecommendationsByGeometry: [
+      {
+        geometries: ['way'],
+        highwayValues: [],
+        accessTags: [{ key: 'agricultural', value: 'no' }],
+      },
+    ],
     comments: [],
     catalogue: {
       signCategory: 'traffic_sign',
@@ -340,11 +380,23 @@ export const _Placas_de_Regulamentacao: SignType[] = [
   {
     osmValuePart: 'R-14',
     signId: 'R-14',
+    signValue: 10,
     name: 'R-14',
     descriptiveName: 'Carga Máxima Permitida',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [{ geometries: ['way'], highwayValues: [] }],
+    valuePrompt: {
+      prompt: 'Peso em toneladas, sem unidade',
+      defaultValue: '10',
+      format: 'float',
+    },
+    tagRecommendationsByGeometry: [
+      {
+        geometries: ['way'],
+        highwayValues: [],
+        conditionalTags: [{ key: 'maxweight', value: '10' }],
+      },
+    ],
     comments: [],
     catalogue: {
       signCategory: 'traffic_sign',
@@ -358,11 +410,23 @@ export const _Placas_de_Regulamentacao: SignType[] = [
   {
     osmValuePart: 'R-15',
     signId: 'R-15',
+    signValue: 4.5,
     name: 'R-15',
     descriptiveName: 'Altura Máxima Permitida',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [{ geometries: ['way'], highwayValues: [] }],
+    valuePrompt: {
+      prompt: 'Altura em metros, sem unidade',
+      defaultValue: '4.5',
+      format: 'float',
+    },
+    tagRecommendationsByGeometry: [
+      {
+        geometries: ['way'],
+        highwayValues: [],
+        conditionalTags: [{ key: 'maxheight', value: '4.5' }],
+      },
+    ],
     comments: [],
     catalogue: {
       signCategory: 'traffic_sign',
@@ -376,11 +440,23 @@ export const _Placas_de_Regulamentacao: SignType[] = [
   {
     osmValuePart: 'R-16',
     signId: 'R-16',
+    signValue: 3,
     name: 'R-16',
     descriptiveName: 'Largura Máxima Permitida',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [{ geometries: ['way'], highwayValues: [] }],
+    valuePrompt: {
+      prompt: 'Largura em metros, sem unidade',
+      defaultValue: '3',
+      format: 'float',
+    },
+    tagRecommendationsByGeometry: [
+      {
+        geometries: ['way'],
+        highwayValues: [],
+        conditionalTags: [{ key: 'maxwidth', value: '3' }],
+      },
+    ],
     comments: [],
     catalogue: {
       signCategory: 'traffic_sign',
@@ -394,11 +470,23 @@ export const _Placas_de_Regulamentacao: SignType[] = [
   {
     osmValuePart: 'R-17',
     signId: 'R-17',
+    signValue: 2,
     name: 'R-17',
     descriptiveName: 'Peso Máximo Permitido por Eixo',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [{ geometries: ['way'], highwayValues: [] }],
+    valuePrompt: {
+      prompt: 'Peso em toneladas, sem unidade',
+      defaultValue: '2',
+      format: 'float',
+    },
+    tagRecommendationsByGeometry: [
+      {
+        geometries: ['way'],
+        highwayValues: [],
+        conditionalTags: [{ key: 'maxaxleload', value: '2' }],
+      },
+    ],
     comments: [],
     catalogue: {
       signCategory: 'traffic_sign',
@@ -412,11 +500,23 @@ export const _Placas_de_Regulamentacao: SignType[] = [
   {
     osmValuePart: 'R-18',
     signId: 'R-18',
+    signValue: 10,
     name: 'R-18',
     descriptiveName: 'Comprimento Máximo Permitido',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [{ geometries: ['way'], highwayValues: [] }],
+    valuePrompt: {
+      prompt: 'Comprimento em metros, sem unidade',
+      defaultValue: '10',
+      format: 'float',
+    },
+    tagRecommendationsByGeometry: [
+      {
+        geometries: ['way'],
+        highwayValues: [],
+        conditionalTags: [{ key: 'maxlength', value: '10' }],
+      },
+    ],
     comments: [],
     catalogue: {
       signCategory: 'traffic_sign',
@@ -430,11 +530,18 @@ export const _Placas_de_Regulamentacao: SignType[] = [
   {
     osmValuePart: 'R-19',
     signId: 'R-19',
+    redirects: [{ from: 'R-19__2', to: 'R-19' }],
+    signValue: 80,
     name: 'R-19',
     descriptiveName: 'Velocidade Máxima Permitida',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [{ geometries: ['way'], highwayValues: [] }],
+    valuePrompt: {
+      prompt: 'Velocidade em km/h',
+      defaultValue: '80',
+      format: 'integer',
+    },
+    tagRecommendationsByGeometry: sharedMaxspeedRecommendation('80'),
     comments: [],
     catalogue: {
       signCategory: 'traffic_sign',
@@ -446,27 +553,15 @@ export const _Placas_de_Regulamentacao: SignType[] = [
     },
   },
   {
-    osmValuePart: 'R-19__2',
-    signId: 'R-19',
-    name: 'R-19',
-    descriptiveName: 'Velocidade Máxima Permitida',
-    description: null,
-    kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [{ geometries: ['way'], highwayValues: [] }],
-    comments: [],
-    catalogue: {
-      signCategory: 'traffic_sign',
-    },
-    image: 'missing',
-  },
-  {
     osmValuePart: 'R-20',
     signId: 'R-20',
     name: 'R-20',
     descriptiveName: 'Proibido Acionar Buzina ou Sinal Sonoro',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [{ geometries: ['way'], highwayValues: [] }],
+    tagRecommendationsByGeometry: [
+      { geometries: ['way'], highwayValues: [], uniqueTags: [{ key: 'honking', value: 'no' }] },
+    ],
     comments: [],
     catalogue: {
       signCategory: 'traffic_sign',
@@ -508,7 +603,13 @@ export const _Placas_de_Regulamentacao: SignType[] = [
     descriptiveName: 'Uso Obrigatório de Corrente',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [{ geometries: ['way'], highwayValues: [] }],
+    tagRecommendationsByGeometry: [
+      {
+        geometries: ['way'],
+        highwayValues: [],
+        uniqueTags: [{ key: 'snow_chains', value: 'required' }],
+      },
+    ],
     comments: [],
     catalogue: {
       signCategory: 'traffic_sign',
@@ -696,7 +797,9 @@ export const _Placas_de_Regulamentacao: SignType[] = [
     descriptiveName: 'Mão Dupla',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [{ geometries: ['way'], highwayValues: [] }],
+    tagRecommendationsByGeometry: [
+      { geometries: ['way'], highwayValues: [], uniqueTags: [{ key: 'oneway', value: 'no' }] },
+    ],
     comments: [],
     catalogue: {
       signCategory: 'traffic_sign',
@@ -714,7 +817,9 @@ export const _Placas_de_Regulamentacao: SignType[] = [
     descriptiveName: 'Proibido Trânsito de Pedestres',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [{ geometries: ['way'], highwayValues: [] }],
+    tagRecommendationsByGeometry: [
+      { geometries: ['way'], highwayValues: [], accessTags: [{ key: 'foot', value: 'no' }] },
+    ],
     comments: [],
     catalogue: {
       signCategory: 'traffic_sign',
@@ -771,7 +876,14 @@ export const _Placas_de_Regulamentacao: SignType[] = [
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
-      { geometries: ['way'], highwayValues: [], uniqueTags: [{ key: 'access', value: 'no' }] },
+      {
+        geometries: ['way'],
+        highwayValues: [],
+        accessTags: [
+          { key: 'access', value: 'no' },
+          { key: 'bus', value: 'designated' },
+        ],
+      },
     ],
     comments: [],
     catalogue: {
@@ -815,7 +927,14 @@ export const _Placas_de_Regulamentacao: SignType[] = [
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
-      { geometries: ['way'], highwayValues: [], uniqueTags: [{ key: 'access', value: 'no' }] },
+      {
+        geometries: ['way'],
+        highwayValues: [],
+        accessTags: [
+          { key: 'access', value: 'no' },
+          { key: 'bicycle', value: 'designated' },
+        ],
+      },
     ],
     comments: [],
     catalogue: {
@@ -907,7 +1026,15 @@ export const _Placas_de_Regulamentacao: SignType[] = [
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
-      { geometries: ['way'], highwayValues: [], uniqueTags: [{ key: 'motorcycle', value: 'no' }] },
+      {
+        geometries: ['way'],
+        highwayValues: [],
+        accessTags: [
+          { key: 'motorcycle', value: 'no' },
+          { key: 'moped', value: 'no' },
+          { key: 'mofa', value: 'no' },
+        ],
+      },
     ],
     comments: [],
     catalogue: {
@@ -926,7 +1053,9 @@ export const _Placas_de_Regulamentacao: SignType[] = [
     descriptiveName: 'Proibido trânsito de ônibus',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [{ geometries: ['way'], highwayValues: [] }],
+    tagRecommendationsByGeometry: [
+      { geometries: ['way'], highwayValues: [], accessTags: [{ key: 'bus', value: 'no' }] },
+    ],
     comments: [],
     catalogue: {
       signCategory: 'traffic_sign',
@@ -945,7 +1074,14 @@ export const _Placas_de_Regulamentacao: SignType[] = [
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
-      { geometries: ['way'], highwayValues: [], uniqueTags: [{ key: 'access', value: 'no' }] },
+      {
+        geometries: ['way'],
+        highwayValues: [],
+        accessTags: [
+          { key: 'access', value: 'no' },
+          { key: 'hgv', value: 'designated' },
+        ],
+      },
     ],
     comments: [],
     catalogue: {
@@ -964,7 +1100,9 @@ export const _Placas_de_Regulamentacao: SignType[] = [
     descriptiveName: 'Trânsito proibido a carros de mão',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [{ geometries: ['way'], highwayValues: [] }],
+    tagRecommendationsByGeometry: [
+      { geometries: ['way'], highwayValues: [], accessTags: [{ key: 'hand_cart', value: 'no' }] },
+    ],
     comments: [],
     catalogue: {
       signCategory: 'traffic_sign',

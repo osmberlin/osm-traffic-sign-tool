@@ -12,11 +12,18 @@ export const _danger_a: SignType[] = [
     tagRecommendationsByGeometry: [
       {
         geometries: ['way'],
-        uniqueTags: [
+        uniqueTags: [{ key: 'hazard', value: 'curve' }],
+        optionalTags: [
           { key: 'hazard', value: 'turn' },
-          { key: 'hazard', value: 'curve' },
           { key: 'curve', value: 'hairpin' },
           { key: 'curve', value: 'loop' },
+        ],
+        comments: [
+          {
+            lang: 'fr',
+            comment:
+              'hazard=turn si la section dangereuse porte des balises J4, sinon hazard=curve.',
+          },
         ],
       },
     ],
@@ -38,11 +45,18 @@ export const _danger_a: SignType[] = [
     tagRecommendationsByGeometry: [
       {
         geometries: ['way'],
-        uniqueTags: [
+        uniqueTags: [{ key: 'hazard', value: 'curves' }],
+        optionalTags: [
           { key: 'hazard', value: 'turns' },
-          { key: 'hazard', value: 'curves' },
           { key: 'curves', value: 'serpentine' },
           { key: 'curves', value: 'extended' },
+        ],
+        comments: [
+          {
+            lang: 'fr',
+            comment:
+              'hazard=turns si la section dangereuse porte des balises J4, sinon hazard=curves.',
+          },
         ],
       },
     ],
@@ -63,8 +77,8 @@ export const _danger_a: SignType[] = [
     tagRecommendationsByGeometry: [
       {
         geometries: ['way'],
-        uniqueTags: [
-          { key: 'traffic_calming', value: 'yes' },
+        uniqueTags: [{ key: 'traffic_calming', value: 'yes' }],
+        optionalTags: [
           { key: 'traffic_calming', value: 'hump' },
           { key: 'hazard', value: 'damaged_road' },
         ],
@@ -113,17 +127,13 @@ export const _danger_a: SignType[] = [
     osmValuePart: 'A4+M9z',
     signId: 'A4+M9z',
     name: 'A4+M9z',
-    descriptiveName: "Chaussée rétrécie d'un côté.",
+    descriptiveName: 'Chaussée glissante, verglas fréquent',
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
       {
         geometries: ['way'],
-        uniqueTags: [
-          { key: 'hazard', value: 'slippery' },
-          { key: 'hazard', value: 'slippery_road' },
-          { key: 'hazard', value: 'ice' },
-        ],
+        uniqueTags: [{ key: 'hazard', value: 'ice' }],
       },
     ],
     catalogue: { signCategory: 'hazard_sign' },
@@ -160,10 +170,9 @@ export const _danger_a: SignType[] = [
     tagRecommendationsByGeometry: [
       {
         geometries: ['node'],
-        uniqueTags: [
-          { key: 'railway', value: 'level_crossing' },
-          { key: 'railway', value: 'crossing' },
-        ],
+        uniqueTags: [{ key: 'railway', value: 'level_crossing' }],
+        optionalTags: [{ key: 'railway', value: 'crossing' }],
+        comments: [{ lang: 'fr', comment: 'railway=crossing pour un chemin uniquement piéton.' }],
       },
     ],
     catalogue: { signCategory: 'hazard_sign' },
@@ -186,9 +195,10 @@ export const _danger_a: SignType[] = [
         geometries: ['node'],
         uniqueTags: [
           { key: 'railway', value: 'level_crossing' },
-          { key: 'railway', value: 'crossing' },
           { key: 'crossing:barrier', value: 'no' },
         ],
+        optionalTags: [{ key: 'railway', value: 'crossing' }],
+        comments: [{ lang: 'fr', comment: 'railway=crossing pour un chemin uniquement piéton.' }],
       },
     ],
     catalogue: { signCategory: 'hazard_sign' },
@@ -238,10 +248,9 @@ export const _danger_a: SignType[] = [
     tagRecommendationsByGeometry: [
       {
         geometries: ['way'],
-        uniqueTags: [
-          { key: 'hazard', value: 'school_zone' },
-          { key: 'hazard', value: 'children' },
-        ],
+        uniqueTags: [{ key: 'hazard', value: 'children' }],
+        optionalTags: [{ key: 'hazard', value: 'school_zone' }],
+        comments: [{ lang: 'fr', comment: 'hazard=school_zone à proximité d’une école.' }],
       },
     ],
     catalogue: { signCategory: 'hazard_sign' },
@@ -258,9 +267,7 @@ export const _danger_a: SignType[] = [
     descriptiveName: 'Passage piéton Voir Key:crossing pour plus de détails.',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [
-      { geometries: ['node'], uniqueTags: [{ key: 'highway', value: 'crossing' }] },
-    ],
+    tagRecommendationsByGeometry: [{ geometries: ['node'], highwayValues: ['crossing'] }],
     catalogue: { signCategory: 'hazard_sign' },
     image: {
       kind: 'remote',
@@ -377,9 +384,7 @@ export const _danger_a: SignType[] = [
       "Feu tricolore Pour les intersections avec voies séparées, on place l'attribut sur chaque intersection. Pour les intersections plus complexes, on peut envisager l’utilisation d’une relation (à compléte",
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [
-      { geometries: ['way'], uniqueTags: [{ key: 'highway', value: 'traffic_signals' }] },
-    ],
+    tagRecommendationsByGeometry: [{ geometries: ['node'], highwayValues: ['traffic_signals'] }],
     catalogue: { signCategory: 'hazard_sign' },
     image: {
       kind: 'remote',
@@ -398,9 +403,9 @@ export const _danger_a: SignType[] = [
     tagRecommendationsByGeometry: [
       {
         geometries: ['way'],
-        uniqueTags: [
-          { key: 'oneway', value: 'yes' },
-          { key: 'oneway', value: 'no' },
+        uniqueTags: [{ key: 'oneway', value: 'no' }],
+        comments: [
+          { lang: 'fr', comment: 'La voie avant ce panneau est à sens unique (oneway=yes).' },
         ],
       },
     ],
@@ -422,10 +427,8 @@ export const _danger_a: SignType[] = [
     tagRecommendationsByGeometry: [
       {
         geometries: ['way'],
-        uniqueTags: [
-          { key: 'hazard', value: 'falling_rocks' },
-          { key: 'hazard', value: 'rock_slide' },
-        ],
+        uniqueTags: [{ key: 'hazard', value: 'falling_rocks' }],
+        optionalTags: [{ key: 'hazard', value: 'rock_slide' }],
       },
     ],
     catalogue: { signCategory: 'hazard_sign' },
@@ -552,7 +555,13 @@ export const _danger_a: SignType[] = [
     descriptiveName: 'Chaussée glissante',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [{ geometries: ['way'] }],
+    tagRecommendationsByGeometry: [
+      {
+        geometries: ['way'],
+        uniqueTags: [{ key: 'hazard', value: 'slippery' }],
+        optionalTags: [{ key: 'hazard', value: 'slippery_road' }],
+      },
+    ],
     catalogue: { signCategory: 'hazard_sign' },
     image: 'missing',
   },

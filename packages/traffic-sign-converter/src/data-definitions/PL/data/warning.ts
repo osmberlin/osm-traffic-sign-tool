@@ -60,29 +60,6 @@ export const _warning: SignType[] = [
     },
   },
   {
-    osmValuePart: 'A-3,T-5',
-    signId: 'A-3',
-    name: 'A-3',
-    descriptiveName: 'A-3 + T-5: droga kręta, pierwszy zakręt w prawo',
-    description: null,
-    kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [
-      {
-        geometries: ['way'],
-        uniqueTags: [
-          { key: 'hazard', value: 'curves' },
-          { key: 'curves', value: 'extended' },
-        ],
-      },
-    ],
-    catalogue: { signCategory: 'hazard_sign' },
-    image: {
-      kind: 'remote',
-      sourceUrl: 'https://wiki.openstreetmap.org/wiki/File:Znak_A-3.svg',
-      licence: 'Public Domain',
-    },
-  },
-  {
     osmValuePart: 'A-4',
     signId: 'A-4',
     name: 'A-4',
@@ -95,29 +72,6 @@ export const _warning: SignType[] = [
         uniqueTags: [
           { key: 'hazard', value: 'curves' },
           { key: 'curves', value: 'serpentine' },
-        ],
-      },
-    ],
-    catalogue: { signCategory: 'hazard_sign' },
-    image: {
-      kind: 'remote',
-      sourceUrl: 'https://wiki.openstreetmap.org/wiki/File:Znak_A-4.svg',
-      licence: 'Public Domain',
-    },
-  },
-  {
-    osmValuePart: 'A-4,T-5',
-    signId: 'A-4',
-    name: 'A-4',
-    descriptiveName: 'A-4 + T-5: droga kręta, pierwszy zakręt w lewo',
-    description: null,
-    kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [
-      {
-        geometries: ['way'],
-        uniqueTags: [
-          { key: 'hazard', value: 'curves' },
-          { key: 'curves', value: 'extended' },
         ],
       },
     ],
@@ -409,8 +363,12 @@ export const _warning: SignType[] = [
     descriptiveName: 'A-14: roboty na drodze',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: 'none',
-    taggingSuggestionsQa: 'none',
+    tagRecommendationsByGeometry: [
+      {
+        geometries: ['way'],
+        optionalTags: [{ key: 'hazard', value: 'roadworks' }],
+      },
+    ],
     catalogue: { signCategory: 'hazard_sign' },
     image: {
       kind: 'remote',
@@ -591,13 +549,7 @@ export const _warning: SignType[] = [
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
-      {
-        geometries: ['way'],
-        uniqueTags: [
-          { key: 'incline', value: 'up' },
-          { key: 'incline', value: 'xx%' },
-        ],
-      },
+      { geometries: ['way'], uniqueTags: [{ key: 'incline', value: 'up' }] },
     ],
     catalogue: { signCategory: 'hazard_sign' },
     image: {

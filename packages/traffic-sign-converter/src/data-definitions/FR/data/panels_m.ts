@@ -66,9 +66,7 @@ export const _panels_m: SignType[] = [
     descriptiveName: "Distance à laquelle s'applique le panneau",
     description: null,
     kind: 'exception_modifier',
-    tagRecommendationsByGeometry: [
-      { geometries: ['way'], uniqueTags: [{ key: 'lanes', value: '*' }], modifierValue: '*' },
-    ],
+    tagRecommendationsByGeometry: [{ geometries: ['way'] }],
     catalogue: { signCategory: 'exception_modifier' },
     image: {
       kind: 'remote',
@@ -111,13 +109,7 @@ export const _panels_m: SignType[] = [
     name: 'M4a',
     description: null,
     kind: 'exception_modifier',
-    tagRecommendationsByGeometry: [
-      {
-        geometries: ['way'],
-        uniqueTags: [{ key: 'maxspeed', value: ':=bus' }],
-        modifierValue: ':=bus',
-      },
-    ],
+    tagRecommendationsByGeometry: [{ geometries: ['way'] }],
     catalogue: { signCategory: 'exception_modifier' },
     image: {
       kind: 'remote',
@@ -197,6 +189,23 @@ export const _panels_m: SignType[] = [
     image: {
       kind: 'remote',
       sourceUrl: 'https://wiki.openstreetmap.org/wiki/File:France_road_sign_M4e.svg',
+      licence: 'Public Domain',
+    },
+  },
+  {
+    osmValuePart: 'M4f',
+    signId: 'M4f',
+    name: 'M4f',
+    descriptiveName: 'Poids total autorisé en charge supérieur au nombre indiqué',
+    description: null,
+    kind: 'condition_modifier',
+    signValue: '3.5 t',
+    valuePrompt: { prompt: 'Poids avec unité', defaultValue: '3.5 t', format: 'text' },
+    tagRecommendationsByGeometry: [{ geometries: ['way'], modifierValue: 'maxweightrating>3.5' }],
+    catalogue: { signCategory: 'condition_modifier' },
+    image: {
+      kind: 'remote',
+      sourceUrl: 'https://wiki.openstreetmap.org/wiki/File:France_road_sign_M4f.svg',
       licence: 'Public Domain',
     },
   },
@@ -388,13 +397,7 @@ export const _panels_m: SignType[] = [
       'Attribut à placer sur le nœud au niveau de la ligne de stop, voir le panneau AB4',
     description: null,
     kind: 'exception_modifier',
-    tagRecommendationsByGeometry: [
-      {
-        geometries: ['node'],
-        uniqueTags: [{ key: 'highway', value: 'stop' }],
-        modifierValue: 'stop',
-      },
-    ],
+    tagRecommendationsByGeometry: [{ geometries: ['node'] }],
     catalogue: { signCategory: 'exception_modifier' },
     image: {
       kind: 'remote',

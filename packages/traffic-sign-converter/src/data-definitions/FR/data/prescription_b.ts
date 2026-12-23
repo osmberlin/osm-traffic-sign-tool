@@ -18,11 +18,20 @@ export const _prescription_b: SignType[] = [
     tagRecommendationsByGeometry: [
       {
         geometries: ['way'],
-        accessTags: [{ key: 'foot', value: 'yes' }],
-        uniqueTags: [
+        accessTags: [
           { key: 'access', value: 'no' },
+          { key: 'foot', value: 'yes' },
+        ],
+        optionalTags: [
           { key: 'access', value: 'private' },
           { key: 'access', value: 'destination' },
+        ],
+        comments: [
+          {
+            lang: 'fr',
+            comment:
+              'access=private pour les passages privés, access=destination pour « interdit sauf riverains ».',
+          },
         ],
       },
     ],
@@ -322,7 +331,15 @@ export const _prescription_b: SignType[] = [
     descriptiveName: "Accès interdit aux véhicules à moteur à l'exception des cyclomoteurs",
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: sharedAccessBanRecommendation('motorcar'),
+    tagRecommendationsByGeometry: [
+      {
+        geometries: ['way'],
+        accessTags: [
+          { key: 'motor_vehicle', value: 'no' },
+          { key: 'moped', value: 'yes' },
+        ],
+      },
+    ],
     catalogue: { signCategory: 'traffic_sign' },
     image: {
       kind: 'remote',
@@ -354,24 +371,8 @@ export const _prescription_b: SignType[] = [
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
-      { geometries: ['way'], uniqueTags: [{ key: 'goods', value: 'no' }] },
+      { geometries: ['way'], accessTags: [{ key: 'goods', value: 'no' }] },
     ],
-    catalogue: { signCategory: 'traffic_sign' },
-    image: {
-      kind: 'remote',
-      sourceUrl: 'https://wiki.openstreetmap.org/wiki/File:France_road_sign_B8.svg',
-      licence: 'Public Domain',
-    },
-  },
-  {
-    osmValuePart: 'M4f',
-    signId: 'M4f',
-    name: 'M4f',
-    descriptiveName:
-      'Accès interdit aux véhicules affectés au transport de marchandises dont le poids total autorisé en charge ou le poids total roulant autorisé du véhicule, véhicule articulé, train double ou ensemble de véhicules excède le nombre indiqué sur le panonceau.',
-    description: null,
-    kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [{ geometries: ['way'] }],
     catalogue: { signCategory: 'traffic_sign' },
     image: {
       kind: 'remote',
@@ -536,8 +537,13 @@ export const _prescription_b: SignType[] = [
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
-      { geometries: ['way'], uniqueTags: [{ key: 'maxlength', value: '10' }] },
+      {
+        geometries: ['way'],
+        conditionalTags: [{ key: 'maxlength', value: '10' }],
+      },
     ],
+    signValue: 10,
+    valuePrompt: { prompt: 'Longueur en mètres', defaultValue: '10', format: 'float' },
     catalogue: { signCategory: 'traffic_sign' },
     image: {
       kind: 'remote',
@@ -554,8 +560,13 @@ export const _prescription_b: SignType[] = [
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
-      { geometries: ['way'], uniqueTags: [{ key: 'maxwidth', value: '2.5' }] },
+      {
+        geometries: ['way'],
+        conditionalTags: [{ key: 'maxwidth', value: '2.5' }],
+      },
     ],
+    signValue: 2.5,
+    valuePrompt: { prompt: 'Largeur en mètres', defaultValue: '2.5', format: 'float' },
     catalogue: { signCategory: 'traffic_sign' },
     image: {
       kind: 'remote',
@@ -572,8 +583,13 @@ export const _prescription_b: SignType[] = [
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
-      { geometries: ['way'], uniqueTags: [{ key: 'maxheight', value: '3.5' }] },
+      {
+        geometries: ['way'],
+        conditionalTags: [{ key: 'maxheight', value: '3.5' }],
+      },
     ],
+    signValue: 3.5,
+    valuePrompt: { prompt: 'Hauteur en mètres', defaultValue: '3.5', format: 'float' },
     catalogue: { signCategory: 'traffic_sign' },
     image: {
       kind: 'remote',
@@ -590,8 +606,13 @@ export const _prescription_b: SignType[] = [
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
-      { geometries: ['way'], uniqueTags: [{ key: 'maxweightrating', value: '5.5' }] },
+      {
+        geometries: ['way'],
+        conditionalTags: [{ key: 'maxweightrating', value: '5.5' }],
+      },
     ],
+    signValue: 5.5,
+    valuePrompt: { prompt: 'Poids en tonnes', defaultValue: '5.5', format: 'float' },
     catalogue: { signCategory: 'traffic_sign' },
     image: {
       kind: 'remote',
@@ -608,8 +629,13 @@ export const _prescription_b: SignType[] = [
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
-      { geometries: ['way'], uniqueTags: [{ key: 'maxaxleload', value: '2.5' }] },
+      {
+        geometries: ['way'],
+        conditionalTags: [{ key: 'maxaxleload', value: '2.5' }],
+      },
     ],
+    signValue: 2.5,
+    valuePrompt: { prompt: 'Poids par essieu en tonnes', defaultValue: '2.5', format: 'float' },
     catalogue: { signCategory: 'traffic_sign' },
     image: {
       kind: 'remote',
@@ -764,8 +790,7 @@ export const _prescription_b: SignType[] = [
     osmValuePart: 'B21-1',
     signId: 'B21-1',
     name: 'B21-1',
-    descriptiveName:
-      'Interdiction aux véhicules de circuler sans maintenir entre eux un intervalle au moins égal au nombre indiqué',
+    descriptiveName: 'Obligation de tourner à droite avant le panneau',
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [{ geometries: ['way'] }],
@@ -922,11 +947,8 @@ export const _prescription_b: SignType[] = [
     tagRecommendationsByGeometry: [
       {
         geometries: ['way'],
+        highwayValues: ['cycleway', 'path'],
         accessTags: [{ key: 'bicycle', value: 'designated' }],
-        uniqueTags: [
-          { key: 'highway', value: 'cycleway' },
-          { key: 'highway', value: 'path' },
-        ],
       },
     ],
     catalogue: { signCategory: 'traffic_sign' },
@@ -946,11 +968,8 @@ export const _prescription_b: SignType[] = [
     tagRecommendationsByGeometry: [
       {
         geometries: ['way'],
+        highwayValues: ['footway', 'path'],
         accessTags: [{ key: 'foot', value: 'designated' }],
-        uniqueTags: [
-          { key: 'highway', value: 'footway' },
-          { key: 'highway', value: 'path' },
-        ],
       },
     ],
     catalogue: { signCategory: 'traffic_sign' },
@@ -970,11 +989,11 @@ export const _prescription_b: SignType[] = [
     tagRecommendationsByGeometry: [
       {
         geometries: ['way'],
+        highwayValues: ['path'],
         accessTags: [
           { key: 'foot', value: 'designated' },
           { key: 'bicycle', value: 'designated' },
         ],
-        uniqueTags: [{ key: 'highway', value: 'path' }],
       },
     ],
     catalogue: { signCategory: 'traffic_sign' },
@@ -1007,8 +1026,13 @@ export const _prescription_b: SignType[] = [
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
-      { geometries: ['way'], uniqueTags: [{ key: 'minspeed', value: '30' }] },
+      {
+        geometries: ['way'],
+        conditionalTags: [{ key: 'minspeed', value: '30' }],
+      },
     ],
+    signValue: 30,
+    valuePrompt: { prompt: 'Valeur', defaultValue: '30', format: 'integer' },
     catalogue: { signCategory: 'traffic_sign' },
     image: {
       kind: 'remote',
@@ -1089,28 +1113,21 @@ export const _prescription_b: SignType[] = [
     },
   },
   {
-    osmValuePart: 'zone30',
-    signId: 'zone30',
-    name: 'zone30',
-    descriptiveName: "Entrée d'une zone à vitesse limitée à 30 km/h",
-    description: null,
-    kind: 'traffic_sign',
-    tagRecommendationsByGeometry: sharedMaxspeedRecommendation('30'),
-    catalogue: { signCategory: 'speed' },
-    image: {
-      kind: 'remote',
-      sourceUrl: 'https://wiki.openstreetmap.org/wiki/File:France_road_sign_B30_(30).svg',
-      licence: 'Public Domain',
-    },
-  },
-  {
     osmValuePart: 'B30[30]',
     signId: 'B30',
     name: 'B30[30]',
+    redirects: [{ from: 'zone30', to: 'B30[30]' }],
     descriptiveName: "Entrée d'une zone à vitesse limitée à 30 km/h",
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: sharedMaxspeedRecommendation('30'),
+    tagRecommendationsByGeometry: [
+      {
+        geometries: ['way'],
+        highwayValues: [],
+        uniqueTags: [{ key: 'source:maxspeed', valueTemplate: 'FR:zone$' }],
+        conditionalTags: [{ key: 'maxspeed', value: '30' }],
+      },
+    ],
     signValue: 30,
     valuePrompt: { prompt: 'Valeur', defaultValue: '30', format: 'integer' },
     catalogue: { signCategory: 'speed' },
@@ -1224,8 +1241,8 @@ export const _prescription_b: SignType[] = [
     tagRecommendationsByGeometry: [
       {
         geometries: ['way'],
+        highwayValues: ['pedestrian'],
         accessTags: [{ key: 'bicycle', value: 'yes' }],
-        uniqueTags: [{ key: 'highway', value: 'pedestrian' }],
       },
     ],
     catalogue: { signCategory: 'traffic_sign' },
@@ -1669,17 +1686,6 @@ export const _prescription_b: SignType[] = [
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [{ geometries: ['way'] }],
     catalogue: { signCategory: 'traffic_sign' },
-    image: 'missing',
-  },
-  {
-    osmValuePart: 'B30',
-    signId: 'B30',
-    name: 'B30',
-    descriptiveName: 'Début de zone à vitesse limitée à 30 km/h',
-    description: null,
-    kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [{ geometries: ['way'] }],
-    catalogue: { signCategory: 'speed' },
     image: 'missing',
   },
   {

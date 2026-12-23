@@ -11,6 +11,20 @@ import { sortTags } from './utils/sortTags.js'
 import { splitIntoSignGroups } from './utils/splitIntoSignGroups.js'
 import { uniqueArray } from './utils/uniqueArray.js'
 
+/** The same key twice means alternatives (`railway=level_crossing` or `railway=crossing`), so keep both. */
+const addAlternative = (
+  tagMap: Map<string, string | string[]>,
+  { key, value }: { key: string; value: string },
+) => {
+  const current = tagMap.get(key)
+  if (current === undefined) {
+    tagMap.set(key, value)
+    return
+  }
+  const values = uniqueArray([...(Array.isArray(current) ? current : [current]), value])
+  tagMap.set(key, values.length === 1 ? value : values)
+}
+
 export const signsToOptionalTags = (
   signs: SignStateType[],
   countryPrefix: CountryPrefixType | undefined,
@@ -24,9 +38,7 @@ export const signsToOptionalTags = (
 
   for (const signGroup of signGroups) {
     const optionalTags = collectOptionalTags(signGroup, geometry)
-    optionalTags.forEach((tag) => {
-      tagMap.set(tag.key, tag.value)
-    })
+    optionalTags.forEach((tag) => addAlternative(tagMap, tag))
   }
 
   return sortTags(tagMap)
@@ -53,7 +65,7 @@ export const signsToOptionalTagsBySign = (signs: SignStateType[], geometry: Geom
 
 export const optionalTagsToMap = (tags: { key: string; value: string }[]) => {
   const tagMap = new Map<string, string | string[]>()
-  tags.forEach((tag) => tagMap.set(tag.key, tag.value))
+  tags.forEach((tag) => addAlternative(tagMap, tag))
   return sortTags(tagMap)
 }
 

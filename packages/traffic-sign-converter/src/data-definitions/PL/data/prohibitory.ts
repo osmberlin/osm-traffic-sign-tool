@@ -14,7 +14,15 @@ export const _prohibitory: SignType[] = [
     descriptiveName: 'B-1: zakaz ruchu w obu kierunkach',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: sharedAccessBanRecommendation('vehicle'),
+    tagRecommendationsByGeometry: [
+      {
+        geometries: ['way'],
+        accessTags: [
+          { key: 'vehicle', value: 'no' },
+          { key: 'horse', value: 'no' },
+        ],
+      },
+    ],
     catalogue: { signCategory: 'traffic_sign' },
     image: {
       kind: 'remote',
@@ -44,7 +52,17 @@ export const _prohibitory: SignType[] = [
     descriptiveName: 'B-3: zakaz wjazdu pojazdów silnikowych z wyjątkiem motocykli jednośladowych',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: sharedAccessBanRecommendation('motor_vehicle'),
+    tagRecommendationsByGeometry: [
+      {
+        geometries: ['way'],
+        accessTags: [
+          { key: 'motor_vehicle', value: 'no' },
+          { key: 'motorcycle', value: 'yes' },
+          { key: 'moped', value: 'yes' },
+          { key: 'mofa', value: 'yes' },
+        ],
+      },
+    ],
     catalogue: { signCategory: 'traffic_sign' },
     image: {
       kind: 'remote',
@@ -89,7 +107,17 @@ export const _prohibitory: SignType[] = [
     descriptiveName: 'B-3/4: zakaz wjazdu pojazdów silnikowych',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: sharedAccessBanRecommendation('motor_vehicle'),
+    tagRecommendationsByGeometry: [
+      {
+        geometries: ['way'],
+        accessTags: [
+          { key: 'motor_vehicle', value: 'no' },
+          { key: 'motorcycle', value: 'no' },
+          { key: 'moped', value: 'yes' },
+          { key: 'mofa', value: 'yes' },
+        ],
+      },
+    ],
     catalogue: { signCategory: 'traffic_sign' },
     image: {
       kind: 'remote',
@@ -100,23 +128,8 @@ export const _prohibitory: SignType[] = [
   {
     osmValuePart: 'B-5',
     signId: 'B-5',
+    redirects: [{ from: 'sign', to: 'B-5' }],
     name: 'B-5',
-    descriptiveName:
-      'B-5: zakaz wjazdu pojazdów ciężarowych o dopuszczalnej masie całkowitej większej, niż 3,5 t',
-    description: null,
-    kind: 'traffic_sign',
-    tagRecommendationsByGeometry: sharedAccessBanRecommendation('hgv'),
-    catalogue: { signCategory: 'traffic_sign' },
-    image: {
-      kind: 'remote',
-      sourceUrl: 'https://wiki.openstreetmap.org/wiki/File:Znak_B-5.svg',
-      licence: 'Public Domain',
-    },
-  },
-  {
-    osmValuePart: 'sign',
-    signId: 'sign',
-    name: 'sign',
     descriptiveName:
       'B-5: zakaz wjazdu pojazdów ciężarowych o dopuszczalnej masie całkowitej większej, niż 3,5 t',
     description: null,
@@ -170,7 +183,15 @@ export const _prohibitory: SignType[] = [
     descriptiveName: 'B-8: zakaz wjazdu pojazdów zaprzęgowych',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: sharedAccessBanRecommendation('horse'),
+    tagRecommendationsByGeometry: [
+      {
+        geometries: ['way'],
+        accessTags: [
+          { key: 'carriage', value: 'no' },
+          { key: 'horse', value: 'no' },
+        ],
+      },
+    ],
     catalogue: { signCategory: 'traffic_sign' },
     image: {
       kind: 'remote',
@@ -185,7 +206,16 @@ export const _prohibitory: SignType[] = [
     descriptiveName: 'B-6/8: zakaz wjazdu ciągników rolniczych i pojazdów zaprzęgowych',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: sharedAccessBanRecommendation('horse'),
+    tagRecommendationsByGeometry: [
+      {
+        geometries: ['way'],
+        accessTags: [
+          { key: 'agricultural', value: 'no' },
+          { key: 'carriage', value: 'no' },
+          { key: 'horse', value: 'no' },
+        ],
+      },
+    ],
     catalogue: { signCategory: 'traffic_sign' },
     image: {
       kind: 'remote',
@@ -201,23 +231,6 @@ export const _prohibitory: SignType[] = [
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: sharedAccessBanRecommendation('bicycle'),
-    catalogue: { signCategory: 'traffic_sign' },
-    image: {
-      kind: 'remote',
-      sourceUrl: 'https://wiki.openstreetmap.org/wiki/File:Znak_B-9.svg',
-      licence: 'Public Domain',
-    },
-  },
-  {
-    osmValuePart: 'B-9,T-22',
-    signId: 'B-9',
-    name: 'B-9',
-    descriptiveName: 'B-9 + T-22: zakaz wjazdu rowerów, nie dotyczy rowerów jednośladowych',
-    description: null,
-    kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [
-      { geometries: ['way'], accessTags: [{ key: 'cycle_rickshaw', value: 'no' }] },
-    ],
     catalogue: { signCategory: 'traffic_sign' },
     image: {
       kind: 'remote',
@@ -258,7 +271,15 @@ export const _prohibitory: SignType[] = [
     descriptiveName: 'B-10: zakaz wjazdu motorowerów',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: sharedAccessBanRecommendation('mofa'),
+    tagRecommendationsByGeometry: [
+      {
+        geometries: ['way'],
+        accessTags: [
+          { key: 'moped', value: 'no' },
+          { key: 'mofa', value: 'no' },
+        ],
+      },
+    ],
     catalogue: { signCategory: 'traffic_sign' },
     image: {
       kind: 'remote',
@@ -332,7 +353,15 @@ export const _prohibitory: SignType[] = [
     descriptiveName: 'B-9/12: zakaz wjazdu rowerów i wózków ręcznych',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: sharedAccessBanRecommendation('bicycle'),
+    tagRecommendationsByGeometry: [
+      {
+        geometries: ['way'],
+        accessTags: [
+          { key: 'bicycle', value: 'no' },
+          { key: 'hand_cart', value: 'no' },
+        ],
+      },
+    ],
     catalogue: { signCategory: 'traffic_sign' },
     image: {
       kind: 'remote',
@@ -422,8 +451,17 @@ export const _prohibitory: SignType[] = [
     descriptiveName: 'B-15: zakaz wjazdu pojazdów szerszych, niż określono na znaku (tu: 2 m)',
     description: null,
     kind: 'traffic_sign',
+    signValue: 2,
+    valuePrompt: {
+      prompt: 'Szerokość w metrach',
+      defaultValue: '2',
+      format: 'float',
+    },
     tagRecommendationsByGeometry: [
-      { geometries: ['way'], uniqueTags: [{ key: 'maxwidth', value: '2' }] },
+      {
+        geometries: ['way'],
+        conditionalTags: [{ key: 'maxwidth', value: '2' }],
+      },
     ],
     catalogue: { signCategory: 'traffic_sign' },
     image: {
@@ -439,8 +477,17 @@ export const _prohibitory: SignType[] = [
     descriptiveName: 'B-16: zakaz wjazdu pojazdów wyższych, niż określono na znaku (tu: 3,5 m)',
     description: null,
     kind: 'traffic_sign',
+    signValue: 3.5,
+    valuePrompt: {
+      prompt: 'Wysokość w metrach',
+      defaultValue: '3.5',
+      format: 'float',
+    },
     tagRecommendationsByGeometry: [
-      { geometries: ['way'], uniqueTags: [{ key: 'maxheight', value: '3.5' }] },
+      {
+        geometries: ['way'],
+        conditionalTags: [{ key: 'maxheight', value: '3.5' }],
+      },
     ],
     catalogue: { signCategory: 'traffic_sign' },
     image: {
@@ -456,8 +503,17 @@ export const _prohibitory: SignType[] = [
     descriptiveName: 'B-17: zakaz wjazdu pojazdów dłuższych, niż określono na znaku (tu: 6 m)',
     description: null,
     kind: 'traffic_sign',
+    signValue: 6,
+    valuePrompt: {
+      prompt: 'Długość w metrach',
+      defaultValue: '6',
+      format: 'float',
+    },
     tagRecommendationsByGeometry: [
-      { geometries: ['way'], uniqueTags: [{ key: 'maxlength', value: '6' }] },
+      {
+        geometries: ['way'],
+        conditionalTags: [{ key: 'maxlength', value: '6' }],
+      },
     ],
     catalogue: { signCategory: 'traffic_sign' },
     image: {
@@ -474,8 +530,18 @@ export const _prohibitory: SignType[] = [
       'B-18: zakaz wjazdu pojazdów o rzeczywistej masie całkowitej większej niż określono na znaku (tu: 7 t)',
     description: null,
     kind: 'traffic_sign',
+    signValue: 7,
+    valuePrompt: {
+      prompt: 'Masa całkowita w tonach',
+      defaultValue: '7',
+      format: 'float',
+    },
     tagRecommendationsByGeometry: [
-      { geometries: ['way'], uniqueTags: [{ key: 'maxweight', value: 'X' }] },
+      {
+        geometries: ['way'],
+        uniqueTags: [{ key: 'source:maxweight', value: 'PL:sign_B-18' }],
+        conditionalTags: [{ key: 'maxweight', value: '7' }],
+      },
     ],
     catalogue: { signCategory: 'traffic_sign' },
     image: {
@@ -492,8 +558,17 @@ export const _prohibitory: SignType[] = [
       'B-19: zakaz wjazdu pojazdów o nacisku osi większym niż określono na znaku (tu: 10 t)',
     description: null,
     kind: 'traffic_sign',
+    signValue: 10,
+    valuePrompt: {
+      prompt: 'Nacisk osi w tonach',
+      defaultValue: '10',
+      format: 'float',
+    },
     tagRecommendationsByGeometry: [
-      { geometries: ['way'], uniqueTags: [{ key: 'maxaxleload', value: '10' }] },
+      {
+        geometries: ['way'],
+        conditionalTags: [{ key: 'maxaxleload', value: '10' }],
+      },
     ],
     catalogue: { signCategory: 'traffic_sign' },
     image: {
@@ -708,7 +783,7 @@ export const _prohibitory: SignType[] = [
     tagRecommendationsByGeometry: [
       {
         geometries: ['way'],
-        uniqueTags: [
+        optionalTags: [
           { key: 'priority', value: 'forward' },
           { key: 'priority', value: 'backward' },
         ],
@@ -877,8 +952,8 @@ export const _prohibitory: SignType[] = [
         uniqueTags: [
           { key: 'parking:right', value: 'no' },
           { key: 'parking:right:restriction', value: 'no_stopping' },
-          { key: 'parking:right', value: 'on_kerb' },
         ],
+        optionalTags: [{ key: 'parking:right', value: 'on_kerb' }],
       },
     ],
     catalogue: { signCategory: 'traffic_sign' },
@@ -913,6 +988,28 @@ export const _prohibitory: SignType[] = [
       sourceUrl: 'https://wiki.openstreetmap.org/wiki/File:Znak_B-37.svg',
       licence: 'Public Domain',
     },
+  },
+  {
+    osmValuePart: 'B-38',
+    signId: 'B-38',
+    name: 'B-38',
+    descriptiveName: 'B-38: zakaz postoju w dni parzyste',
+    description: null,
+    kind: 'traffic_sign',
+    tagRecommendationsByGeometry: [
+      {
+        geometries: ['way'],
+        uniqueTags: [
+          { key: 'parking:right', value: 'no' },
+          {
+            key: 'parking:right:restriction:conditional',
+            value: 'no_parking @ ("Even days of each month")',
+          },
+        ],
+      },
+    ],
+    catalogue: { signCategory: 'traffic_sign' },
+    image: 'missing',
   },
   {
     osmValuePart: 'B-39',
@@ -989,26 +1086,24 @@ export const _prohibitory: SignType[] = [
   {
     osmValuePart: 'B-43',
     signId: 'B-43',
+    redirects: [{ from: 'zone30', to: 'B-43' }],
     name: 'B-43',
     descriptiveName: 'B-43: strefa ograniczonej prędkości (tu: 30 km/h)',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: sharedMaxspeedRecommendation('30'),
-    catalogue: { signCategory: 'traffic_sign' },
-    image: {
-      kind: 'remote',
-      sourceUrl: 'https://wiki.openstreetmap.org/wiki/File:Znak_B-43.svg',
-      licence: 'Public Domain',
+    signValue: 30,
+    valuePrompt: {
+      prompt: 'Ograniczenie prędkości w km/h',
+      defaultValue: '30',
+      format: 'integer',
     },
-  },
-  {
-    osmValuePart: 'zone30',
-    signId: 'zone30',
-    name: 'zone30',
-    descriptiveName: 'B-43: strefa ograniczonej prędkości (tu: 30 km/h)',
-    description: null,
-    kind: 'traffic_sign',
-    tagRecommendationsByGeometry: sharedMaxspeedRecommendation('30'),
+    tagRecommendationsByGeometry: [
+      {
+        geometries: ['way'],
+        uniqueTags: [{ key: 'source:maxspeed', valueTemplate: 'PL:zone$' }],
+        conditionalTags: [{ key: 'maxspeed', value: '30' }],
+      },
+    ],
     catalogue: { signCategory: 'traffic_sign' },
     image: {
       kind: 'remote',

@@ -229,12 +229,22 @@ export const _regulatory__Rc_series_miscellaneous: SignType[] = [
   {
     osmValuePart: 'Rc-12t',
     signId: 'Rc-12t',
+    signValue: 500,
     name: 'Rc-12t',
     descriptiveName: 'Fine $500',
     description: null,
     kind: 'traffic_sign',
+    valuePrompt: {
+      prompt: 'Fine in CAD',
+      defaultValue: '500',
+      format: 'integer',
+    },
     tagRecommendationsByGeometry: [
-      { geometries: ['way'], highwayValues: [], uniqueTags: [{ key: 'fine', value: '$' }] },
+      {
+        geometries: ['way'],
+        highwayValues: [],
+        uniqueTags: [{ key: 'fine', valueTemplate: '$ CAD' }],
+      },
     ],
     comments: [],
     catalogue: {

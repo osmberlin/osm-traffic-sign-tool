@@ -28,10 +28,8 @@ export const _all: SignType[] = [
     tagRecommendationsByGeometry: [
       {
         geometries: ['way'],
-        uniqueTags: [
-          { key: 'hazard', value: 'curve' },
-          { key: 'hazard', value: 'turn' },
-        ],
+        uniqueTags: [{ key: 'hazard', value: 'curve' }],
+        optionalTags: [{ key: 'hazard', value: 'turn' }],
       },
     ],
     catalogue: { signCategory: 'hazard_sign' },
@@ -51,10 +49,8 @@ export const _all: SignType[] = [
     tagRecommendationsByGeometry: [
       {
         geometries: ['way'],
-        uniqueTags: [
-          { key: 'hazard', value: 'curve' },
-          { key: 'hazard', value: 'turn' },
-        ],
+        uniqueTags: [{ key: 'hazard', value: 'curve' }],
+        optionalTags: [{ key: 'hazard', value: 'turn' }],
       },
     ],
     catalogue: { signCategory: 'hazard_sign' },
@@ -165,10 +161,8 @@ export const _all: SignType[] = [
     tagRecommendationsByGeometry: [
       {
         geometries: ['node'],
-        uniqueTags: [
-          { key: 'railway', value: 'level_crossing' },
-          { key: 'railway', value: 'crossing' },
-        ],
+        uniqueTags: [{ key: 'railway', value: 'level_crossing' }],
+        optionalTags: [{ key: 'railway', value: 'crossing' }],
       },
     ],
     catalogue: { signCategory: 'traffic_sign' },
@@ -190,9 +184,9 @@ export const _all: SignType[] = [
         geometries: ['node'],
         uniqueTags: [
           { key: 'railway', value: 'level_crossing' },
-          { key: 'railway', value: 'crossing' },
           { key: 'crossing:barrier', value: 'no' },
         ],
+        optionalTags: [{ key: 'railway', value: 'crossing' }],
       },
     ],
     catalogue: { signCategory: 'traffic_sign' },
@@ -308,10 +302,8 @@ export const _all: SignType[] = [
     tagRecommendationsByGeometry: [
       {
         geometries: ['node'],
-        uniqueTags: [
-          { key: 'railway', value: 'level_crossing' },
-          { key: 'railway', value: 'crossing' },
-        ],
+        uniqueTags: [{ key: 'railway', value: 'level_crossing' }],
+        optionalTags: [{ key: 'railway', value: 'crossing' }],
       },
     ],
     catalogue: { signCategory: 'traffic_sign' },
@@ -323,19 +315,21 @@ export const _all: SignType[] = [
   },
   {
     osmValuePart: '50.7[10]',
-    signId: '50.7[10]',
+    signId: '50.7',
     name: '50.7[10]',
     descriptiveName: '7: Gefährliches Gefälle',
     description: null,
     kind: 'traffic_sign',
+    signValue: 10,
+    valuePrompt: { prompt: 'Gefälle in Prozent', defaultValue: '10', format: 'integer' },
     tagRecommendationsByGeometry: [
+      { geometries: ['way'], uniqueTags: [{ key: 'incline', valueTemplate: '-$%' }] },
+    ],
+    comments: [
       {
-        geometries: ['way'],
-        uniqueTags: [
-          { key: 'traffic_sign:forward', value: 'AT:50.7[10]' },
-          { key: 'traffic_sign:backward', value: 'AT:50.7[10]' },
-          { key: 'incline', value: '(-)10%' },
-        ],
+        lang: 'de',
+        comment:
+          'Das Vorzeichen von incline bezieht sich auf die Zeichenrichtung der Linie. Gegen die Zeichenrichtung das Vorzeichen umkehren.',
       },
     ],
     catalogue: { signCategory: 'traffic_sign' },
@@ -347,19 +341,21 @@ export const _all: SignType[] = [
   },
   {
     osmValuePart: '50.7a[10]',
-    signId: '50.7a[10]',
+    signId: '50.7a',
     name: '50.7a[10]',
     descriptiveName: '7a: Starke Steigung',
     description: null,
     kind: 'traffic_sign',
+    signValue: 10,
+    valuePrompt: { prompt: 'Steigung in Prozent', defaultValue: '10', format: 'integer' },
     tagRecommendationsByGeometry: [
+      { geometries: ['way'], uniqueTags: [{ key: 'incline', valueTemplate: '$%' }] },
+    ],
+    comments: [
       {
-        geometries: ['way'],
-        uniqueTags: [
-          { key: 'traffic_sign:forward', value: 'AT:50.7a[10]' },
-          { key: 'traffic_sign:backward', value: 'AT:50.7a[10]' },
-          { key: 'incline', value: '(-)10%' },
-        ],
+        lang: 'de',
+        comment:
+          'Das Vorzeichen von incline bezieht sich auf die Zeichenrichtung der Linie. Gegen die Zeichenrichtung das Vorzeichen umkehren.',
       },
     ],
     catalogue: { signCategory: 'traffic_sign' },
@@ -393,9 +389,8 @@ export const _all: SignType[] = [
     descriptiveName: '8b: Fahrbahnverengung (linksseitig)',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [
-      { geometries: ['way'], uniqueTags: [{ key: 'hazard', value: '?' }] },
-    ],
+    tagRecommendationsByGeometry: 'none',
+    taggingSuggestionsQa: 'none',
     catalogue: { signCategory: 'hazard_sign' },
     image: {
       kind: 'remote',
@@ -410,9 +405,8 @@ export const _all: SignType[] = [
     descriptiveName: '8c: Fahrbahnverengung (rechtsseitig)',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [
-      { geometries: ['way'], uniqueTags: [{ key: 'hazard', value: '?' }] },
-    ],
+    tagRecommendationsByGeometry: 'none',
+    taggingSuggestionsQa: 'none',
     catalogue: { signCategory: 'hazard_sign' },
     image: {
       kind: 'remote',
@@ -430,8 +424,10 @@ export const _all: SignType[] = [
     tagRecommendationsByGeometry: [
       {
         geometries: ['way'],
-        highwayValues: ['construction'],
-        uniqueTags: [{ key: 'construction', value: 'value' }],
+        optionalTags: [
+          { key: 'highway', value: 'construction' },
+          { key: 'construction', value: '*' },
+        ],
       },
     ],
     catalogue: { signCategory: 'traffic_sign' },
@@ -848,10 +844,14 @@ export const _all: SignType[] = [
     tagRecommendationsByGeometry: [
       {
         geometries: ['way'],
-        uniqueTags: [
-          { key: 'priority', value: 'forward' },
-          { key: 'priority', value: 'backward' },
-        ],
+        uniqueTags: [{ key: 'priority', value: 'backward' }],
+        optionalTags: [{ key: 'priority', value: 'forward' }],
+      },
+    ],
+    comments: [
+      {
+        lang: 'de',
+        comment: 'priority gilt für die Zeichenrichtung der Linie in Fahrtrichtung des Schildes.',
       },
     ],
     catalogue: { signCategory: 'traffic_sign' },
@@ -931,14 +931,16 @@ export const _all: SignType[] = [
   },
   {
     osmValuePart: '52.6d-2[2.4]',
-    signId: '52.6d-2[2.4]',
+    signId: '52.6d-2',
     name: '52.6d-2[2.4]',
     descriptiveName:
       '6d: Fahrverbot für Kraftfahrzeuge mit Anhänger, wenn höchstens zulässiges Gesamtgewicht des Anhängers … Tonnen überschreitet',
     description: null,
     kind: 'traffic_sign',
+    signValue: 2.4,
+    valuePrompt: { prompt: 'Gewicht in Tonnen', defaultValue: '2.4', format: 'float' },
     tagRecommendationsByGeometry: [
-      { geometries: ['way'], uniqueTags: [{ key: 'maxweightrating:trailer', value: '2.4' }] },
+      { geometries: ['way'], conditionalTags: [{ key: 'maxweightrating:trailer', value: '2.4' }] },
     ],
     catalogue: { signCategory: 'traffic_sign' },
     image: {
@@ -950,14 +952,16 @@ export const _all: SignType[] = [
   },
   {
     osmValuePart: '52.6d-3[10]',
-    signId: '52.6d-3[10]',
+    signId: '52.6d-3',
     name: '52.6d-3[10]',
     descriptiveName:
       '6d: Fahrverbot für Kraftfahrzeuge mit Anhänger, wenn Länge des Anhängers … Meter überschreitet',
     description: null,
     kind: 'traffic_sign',
+    signValue: 10,
+    valuePrompt: { prompt: 'Länge in Metern', defaultValue: '10', format: 'float' },
     tagRecommendationsByGeometry: [
-      { geometries: ['way'], uniqueTags: [{ key: 'maxlength:trailer', value: '10' }] },
+      { geometries: ['way'], conditionalTags: [{ key: 'maxlength:trailer', value: '10' }] },
     ],
     catalogue: { signCategory: 'traffic_sign' },
     image: {
@@ -986,14 +990,16 @@ export const _all: SignType[] = [
   },
   {
     osmValuePart: '52.7a-2[5.5]',
-    signId: '52.7a-2[5.5]',
+    signId: '52.7a-2',
     name: '52.7a-2[5.5]',
     descriptiveName:
       '7a: Fahrverbot für Last­kraftfahrzeuge bzw. Anhänger mit mehr als ... Tonnen höchst­zu­lässigem Gesamtgewicht',
     description: null,
     kind: 'traffic_sign',
+    signValue: 5.5,
+    valuePrompt: { prompt: 'Gewicht in Tonnen', defaultValue: '5.5', format: 'float' },
     tagRecommendationsByGeometry: [
-      { geometries: ['way'], uniqueTags: [{ key: 'maxweightrating:hgv', value: '5.5' }] },
+      { geometries: ['way'], conditionalTags: [{ key: 'maxweightrating:hgv', value: '5.5' }] },
     ],
     catalogue: { signCategory: 'traffic_sign' },
     image: {
@@ -1005,14 +1011,16 @@ export const _all: SignType[] = [
   },
   {
     osmValuePart: '52.7a-3[10]',
-    signId: '52.7a-3[10]',
+    signId: '52.7a-3',
     name: '52.7a-3[10]',
     descriptiveName:
       '7a: Fahrverbot für Lastkraftfahrzeuge (bzw. inklusive Anhänger) über ... Meter Gesamtlänge',
     description: null,
     kind: 'traffic_sign',
+    signValue: 10,
+    valuePrompt: { prompt: 'Länge in Metern', defaultValue: '10', format: 'float' },
     tagRecommendationsByGeometry: [
-      { geometries: ['way'], uniqueTags: [{ key: 'maxlength:hgv', value: '10' }] },
+      { geometries: ['way'], conditionalTags: [{ key: 'maxlength:hgv', value: '10' }] },
     ],
     catalogue: { signCategory: 'traffic_sign' },
     image: {
@@ -1113,16 +1121,18 @@ export const _all: SignType[] = [
   },
   {
     osmValuePart: '52.7f-2[7.5]',
-    signId: '52.7f-2[7.5]',
+    signId: '52.7f-2',
     name: '52.7f-2[7.5]',
     descriptiveName:
       '7f: Fahrverbot für Omnibusse mit mehr als ... Tonnen höchst­zu­lässigem Gesamtgewicht',
     description: null,
     kind: 'traffic_sign',
+    signValue: 7.5,
+    valuePrompt: { prompt: 'Gewicht in Tonnen', defaultValue: '7.5', format: 'float' },
     tagRecommendationsByGeometry: [
       {
         geometries: ['way'],
-        uniqueTags: [
+        conditionalTags: [
           { key: 'maxweightrating:bus', value: '7.5' },
           { key: 'maxweightrating:tourist_bus', value: '7.5' },
         ],
@@ -1138,15 +1148,17 @@ export const _all: SignType[] = [
   },
   {
     osmValuePart: '52.7f-3[10]',
-    signId: '52.7f-3[10]',
+    signId: '52.7f-3',
     name: '52.7f-3[10]',
     descriptiveName: '7f: Fahrverbot für Omnibusse über ... Meter Gesamtlänge',
     description: null,
     kind: 'traffic_sign',
+    signValue: 10,
+    valuePrompt: { prompt: 'Länge in Metern', defaultValue: '10', format: 'float' },
     tagRecommendationsByGeometry: [
       {
         geometries: ['way'],
-        uniqueTags: [
+        conditionalTags: [
           { key: 'maxlength:bus', value: '10' },
           { key: 'maxlength:tourist_bus', value: '10' },
         ],
@@ -1217,13 +1229,15 @@ export const _all: SignType[] = [
   },
   {
     osmValuePart: '52.9a[2]',
-    signId: '52.9a[2]',
+    signId: '52.9a',
     name: '52.9a[2]',
     descriptiveName: '9a: Fahrverbot für über ... Meter breite Fahrzeuge',
     description: null,
     kind: 'traffic_sign',
+    signValue: 2,
+    valuePrompt: { prompt: 'Breite in Metern', defaultValue: '2', format: 'float' },
     tagRecommendationsByGeometry: [
-      { geometries: ['way'], uniqueTags: [{ key: 'maxwidth', value: '2' }] },
+      { geometries: ['way'], conditionalTags: [{ key: 'maxwidth', value: '2' }] },
     ],
     catalogue: { signCategory: 'traffic_sign' },
     image: {
@@ -1234,13 +1248,15 @@ export const _all: SignType[] = [
   },
   {
     osmValuePart: '52.9b[2.9]',
-    signId: '52.9b[2.9]',
+    signId: '52.9b',
     name: '52.9b[2.9]',
     descriptiveName: '9b: Fahrverbot für über ... Meter hohe Fahrzeuge',
     description: null,
     kind: 'traffic_sign',
+    signValue: 2.9,
+    valuePrompt: { prompt: 'Höhe in Metern', defaultValue: '2.9', format: 'float' },
     tagRecommendationsByGeometry: [
-      { geometries: ['way'], uniqueTags: [{ key: 'maxheight', value: '2.9' }] },
+      { geometries: ['way'], conditionalTags: [{ key: 'maxheight', value: '2.9' }] },
     ],
     catalogue: { signCategory: 'traffic_sign' },
     image: {
@@ -1251,13 +1267,15 @@ export const _all: SignType[] = [
   },
   {
     osmValuePart: '52.9c[5.5]',
-    signId: '52.9c[5.5]',
+    signId: '52.9c',
     name: '52.9c[5.5]',
     descriptiveName: '9c: Fahrverbot für Fahrzeuge mit über ... Tonnen Gesamtgewicht',
     description: null,
     kind: 'traffic_sign',
+    signValue: 5.5,
+    valuePrompt: { prompt: 'Gewicht in Tonnen', defaultValue: '5.5', format: 'float' },
     tagRecommendationsByGeometry: [
-      { geometries: ['way'], uniqueTags: [{ key: 'maxweight', value: '5.5' }] },
+      { geometries: ['way'], conditionalTags: [{ key: 'maxweight', value: '5.5' }] },
     ],
     catalogue: { signCategory: 'traffic_sign' },
     image: {
@@ -1268,13 +1286,15 @@ export const _all: SignType[] = [
   },
   {
     osmValuePart: '52.9d[2.4]',
-    signId: '52.9d[2.4]',
+    signId: '52.9d',
     name: '52.9d[2.4]',
     descriptiveName: '9d: Fahrverbot für alle Fahrzeuge mit über ... Tonnen Achslast',
     description: null,
     kind: 'traffic_sign',
+    signValue: 2.4,
+    valuePrompt: { prompt: 'Achslast in Tonnen', defaultValue: '2.4', format: 'float' },
     tagRecommendationsByGeometry: [
-      { geometries: ['way'], uniqueTags: [{ key: 'maxaxleload', value: '2.4' }] },
+      { geometries: ['way'], conditionalTags: [{ key: 'maxaxleload', value: '2.4' }] },
     ],
     catalogue: { signCategory: 'traffic_sign' },
     image: {
@@ -1285,19 +1305,21 @@ export const _all: SignType[] = [
   },
   {
     osmValuePart: '52.10a[30]',
-    signId: '52.10a[30]',
+    signId: '52.10a',
     name: '52.10a[30]',
     descriptiveName: '10a: Geschwindigkeitsbeschränkung (erlaubte Höchstgeschwindigkeit)',
     description: null,
     kind: 'traffic_sign',
+    signValue: 30,
+    valuePrompt: { prompt: 'Geschwindigkeit in km/h', defaultValue: '30', format: 'integer' },
     tagRecommendationsByGeometry: [
       {
         geometries: ['way'],
         uniqueTags: [
-          { key: 'maxspeed', value: '30' },
           { key: 'source:maxspeed', value: 'sign' },
           { key: 'maxspeed:type', value: 'sign' },
         ],
+        conditionalTags: [{ key: 'maxspeed', value: '30' }],
       },
     ],
     catalogue: { signCategory: 'speed' },
@@ -1309,11 +1331,13 @@ export const _all: SignType[] = [
   },
   {
     osmValuePart: '52.10b[30]',
-    signId: '52.10b[30]',
+    signId: '52.10b',
     name: '52.10b[30]',
     descriptiveName: '10b: Ende der Geschwindigkeitsbeschränkung',
     description: null,
     kind: 'traffic_sign',
+    signValue: 30,
+    valuePrompt: { prompt: 'Geschwindigkeit in km/h', defaultValue: '30', format: 'integer' },
     tagRecommendationsByGeometry: 'none',
     taggingSuggestionsQa: 'none',
     catalogue: { signCategory: 'traffic_sign' },
@@ -1755,13 +1779,15 @@ export const _all: SignType[] = [
   },
   {
     osmValuePart: '52.19[30]',
-    signId: '52.19[30]',
+    signId: '52.19',
     name: '52.19[30]',
     descriptiveName: '19: Vorgeschriebene Mindestgeschwindigkeit',
     description: null,
     kind: 'traffic_sign',
+    signValue: 30,
+    valuePrompt: { prompt: 'Geschwindigkeit in km/h', defaultValue: '30', format: 'integer' },
     tagRecommendationsByGeometry: [
-      { geometries: ['way'], uniqueTags: [{ key: 'minspeed', value: '30' }] },
+      { geometries: ['way'], conditionalTags: [{ key: 'minspeed', value: '30' }] },
     ],
     catalogue: { signCategory: 'traffic_sign' },
     image: {
@@ -1772,11 +1798,13 @@ export const _all: SignType[] = [
   },
   {
     osmValuePart: '52.19a[30]',
-    signId: '52.19a[30]',
+    signId: '52.19a',
     name: '52.19a[30]',
     descriptiveName: '19a: Ende der vorgeschriebenen Mindestgeschwindigkeit',
     description: null,
     kind: 'traffic_sign',
+    signValue: 30,
+    valuePrompt: { prompt: 'Geschwindigkeit in km/h', defaultValue: '30', format: 'integer' },
     tagRecommendationsByGeometry: 'none',
     taggingSuggestionsQa: 'none',
     catalogue: { signCategory: 'traffic_sign' },
@@ -1914,11 +1942,14 @@ export const _all: SignType[] = [
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
       {
-        geometries: ['way'],
-        uniqueTags: [
-          { key: 'amenity', value: 'parking' },
-          { key: 'parking', value: 'surface/multi-storey/underground/...' },
-          { key: 'fee', value: 'yes/no' },
+        geometries: ['node', 'area'],
+        uniqueTags: [{ key: 'amenity', value: 'parking' }],
+        optionalTags: [
+          { key: 'parking', value: 'surface' },
+          { key: 'parking', value: 'multi-storey' },
+          { key: 'parking', value: 'underground' },
+          { key: 'fee', value: 'yes' },
+          { key: 'fee', value: 'no' },
         ],
       },
     ],
@@ -2076,10 +2107,14 @@ export const _all: SignType[] = [
     tagRecommendationsByGeometry: [
       {
         geometries: ['way'],
-        uniqueTags: [
-          { key: 'priority', value: 'forward' },
-          { key: 'priority', value: 'backward' },
-        ],
+        uniqueTags: [{ key: 'priority', value: 'forward' }],
+        optionalTags: [{ key: 'priority', value: 'backward' }],
+      },
+    ],
+    comments: [
+      {
+        lang: 'de',
+        comment: 'priority gilt für die Zeichenrichtung der Linie in Fahrtrichtung des Schildes.',
       },
     ],
     catalogue: { signCategory: 'traffic_sign' },
@@ -2236,21 +2271,23 @@ export const _all: SignType[] = [
   },
   {
     osmValuePart: '53.9e[20]',
-    signId: '53.9e[20]',
+    signId: '53.9e',
     name: '53.9e[20]',
     descriptiveName: '9e: Begegnungszone',
     description: null,
     kind: 'traffic_sign',
+    signValue: 20,
+    valuePrompt: { prompt: 'Geschwindigkeit in km/h', defaultValue: '20', format: 'integer' },
     tagRecommendationsByGeometry: [
       {
         geometries: ['way'],
         highwayValues: ['living_street'],
         accessTags: [{ key: 'vehicle', value: 'yes' }],
         uniqueTags: [
-          { key: 'maxspeed', value: '20' },
-          { key: 'source:maxspeed', value: 'AT:shared_zone20' },
-          { key: 'maxspeed:type', value: 'AT:shared_zone20' },
+          { key: 'source:maxspeed', valueTemplate: 'AT:shared_zone$' },
+          { key: 'maxspeed:type', valueTemplate: 'AT:shared_zone$' },
         ],
+        conditionalTags: [{ key: 'maxspeed', value: '20' }],
       },
     ],
     catalogue: { signCategory: 'speed' },
@@ -2289,8 +2326,8 @@ export const _all: SignType[] = [
         uniqueTags: [
           { key: 'tunnel', value: 'yes' },
           { key: 'layer', value: '-1' },
-          { key: 'length', value: '2148' },
         ],
+        optionalTags: [{ key: 'length', value: '*' }],
       },
     ],
     catalogue: { signCategory: 'traffic_sign' },
@@ -2373,9 +2410,9 @@ export const _all: SignType[] = [
     tagRecommendationsByGeometry: [
       {
         geometries: ['way'],
-        uniqueTags: [
-          { key: 'destination:forward', value: 'Wien' },
-          { key: 'destination:ref:lanes', value: '60' },
+        optionalTags: [
+          { key: 'destination:forward', value: '*' },
+          { key: 'destination:ref:lanes', value: '*' },
           { key: 'turn:lanes', value: 'through' },
         ],
       },
@@ -2674,15 +2711,17 @@ export const _all: SignType[] = [
   },
   {
     osmValuePart: '54[Tafeltext]',
-    signId: '54[Tafeltext]',
+    signId: '54',
     name: '54[Tafeltext]',
     descriptiveName:
       'Rechteckige, weiße Tafeln, die textliche Angaben enthalten, die das Straßenverkehrszeichen, bei dem sie angebracht sind, erweitern oder einschränken. z.B. "ausgenommen Anrainer", "Zufahrt gestattet", ',
     description: null,
-    kind: 'traffic_sign',
+    kind: 'condition_modifier',
+    signValue: 'Tafeltext',
+    valuePrompt: { prompt: 'Text der Zusatztafel', defaultValue: 'Tafeltext', format: 'text' },
     tagRecommendationsByGeometry: 'none',
     taggingSuggestionsQa: 'none',
-    catalogue: { signCategory: 'traffic_sign' },
+    catalogue: { signCategory: 'condition_modifier' },
     image: {
       kind: 'remote',
       sourceUrl: 'https://wiki.openstreetmap.org/wiki/DE:Key:traffic_sign',
@@ -2691,15 +2730,17 @@ export const _all: SignType[] = [
   },
   {
     osmValuePart: '54a[100]',
-    signId: '54a[100]',
+    signId: '54a',
     name: '54a[100]',
     descriptiveName:
       'a: Gibt die Entfernung bis zu der Straßenstelle an, auf die sich das betreffende Straßenverkehrszeichen bezieht.',
     description: null,
-    kind: 'traffic_sign',
+    kind: 'condition_modifier',
+    signValue: 100,
+    valuePrompt: { prompt: 'Entfernung in Metern', defaultValue: '100', format: 'integer' },
     tagRecommendationsByGeometry: 'none',
     taggingSuggestionsQa: 'none',
-    catalogue: { signCategory: 'traffic_sign' },
+    catalogue: { signCategory: 'condition_modifier' },
     image: {
       kind: 'remote',
       sourceUrl: 'https://wiki.openstreetmap.org/wiki/File:Zusatztafel_a.svg',
@@ -2708,15 +2749,17 @@ export const _all: SignType[] = [
   },
   {
     osmValuePart: '54b[3000]',
-    signId: '54b[3000]',
+    signId: '54b',
     name: '54b[3000]',
     descriptiveName:
       'b: Gibt die Länge eines Straßenabschnittes an, für den das betreffende Straßenverkehrszeichen gilt.',
     description: null,
-    kind: 'traffic_sign',
+    kind: 'condition_modifier',
+    signValue: 3000,
+    valuePrompt: { prompt: 'Länge in Metern', defaultValue: '3000', format: 'float' },
     tagRecommendationsByGeometry: 'none',
     taggingSuggestionsQa: 'none',
-    catalogue: { signCategory: 'traffic_sign' },
+    catalogue: { signCategory: 'condition_modifier' },
     image: {
       kind: 'remote',
       sourceUrl: 'https://wiki.openstreetmap.org/wiki/File:Zusatztafel_b.svg',
@@ -2725,14 +2768,16 @@ export const _all: SignType[] = [
   },
   {
     osmValuePart: '54c[100]',
-    signId: '54c[100]',
+    signId: '54c',
     name: '54c[100]',
     descriptiveName: 'c: Ankündigung des Zeichens Halt',
     description: null,
-    kind: 'traffic_sign',
+    kind: 'condition_modifier',
+    signValue: 100,
+    valuePrompt: { prompt: 'Entfernung in Metern', defaultValue: '100', format: 'integer' },
     tagRecommendationsByGeometry: 'none',
     taggingSuggestionsQa: 'none',
-    catalogue: { signCategory: 'traffic_sign' },
+    catalogue: { signCategory: 'condition_modifier' },
     image: {
       kind: 'remote',
       sourceUrl: 'https://wiki.openstreetmap.org/wiki/File:Zusatztafel_c.svg',
@@ -2745,10 +2790,10 @@ export const _all: SignType[] = [
     name: '54d',
     descriptiveName: 'd: Querstraße ist Vorrangstraße',
     description: null,
-    kind: 'traffic_sign',
+    kind: 'condition_modifier',
     tagRecommendationsByGeometry: 'none',
     taggingSuggestionsQa: 'none',
-    catalogue: { signCategory: 'traffic_sign' },
+    catalogue: { signCategory: 'condition_modifier' },
     image: {
       kind: 'remote',
       sourceUrl: 'https://wiki.openstreetmap.org/wiki/File:Zusatztafel_d.svg',
@@ -2761,10 +2806,10 @@ export const _all: SignType[] = [
     name: '54e',
     descriptiveName: 'e: besonderer Verlauf der Straße mit Vorrang',
     description: null,
-    kind: 'traffic_sign',
+    kind: 'condition_modifier',
     tagRecommendationsByGeometry: 'none',
     taggingSuggestionsQa: 'none',
-    catalogue: { signCategory: 'traffic_sign' },
+    catalogue: { signCategory: 'condition_modifier' },
     image: {
       kind: 'remote',
       sourceUrl: 'https://wiki.openstreetmap.org/wiki/File:Zusatztafel_e.svg',
@@ -2777,10 +2822,10 @@ export const _all: SignType[] = [
     name: '54f',
     descriptiveName: 'f: bei Schneelage oder Eisbildung',
     description: null,
-    kind: 'traffic_sign',
+    kind: 'condition_modifier',
     tagRecommendationsByGeometry: 'none',
     taggingSuggestionsQa: 'none',
-    catalogue: { signCategory: 'traffic_sign' },
+    catalogue: { signCategory: 'condition_modifier' },
     image: {
       kind: 'remote',
       sourceUrl: 'https://wiki.openstreetmap.org/wiki/File:Zusatztafel_f.svg',
@@ -2793,10 +2838,10 @@ export const _all: SignType[] = [
     name: '54g',
     descriptiveName: 'g: bei nasser Fahrbahn',
     description: null,
-    kind: 'traffic_sign',
+    kind: 'condition_modifier',
     tagRecommendationsByGeometry: 'none',
     taggingSuggestionsQa: 'none',
-    catalogue: { signCategory: 'traffic_sign' },
+    catalogue: { signCategory: 'condition_modifier' },
     image: {
       kind: 'remote',
       sourceUrl: 'https://wiki.openstreetmap.org/wiki/File:Zusatztafel_g.svg',
@@ -2809,11 +2854,11 @@ export const _all: SignType[] = [
     name: '54h',
     descriptiveName: 'h: außer nach StVO § 29b Abs. 4 gekennzeichnete Fahrzeuge (hier: Behinderte)',
     description: null,
-    kind: 'traffic_sign',
+    kind: 'exception_modifier',
     tagRecommendationsByGeometry: [
       { geometries: ['way'], uniqueTags: [{ key: 'disabled', value: 'yes' }] },
     ],
-    catalogue: { signCategory: 'traffic_sign' },
+    catalogue: { signCategory: 'exception_modifier' },
     image: {
       kind: 'remote',
       sourceUrl: 'https://wiki.openstreetmap.org/wiki/File:Zusatztafel_h.svg',
@@ -2827,10 +2872,10 @@ export const _all: SignType[] = [
     descriptiveName:
       'i: Zugmaschinen, Motorkarren, selbst­fahrende Arbeits­maschinen und vierrädrige Leicht­kraftfahrzeuge dürfen überholt werden',
     description: null,
-    kind: 'traffic_sign',
+    kind: 'exception_modifier',
     tagRecommendationsByGeometry: 'none',
     taggingSuggestionsQa: 'none',
-    catalogue: { signCategory: 'traffic_sign' },
+    catalogue: { signCategory: 'exception_modifier' },
     image: {
       kind: 'remote',
       sourceUrl: 'https://wiki.openstreetmap.org/wiki/File:Zusatztafel_i.svg',
@@ -2843,10 +2888,10 @@ export const _all: SignType[] = [
     name: '54j',
     descriptiveName: 'j: Abschleppzone',
     description: null,
-    kind: 'traffic_sign',
+    kind: 'condition_modifier',
     tagRecommendationsByGeometry: 'none',
     taggingSuggestionsQa: 'none',
-    catalogue: { signCategory: 'traffic_sign' },
+    catalogue: { signCategory: 'condition_modifier' },
     image: {
       kind: 'remote',
       sourceUrl: 'https://wiki.openstreetmap.org/wiki/File:Zusatztafel_j.svg',
@@ -2859,10 +2904,10 @@ export const _all: SignType[] = [
     name: '54k',
     descriptiveName: 'k: nur für diesen Fahrstreifen',
     description: null,
-    kind: 'traffic_sign',
+    kind: 'condition_modifier',
     tagRecommendationsByGeometry: 'none',
     taggingSuggestionsQa: 'none',
-    catalogue: { signCategory: 'traffic_sign' },
+    catalogue: { signCategory: 'condition_modifier' },
     image: {
       kind: 'remote',
       sourceUrl: 'https://wiki.openstreetmap.org/wiki/File:Zusatztafel_k.svg',
@@ -2876,10 +2921,10 @@ export const _all: SignType[] = [
     descriptiveName:
       'l: nur für den Fahr­streifen, der links an der Trennungs­einrichtung vorbeiführt',
     description: null,
-    kind: 'traffic_sign',
+    kind: 'condition_modifier',
     tagRecommendationsByGeometry: 'none',
     taggingSuggestionsQa: 'none',
-    catalogue: { signCategory: 'traffic_sign' },
+    catalogue: { signCategory: 'condition_modifier' },
     image: {
       kind: 'remote',
       sourceUrl: 'https://wiki.openstreetmap.org/wiki/File:Zusatztafel_l.svg',
@@ -2893,11 +2938,11 @@ export const _all: SignType[] = [
     descriptiveName:
       'm: ausgenommen Elektrofahrzeuge während des Ladevorgangs Auch als "Z 111" bekannt',
     description: null,
-    kind: 'traffic_sign',
+    kind: 'exception_modifier',
     tagRecommendationsByGeometry: [
       { geometries: ['way'], uniqueTags: [{ key: 'restriction', value: 'charging_only' }] },
     ],
-    catalogue: { signCategory: 'traffic_sign' },
+    catalogue: { signCategory: 'exception_modifier' },
     image: {
       kind: 'remote',
       sourceUrl: 'https://wiki.openstreetmap.org/wiki/File:Zusatztafel_m.svg',
@@ -2972,7 +3017,7 @@ export const _all: SignType[] = [
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
-      { geometries: ['way'], uniqueTags: [{ key: 'access:conditional', value: 'forestry' }] },
+      { geometries: ['way'], optionalTags: [{ key: 'access:conditional', value: '*' }] },
     ],
     catalogue: { signCategory: 'traffic_sign' },
     image: {
@@ -3054,8 +3099,7 @@ export const _all: SignType[] = [
           { key: 'inline_skates', value: 'no' },
           {
             key: 'description',
-            value:
-              'Treppelweg (zur einfachen, menschenlesbaren Beschreibung als Treppelweg - "Treppelweg" ist nicht der name=* des Weges)',
+            value: 'Treppelweg',
           },
         ],
         optionalTags: {

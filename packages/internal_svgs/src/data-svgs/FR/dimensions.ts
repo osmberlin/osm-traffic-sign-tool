@@ -332,5 +332,4 @@ export const SvgDimensionsFR: Record<string, { width: number; height: number }> 
   FR_SU3: { width: 70.03, height: 34.02 },
   FR_SU4: { width: 12507, height: 12507 },
   FR_SU5: { width: 10002, height: 3752 },
-  FR_zone30: { width: 389.962, height: 501 },
 }

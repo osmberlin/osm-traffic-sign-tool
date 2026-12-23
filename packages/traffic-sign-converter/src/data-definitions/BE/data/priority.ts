@@ -24,7 +24,8 @@ export const _priority: SignType[] = [
     descriptiveName: 'Give way, only applies to cyclists',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: sharedPriorityRecommendation('give_way'),
+    tagRecommendationsByGeometry: 'none',
+    taggingSuggestionsQa: 'none',
     catalogue: { signCategory: 'traffic_sign' },
     image: {
       kind: 'remote',
@@ -39,7 +40,8 @@ export const _priority: SignType[] = [
     descriptiveName: 'Give way, only applies to bicycles and motorcycles',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: sharedPriorityRecommendation('give_way'),
+    tagRecommendationsByGeometry: 'none',
+    taggingSuggestionsQa: 'none',
     catalogue: { signCategory: 'traffic_sign' },
     image: {
       kind: 'remote',
@@ -54,7 +56,8 @@ export const _priority: SignType[] = [
     descriptiveName: 'B1 sign ahead at given distance',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: sharedPriorityRecommendation('give_way'),
+    tagRecommendationsByGeometry: 'none',
+    taggingSuggestionsQa: 'none',
     catalogue: { signCategory: 'traffic_sign' },
     image: {
       kind: 'remote',
@@ -84,7 +87,8 @@ export const _priority: SignType[] = [
     descriptiveName: 'Stop and give way, only applies to cyclists',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: sharedPriorityRecommendation('stop'),
+    tagRecommendationsByGeometry: 'none',
+    taggingSuggestionsQa: 'none',
     catalogue: { signCategory: 'traffic_sign' },
     image: {
       kind: 'remote',
@@ -99,7 +103,8 @@ export const _priority: SignType[] = [
     descriptiveName: 'Stop and give way, only applies to cyclists and motorcycles',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: sharedPriorityRecommendation('stop'),
+    tagRecommendationsByGeometry: 'none',
+    taggingSuggestionsQa: 'none',
     catalogue: { signCategory: 'traffic_sign' },
     image: {
       kind: 'remote',
@@ -114,7 +119,8 @@ export const _priority: SignType[] = [
     descriptiveName: 'B5 sign ahead at given distance',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: sharedPriorityRecommendation('stop'),
+    tagRecommendationsByGeometry: 'none',
+    taggingSuggestionsQa: 'none',
     catalogue: { signCategory: 'traffic_sign' },
     image: {
       kind: 'remote',
@@ -163,9 +169,8 @@ export const _priority: SignType[] = [
     descriptiveName: 'B11 sign ahead at given distance',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [
-      { geometries: ['way'], uniqueTags: [{ key: 'priority_road', value: 'end' }] },
-    ],
+    tagRecommendationsByGeometry: 'none',
+    taggingSuggestionsQa: 'none',
     catalogue: { signCategory: 'traffic_sign' },
     image: {
       kind: 'remote',
@@ -197,9 +202,8 @@ export const _priority: SignType[] = [
     descriptiveName: 'Intersection with priority to the right',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [
-      { geometries: ['way'], uniqueTags: [{ key: 'priority_road', value: 'designated' }] },
-    ],
+    tagRecommendationsByGeometry: 'none',
+    taggingSuggestionsQa: 'none',
     catalogue: { signCategory: 'traffic_sign' },
     image: {
       kind: 'remote',

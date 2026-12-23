@@ -9,17 +9,14 @@ export const _indication_sr3: SignType[] = [
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
       {
-        geometries: ['way'],
-        uniqueTags: [
-          { key: 'highway', value: 'speed_camera' },
-          { key: 'type', value: 'restriction' },
-        ],
+        geometries: ['node'],
+        highwayValues: ['speed_camera'],
       },
     ],
     catalogue: { signCategory: 'signpost' },
     image: {
       kind: 'remote',
-      sourceUrl: 'https://wiki.openstreetmap.org/wiki/File:France_road_sign_SR3a.svg',
+      sourceUrl: 'https://wiki.openstreetmap.org/wiki/File:France_road_sign_SR3b.svg',
       licence: 'Public Domain',
     },
   },

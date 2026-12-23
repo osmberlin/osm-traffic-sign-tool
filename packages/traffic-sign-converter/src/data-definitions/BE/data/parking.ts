@@ -47,7 +47,7 @@ export const _parking: SignType[] = [
         geometries: ['way'],
         uniqueTags: [
           {
-            key: 'parking:side:restriction:conditional',
+            key: 'parking:right:restriction:conditional',
             value:
               'no_parking @ (Jan 01-15,Feb 01-15,Mar 01-15,Apr 01-15,May 01-15,Jun 01-15,Jul 01-15,Aug 01-15,Sep 01-15,Oct 01-15,Nov 01-15,Dec 01-15)',
           },
@@ -74,7 +74,7 @@ export const _parking: SignType[] = [
         geometries: ['way'],
         uniqueTags: [
           {
-            key: 'parking:side:restriction:conditional',
+            key: 'parking:right:restriction:conditional',
             value:
               'no_parking @ (Jan 16-31,Feb 16-29,Mar 16-31,Apr 16-30,May 16-31,Jun 16-30,Jul 16-31,Aug 16-31,Sep 16-30,Oct 16-31,Nov 16-30,Dec 16-31)',
           },
@@ -97,13 +97,15 @@ export const _parking: SignType[] = [
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
       {
-        geometries: ['node'],
-        uniqueTags: [
-          { key: 'amenity', value: 'parking' },
-          { key: 'parking:side', value: 'separate' },
-          { key: 'parking:side', value: '*' },
+        geometries: ['way'],
+        highwayValues: [],
+        optionalTags: [
+          { key: 'parking:right', value: 'lane' },
+          { key: 'parking:right', value: 'street_side' },
+          { key: 'parking:right', value: 'shoulder' },
         ],
       },
+      { geometries: ['node', 'area'], uniqueTags: [{ key: 'amenity', value: 'parking' }] },
     ],
     catalogue: { signCategory: 'traffic_sign' },
     image: {
@@ -121,7 +123,16 @@ export const _parking: SignType[] = [
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
       {
-        geometries: ['node'],
+        geometries: ['way'],
+        highwayValues: [],
+        uniqueTags: [
+          { key: 'parking:right:access', value: 'no' },
+          { key: 'parking:right:motorcycle', value: 'yes' },
+          { key: 'parking:right:motorcar', value: 'yes' },
+        ],
+      },
+      {
+        geometries: ['node', 'area'],
         accessTags: [
           { key: 'motorcycle', value: 'yes' },
           { key: 'motorcar', value: 'yes' },
@@ -129,11 +140,6 @@ export const _parking: SignType[] = [
         uniqueTags: [
           { key: 'amenity', value: 'parking' },
           { key: 'access', value: 'no' },
-          { key: 'parking:side', value: 'separate' },
-          { key: 'parking:side', value: '*' },
-          { key: '1=parking:side:access', value: '3=no' },
-          { key: 'parking:side:motorcycle', value: 'yes' },
-          { key: 'parking:side:motorcar', value: 'yes' },
         ],
       },
     ],
@@ -153,7 +159,16 @@ export const _parking: SignType[] = [
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
       {
-        geometries: ['node'],
+        geometries: ['way'],
+        highwayValues: [],
+        uniqueTags: [
+          { key: 'parking:right:access', value: 'no' },
+          { key: 'parking:right:goods', value: 'yes' },
+          { key: 'parking:right:hgv', value: 'yes' },
+        ],
+      },
+      {
+        geometries: ['node', 'area'],
         accessTags: [
           { key: 'goods', value: 'yes' },
           { key: 'hgv', value: 'yes' },
@@ -161,11 +176,6 @@ export const _parking: SignType[] = [
         uniqueTags: [
           { key: 'amenity', value: 'parking' },
           { key: 'access', value: 'no' },
-          { key: 'parking:side', value: 'separate' },
-          { key: 'parking:side', value: '*' },
-          { key: 'parking:side:access', value: 'no' },
-          { key: 'parking:side:goods', value: 'yes' },
-          { key: 'parking:side:hgv', value: 'yes' },
         ],
       },
     ],
@@ -185,15 +195,19 @@ export const _parking: SignType[] = [
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
       {
-        geometries: ['node'],
+        geometries: ['way'],
+        highwayValues: [],
+        uniqueTags: [
+          { key: 'parking:right:access', value: 'no' },
+          { key: 'parking:right:tourist_bus', value: 'yes' },
+        ],
+      },
+      {
+        geometries: ['node', 'area'],
         accessTags: [{ key: 'tourist_bus', value: 'yes' }],
         uniqueTags: [
           { key: 'amenity', value: 'parking' },
           { key: 'access', value: 'no' },
-          { key: 'parking:side', value: 'separate' },
-          { key: 'parking:side', value: '*' },
-          { key: 'parking:side:access', value: 'no' },
-          { key: 'parking:side:tourist_bus', value: 'yes' },
         ],
       },
     ],
@@ -213,14 +227,19 @@ export const _parking: SignType[] = [
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
       {
-        geometries: ['node'],
+        geometries: ['way'],
+        highwayValues: [],
         uniqueTags: [
-          { key: 'parking:side:orientation', value: 'parallel' },
-          { key: 'parking:side', value: 'on_kerb' },
+          { key: 'parking:right', value: 'on_kerb' },
+          { key: 'parking:right:orientation', value: 'parallel' },
+        ],
+      },
+      {
+        geometries: ['node', 'area'],
+        uniqueTags: [
           { key: 'amenity', value: 'parking' },
           { key: 'parking', value: 'on_kerb' },
           { key: 'orientation', value: 'parallel' },
-          { key: 'parking:side', value: 'separate' },
         ],
       },
     ],
@@ -240,14 +259,19 @@ export const _parking: SignType[] = [
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
       {
-        geometries: ['node'],
+        geometries: ['way'],
+        highwayValues: [],
         uniqueTags: [
-          { key: 'parking:side:orientation', value: 'parallel' },
-          { key: 'parking:side', value: 'half_on_kerb' },
+          { key: 'parking:right', value: 'half_on_kerb' },
+          { key: 'parking:right:orientation', value: 'parallel' },
+        ],
+      },
+      {
+        geometries: ['node', 'area'],
+        uniqueTags: [
           { key: 'amenity', value: 'parking' },
           { key: 'parking', value: 'half_on_kerb' },
           { key: 'orientation', value: 'parallel' },
-          { key: 'parking:side', value: 'separate' },
         ],
       },
     ],
@@ -267,14 +291,19 @@ export const _parking: SignType[] = [
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
       {
-        geometries: ['node'],
+        geometries: ['way'],
+        highwayValues: [],
         uniqueTags: [
-          { key: 'parking:side:orientation', value: 'parallel' },
-          { key: 'parking:side', value: 'lane' },
+          { key: 'parking:right', value: 'lane' },
+          { key: 'parking:right:orientation', value: 'parallel' },
+        ],
+      },
+      {
+        geometries: ['node', 'area'],
+        uniqueTags: [
           { key: 'amenity', value: 'parking' },
           { key: 'parking', value: 'lane' },
           { key: 'orientation', value: 'parallel' },
-          { key: 'parking:side', value: 'separate' },
         ],
       },
     ],
@@ -294,15 +323,19 @@ export const _parking: SignType[] = [
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
       {
-        geometries: ['node'],
+        geometries: ['way'],
+        highwayValues: [],
         uniqueTags: [
-          { key: 'parking:side', value: '*' },
-          { key: 'parking:side:access', value: 'no' },
-          { key: 'parking:side:motorhome', value: 'yes' },
+          { key: 'parking:right:access', value: 'no' },
+          { key: 'parking:right:motorhome', value: 'yes' },
+        ],
+      },
+      {
+        geometries: ['node', 'area'],
+        accessTags: [{ key: 'motorhome', value: 'yes' }],
+        uniqueTags: [
           { key: 'amenity', value: 'parking' },
           { key: 'access', value: 'no' },
-          { key: 'motorhome', value: 'yes' },
-          { key: 'parking:side', value: 'separate' },
         ],
       },
     ],
@@ -322,17 +355,21 @@ export const _parking: SignType[] = [
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
       {
-        geometries: ['node'],
+        geometries: ['way'],
+        highwayValues: [],
+        uniqueTags: [
+          { key: 'parking:right:access', value: 'no' },
+          { key: 'parking:right:motorcycle', value: 'yes' },
+        ],
+      },
+      {
+        geometries: ['node', 'area'],
         accessTags: [{ key: 'motorcycle', value: 'yes' }],
         uniqueTags: [
-          { key: 'parking:side', value: '*' },
-          { key: 'parking:side:access', value: 'no' },
-          { key: 'parking:side:motorcycle', value: 'yes' },
           { key: 'amenity', value: 'parking' },
           { key: 'access', value: 'no' },
-          { key: 'parking:side', value: 'separate' },
-          { key: 'amenity', value: 'motorcycle_parking' },
         ],
+        optionalTags: [{ key: 'amenity', value: 'motorcycle_parking' }],
       },
     ],
     catalogue: { signCategory: 'traffic_sign' },
@@ -351,20 +388,16 @@ export const _parking: SignType[] = [
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
       {
-        geometries: ['node'],
-        uniqueTags: [
-          { key: 'parking:side', value: '*' },
-          { key: 'parking:side:access', value: 'no' },
-          { key: 'parking:side:*:conditional', value: 'designated @ (Mo-Su *)' },
-          { key: 'parking:side:bicycle:conditional', value: 'designated @ (Mo-Su 08:00-17:30)' },
-          { key: 'parking:side:motorcar:conditional', value: 'designated @ (Mo-Su 17:30-08:00)' },
-          { key: 'amenity', value: 'parking' },
-          { key: 'access', value: 'no' },
-          { key: '*:conditional', value: 'designated @ (Mo-Su *)' },
-          { key: 'bicycle:conditional', value: 'designated @ (Mo-Su 08:00-17:30)' },
-          { key: 'motorcar:conditional', value: 'designated @ (Mo-Su 17:30-08:00)' },
-          { key: 'parking:side', value: 'separate' },
-        ],
+        geometries: ['node', 'area'],
+        uniqueTags: [{ key: 'amenity', value: 'parking' }],
+      },
+    ],
+    comments: [
+      {
+        tagReference: '*:conditional=*',
+        lang: 'en',
+        comment:
+          'Add the times of each vehicle class, for example [Tag:bicycle:conditional=designated @ (Mo-Su 08:00-17:30)].',
       },
     ],
     catalogue: { signCategory: 'traffic_sign' },
@@ -385,7 +418,7 @@ export const _parking: SignType[] = [
     tagRecommendationsByGeometry: [
       {
         geometries: ['way'],
-        uniqueTags: [{ key: 'parking:side:restriction:reason', value: 'BE:E11' }],
+        uniqueTags: [{ key: 'parking:right:restriction:reason', value: 'BE:E11' }],
       },
     ],
     catalogue: { signCategory: 'traffic_sign' },

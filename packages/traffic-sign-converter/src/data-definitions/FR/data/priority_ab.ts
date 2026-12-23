@@ -72,7 +72,17 @@ export const _priority_ab: SignType[] = [
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
-      { geometries: ['way'], uniqueTags: [{ key: 'priority_road', value: 'yes_unposted' }] },
+      {
+        geometries: ['way'],
+        uniqueTags: [{ key: 'priority_road', value: 'designated' }],
+        comments: [
+          {
+            lang: 'fr',
+            comment:
+              'priority_road=designated sur le premier segment, puis priority_road=yes_unposted jusqu’à la fin de la route prioritaire.',
+          },
+        ],
+      },
     ],
     catalogue: { signCategory: 'traffic_sign' },
     image: {

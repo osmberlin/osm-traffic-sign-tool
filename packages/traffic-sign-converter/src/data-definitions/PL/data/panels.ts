@@ -2,6 +2,25 @@ import type { SignType } from '../../TrafficSignDataTypes.js'
 
 export const _panels: SignType[] = [
   {
+    osmValuePart: 'T-5',
+    signId: 'T-5',
+    name: 'T-5',
+    descriptiveName: 'T-5: droga kręta',
+    description: null,
+    kind: 'condition_modifier',
+    tagRecommendationsByGeometry: [
+      {
+        geometries: ['way'],
+        uniqueTags: [
+          { key: 'hazard', value: 'curves' },
+          { key: 'curves', value: 'extended' },
+        ],
+      },
+    ],
+    catalogue: { signCategory: 'condition_modifier' },
+    image: 'missing',
+  },
+  {
     osmValuePart: 'T-16',
     signId: 'T-16',
     name: 'T-16',
@@ -12,7 +31,6 @@ export const _panels: SignType[] = [
       {
         geometries: ['way'],
         uniqueTags: [{ key: 'hazard', value: 'emergency_vehicles' }],
-        modifierValue: 'emergency_vehicles',
       },
     ],
     catalogue: { signCategory: 'condition_modifier' },
@@ -33,7 +51,6 @@ export const _panels: SignType[] = [
       {
         geometries: ['way'],
         uniqueTags: [{ key: 'hazard', value: 'emergency_vehicles' }],
-        modifierValue: 'emergency_vehicles',
       },
     ],
     catalogue: { signCategory: 'condition_modifier' },
@@ -42,5 +59,21 @@ export const _panels: SignType[] = [
       sourceUrl: 'https://wiki.openstreetmap.org/wiki/File:PL_road_sign_T-16a.svg',
       licence: 'Public Domain',
     },
+  },
+  {
+    osmValuePart: 'T-22',
+    signId: 'T-22',
+    name: 'T-22',
+    descriptiveName: 'T-22: nie dotyczy rowerów jednośladowych',
+    description: null,
+    kind: 'exception_modifier',
+    tagRecommendationsByGeometry: [
+      {
+        geometries: ['way'],
+        accessTags: [{ key: 'bicycle', value: 'yes' }],
+      },
+    ],
+    catalogue: { signCategory: 'exception_modifier' },
+    image: 'missing',
   },
 ]

@@ -1,3 +1,4 @@
+import { sharedParkingRestrictionRecommendation } from '../../sharedRecommendationPresets.js'
 import type { SignType } from '../../TrafficSignDataTypes.js'
 
 export const _all: SignType[] = [
@@ -119,9 +120,11 @@ export const _all: SignType[] = [
         geometries: ['way'],
         uniqueTags: [
           { key: 'narrow', value: 'yes' },
+          { key: 'hazard', value: 'road_narrows' },
+        ],
+        optionalTags: [
           { key: 'traffic_calming', value: 'chicane' },
           { key: 'traffic_calming', value: 'choker' },
-          { key: 'hazard', value: 'road_narrows' },
         ],
       },
     ],
@@ -145,9 +148,11 @@ export const _all: SignType[] = [
         geometries: ['way'],
         uniqueTags: [
           { key: 'narrow', value: 'yes' },
+          { key: 'hazard', value: 'road_narrows' },
+        ],
+        optionalTags: [
           { key: 'traffic_calming', value: 'chicane' },
           { key: 'traffic_calming', value: 'choker' },
-          { key: 'hazard', value: 'road_narrows' },
         ],
       },
     ],
@@ -171,9 +176,11 @@ export const _all: SignType[] = [
         geometries: ['way'],
         uniqueTags: [
           { key: 'narrow', value: 'yes' },
+          { key: 'hazard', value: 'road_narrows' },
+        ],
+        optionalTags: [
           { key: 'traffic_calming', value: 'chicane' },
           { key: 'traffic_calming', value: 'choker' },
-          { key: 'hazard', value: 'road_narrows' },
         ],
       },
     ],
@@ -213,12 +220,12 @@ export const _all: SignType[] = [
     tagRecommendationsByGeometry: [
       {
         geometries: ['way'],
-        uniqueTags: [
+        uniqueTags: [{ key: 'hazard', value: 'bump' }],
+        optionalTags: [
           { key: 'traffic_calming', value: 'bump' },
           { key: 'traffic_calming', value: 'hump' },
           { key: 'traffic_calming', value: 'table' },
           { key: 'traffic_calming', value: 'cushion' },
-          { key: 'hazard', value: 'bump' },
         ],
       },
     ],
@@ -1116,6 +1123,12 @@ export const _all: SignType[] = [
     descriptiveName: 'Speed limit',
     description: 'Vienna C, 14',
     kind: 'traffic_sign',
+    signValue: 50,
+    valuePrompt: {
+      prompt: 'Limite di velocità in km/h senza unità',
+      defaultValue: '50',
+      format: 'integer',
+    },
     comments: [{ comment: 'Utilizzare: traffic_sign=maxspeed + maxspeed=*', lang: 'it' }],
     tagRecommendationsByGeometry: [
       {
@@ -1124,6 +1137,7 @@ export const _all: SignType[] = [
           { key: 'source:maxspeed', value: 'sign' },
           { key: 'maxspeed:type', value: 'sign' },
         ],
+        conditionalTags: [{ key: 'maxspeed', value: '50' }],
       },
     ],
     catalogue: { signCategory: 'traffic_sign' },
@@ -1628,9 +1642,7 @@ export const _all: SignType[] = [
         lang: 'it',
       },
     ],
-    tagRecommendationsByGeometry: [
-      { geometries: ['way'], uniqueTags: [{ key: 'parking:side:restriction', value: 'no' }] },
-    ],
+    tagRecommendationsByGeometry: sharedParkingRestrictionRecommendation('no_parking'),
     catalogue: { signCategory: 'traffic_sign' },
     image: {
       kind: 'remote',
@@ -1653,12 +1665,7 @@ export const _all: SignType[] = [
         lang: 'it',
       },
     ],
-    tagRecommendationsByGeometry: [
-      {
-        geometries: ['way'],
-        uniqueTags: [{ key: 'parking:side:restriction', value: 'no_stopping' }],
-      },
-    ],
+    tagRecommendationsByGeometry: sharedParkingRestrictionRecommendation('no_stopping'),
     catalogue: { signCategory: 'traffic_sign' },
     image: {
       kind: 'remote',
@@ -1708,9 +1715,7 @@ export const _all: SignType[] = [
     name: 'Passo carrabile',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [
-      { geometries: ['way'], uniqueTags: [{ key: 'parking:side:restriction', value: 'no' }] },
-    ],
+    tagRecommendationsByGeometry: sharedParkingRestrictionRecommendation('no_parking'),
     catalogue: { signCategory: 'traffic_sign' },
     image: {
       kind: 'remote',
@@ -1813,7 +1818,7 @@ export const _all: SignType[] = [
     osmValuePart: 'II.80d',
     signId: 'II.80d',
     name: 'Preavviso di direzione obbligatoria a destra',
-    descriptiveName: 'Mandatory left turn',
+    descriptiveName: 'Mandatory right turn',
     description: 'Vienna D, 1a',
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
@@ -1837,7 +1842,7 @@ export const _all: SignType[] = [
     osmValuePart: 'II.80e',
     signId: 'II.80e',
     name: 'Preavviso di direzione obbligatoria a sinistra',
-    descriptiveName: 'Mandatory right turn',
+    descriptiveName: 'Mandatory left turn',
     description: 'Vienna D, 1a',
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
@@ -2756,7 +2761,7 @@ export const _all: SignType[] = [
     name: 'segnale di progressiva chilometrica',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [{ geometries: ['way'], highwayValues: ['milestone'] }],
+    tagRecommendationsByGeometry: [{ geometries: ['node'], highwayValues: ['milestone'] }],
     catalogue: { signCategory: 'signpost' },
     image: {
       kind: 'remote',
@@ -2787,7 +2792,7 @@ export const _all: SignType[] = [
     name: 'segnale di progressiva ettometrica',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [{ geometries: ['way'], highwayValues: ['milestone'] }],
+    tagRecommendationsByGeometry: [{ geometries: ['node'], highwayValues: ['milestone'] }],
     catalogue: { signCategory: 'signpost' },
     image: {
       kind: 'remote',
@@ -2802,7 +2807,7 @@ export const _all: SignType[] = [
     name: 'progressiva distanziometrica autostradale',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [{ geometries: ['way'], highwayValues: ['milestone'] }],
+    tagRecommendationsByGeometry: [{ geometries: ['node'], highwayValues: ['milestone'] }],
     catalogue: { signCategory: 'signpost' },
     image: {
       kind: 'remote',
@@ -2817,7 +2822,7 @@ export const _all: SignType[] = [
     name: 'progressiva distanziometrica autostradale',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [{ geometries: ['way'], highwayValues: ['milestone'] }],
+    tagRecommendationsByGeometry: [{ geometries: ['node'], highwayValues: ['milestone'] }],
     catalogue: { signCategory: 'signpost' },
     image: {
       kind: 'remote',
@@ -2848,7 +2853,7 @@ export const _all: SignType[] = [
     name: 'progressiva distanziometrica per strada statale',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [{ geometries: ['way'], highwayValues: ['milestone'] }],
+    tagRecommendationsByGeometry: [{ geometries: ['node'], highwayValues: ['milestone'] }],
     catalogue: { signCategory: 'signpost' },
     image: {
       kind: 'remote',
@@ -2863,7 +2868,7 @@ export const _all: SignType[] = [
     name: 'progressiva distanziometrica per strada provinciale',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [{ geometries: ['way'], highwayValues: ['milestone'] }],
+    tagRecommendationsByGeometry: [{ geometries: ['node'], highwayValues: ['milestone'] }],
     catalogue: { signCategory: 'signpost' },
     image: {
       kind: 'remote',
@@ -2878,7 +2883,7 @@ export const _all: SignType[] = [
     name: 'progressiva distanziometrica per strada comunale',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [{ geometries: ['way'], highwayValues: ['milestone'] }],
+    tagRecommendationsByGeometry: [{ geometries: ['node'], highwayValues: ['milestone'] }],
     catalogue: { signCategory: 'signpost' },
     image: {
       kind: 'remote',
@@ -3819,14 +3824,20 @@ export const _all: SignType[] = [
     descriptiveName: 'Maximum speed zone',
     description: 'Vienna E, 9d',
     kind: 'traffic_sign',
+    signValue: 30,
+    valuePrompt: {
+      prompt: 'Limite di velocità in km/h senza unità',
+      defaultValue: '30',
+      format: 'integer',
+    },
     tagRecommendationsByGeometry: [
       {
         geometries: ['way'],
         uniqueTags: [
-          { key: 'maxspeed', value: '30' },
-          { key: 'zone:maxspeed', value: 'IT:30' },
-          { key: 'maxspeed:type', value: 'IT:zone30' },
+          { key: 'zone:maxspeed', valueTemplate: 'IT:$' },
+          { key: 'maxspeed:type', valueTemplate: 'IT:zone$' },
         ],
+        conditionalTags: [{ key: 'maxspeed', value: '30' }],
       },
     ],
     catalogue: { signCategory: 'speed' },
@@ -3928,7 +3939,7 @@ export const _all: SignType[] = [
     descriptiveName: 'Emergency stopping place',
     description: 'Vienna E, 18a',
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [{ geometries: ['way'], highwayValues: ['emergency_bay'] }],
+    tagRecommendationsByGeometry: [{ geometries: ['node'], highwayValues: ['emergency_bay'] }],
     catalogue: { signCategory: 'signpost' },
     image: {
       kind: 'remote',
@@ -3946,7 +3957,7 @@ export const _all: SignType[] = [
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
       {
-        geometries: ['way'],
+        geometries: ['node'],
         highwayValues: ['emergency_bay'],
         uniqueTags: [{ key: 'emergency', value: 'phone' }],
       },
@@ -4347,7 +4358,7 @@ export const _all: SignType[] = [
     descriptiveName: 'Bus stop',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [{ geometries: ['way'], highwayValues: ['bus_stop'] }],
+    tagRecommendationsByGeometry: [{ geometries: ['node'], highwayValues: ['bus_stop'] }],
     catalogue: { signCategory: 'signpost' },
     image: {
       kind: 'remote',
@@ -4688,8 +4699,8 @@ export const _all: SignType[] = [
         uniqueTags: [
           { key: 'amenity', value: 'fuel' },
           { key: 'craft', value: 'mechanic' },
-          { key: 'amenity', value: 'restaurant' },
         ],
+        optionalTags: [{ key: 'amenity', value: 'restaurant' }],
       },
     ],
     catalogue: { signCategory: 'signpost' },

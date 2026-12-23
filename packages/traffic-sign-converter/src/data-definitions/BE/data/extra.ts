@@ -33,7 +33,6 @@ export const _extra: SignType[] = [
           { key: 'oneway:bicycle', value: 'no' },
           { key: 'except', value: 'bicycle' },
         ],
-        modifierValue: 'no',
       },
     ],
     catalogue: { signCategory: 'exception_modifier' },
@@ -63,7 +62,6 @@ export const _extra: SignType[] = [
           { key: 'oneway:mofa', value: 'no' },
           { key: 'except', value: 'bicycle;mofa' },
         ],
-        modifierValue: 'no',
       },
     ],
     catalogue: { signCategory: 'exception_modifier' },
@@ -97,7 +95,6 @@ export const _extra: SignType[] = [
           { key: 'speed_pedelec', value: 'yes' },
           { key: 'except', value: 'bicycle;mofa;moped;speed_pedelec' },
         ],
-        modifierValue: 'no',
       },
     ],
     catalogue: { signCategory: 'exception_modifier' },
@@ -119,7 +116,6 @@ export const _extra: SignType[] = [
       {
         geometries: ['way'],
         uniqueTags: [{ key: 'oneway:bicycle', value: 'no' }],
-        modifierValue: 'no',
       },
     ],
     catalogue: { signCategory: 'exception_modifier' },
@@ -144,7 +140,6 @@ export const _extra: SignType[] = [
           { key: 'oneway:bicycle', value: 'no' },
           { key: 'oneway:mofa', value: 'no' },
         ],
-        modifierValue: 'no',
       },
     ],
     catalogue: { signCategory: 'exception_modifier' },
@@ -162,16 +157,8 @@ export const _extra: SignType[] = [
       '(French text "OBLIGATOIRE") Placed under sign D7 when mopeds class B have to drive on the cycleway.',
     description: null,
     kind: 'exception_modifier',
-    tagRecommendationsByGeometry: [
-      {
-        geometries: ['way'],
-        uniqueTags: [
-          { key: 'oneway:bicycle', value: 'no' },
-          { key: 'oneway:mofa', value: 'no' },
-        ],
-        modifierValue: 'no',
-      },
-    ],
+    tagRecommendationsByGeometry: 'none',
+    taggingSuggestionsQa: 'none',
     catalogue: { signCategory: 'exception_modifier' },
     image: {
       kind: 'remote',
@@ -188,7 +175,7 @@ export const _extra: SignType[] = [
     description: null,
     kind: 'exception_modifier',
     tagRecommendationsByGeometry: [
-      { geometries: ['way'], accessTags: [{ key: 'moped', value: 'no' }], modifierValue: 'yes' },
+      { geometries: ['way'], accessTags: [{ key: 'moped', value: 'no' }] },
     ],
     catalogue: { signCategory: 'exception_modifier' },
     image: {
@@ -205,9 +192,8 @@ export const _extra: SignType[] = [
       'Placed under sign B1, B5 or E9a when that sign only applies to bicycles and mopeds.',
     description: null,
     kind: 'exception_modifier',
-    tagRecommendationsByGeometry: [
-      { geometries: ['way'], accessTags: [{ key: 'moped', value: 'no' }], modifierValue: 'yes' },
-    ],
+    tagRecommendationsByGeometry: 'none',
+    taggingSuggestionsQa: 'none',
     catalogue: { signCategory: 'exception_modifier' },
     image: {
       kind: 'remote',
@@ -223,9 +209,8 @@ export const _extra: SignType[] = [
       'Placed under sign B1, B5 or B17 when bicycles can come from both directions at the intersection. (For example when crossing a two-way cycle lane when entering the intersection, or when bicycles are allowed to drive in both directions on a one-way road.)',
     description: null,
     kind: 'exception_modifier',
-    tagRecommendationsByGeometry: [
-      { geometries: ['way'], accessTags: [{ key: 'moped', value: 'no' }], modifierValue: 'yes' },
-    ],
+    tagRecommendationsByGeometry: 'none',
+    taggingSuggestionsQa: 'none',
     catalogue: { signCategory: 'exception_modifier' },
     image: {
       kind: 'remote',
@@ -241,9 +226,8 @@ export const _extra: SignType[] = [
       'Placed under sign B1, B5 or B17 when bicycles, mopeds and/or speed pedelecs can come from both directions at the intersection. (For example when crossing a two-way cycle lane when entering the intersection, or when bicycles, mopeds and/or speed pedelecs are allowed to drive in both directions on a one-way road.)',
     description: null,
     kind: 'exception_modifier',
-    tagRecommendationsByGeometry: [
-      { geometries: ['way'], accessTags: [{ key: 'moped', value: 'no' }], modifierValue: 'yes' },
-    ],
+    tagRecommendationsByGeometry: 'none',
+    taggingSuggestionsQa: 'none',
     catalogue: { signCategory: 'exception_modifier' },
     image: {
       kind: 'remote',
@@ -267,9 +251,8 @@ export const _extra: SignType[] = [
           { key: 'oneway:bicycle', value: 'no' },
           { key: 'oneway:speed_pedelec', value: 'no' },
           { key: 'speed_pedelec', value: 'yes' },
-          { key: 'except', value: '3=bicycle;speed_pedelec' },
+          { key: 'except', value: 'bicycle;speed_pedelec' },
         ],
-        modifierValue: 'no',
       },
     ],
     catalogue: { signCategory: 'exception_modifier' },
@@ -299,9 +282,8 @@ export const _extra: SignType[] = [
           { key: 'oneway:mofa', value: 'no' },
           { key: 'oneway:speed_pedelec', value: 'no' },
           { key: 'speed_pedelec', value: 'yes' },
-          { key: 'except', value: '3=bicycle;mofa;speed_pedelec' },
+          { key: 'except', value: 'bicycle;mofa;speed_pedelec' },
         ],
-        modifierValue: 'no',
       },
     ],
     catalogue: { signCategory: 'exception_modifier' },
@@ -319,23 +301,8 @@ export const _extra: SignType[] = [
       '(French text "OBLIGATOIRE") Placed under sign D7 when speed pedelecs have to drive on the cycleway.',
     description: null,
     kind: 'exception_modifier',
-    tagRecommendationsByGeometry: [
-      {
-        geometries: ['way'],
-        accessTags: [
-          { key: 'bicycle', value: 'yes' },
-          { key: 'mofa', value: 'yes' },
-        ],
-        uniqueTags: [
-          { key: 'oneway:bicycle', value: 'no' },
-          { key: 'oneway:mofa', value: 'no' },
-          { key: 'oneway:speed_pedelec', value: 'no' },
-          { key: 'speed_pedelec', value: 'yes' },
-          { key: 'except', value: '3=bicycle;mofa;speed_pedelec' },
-        ],
-        modifierValue: 'no',
-      },
-    ],
+    tagRecommendationsByGeometry: 'none',
+    taggingSuggestionsQa: 'none',
     catalogue: { signCategory: 'exception_modifier' },
     image: {
       kind: 'remote',
@@ -351,23 +318,8 @@ export const _extra: SignType[] = [
       '(French text "OBLIGATOIRE") Placed under sign D7 when mopeds class B and speed pedelecs have to drive on the cycleway.',
     description: null,
     kind: 'exception_modifier',
-    tagRecommendationsByGeometry: [
-      {
-        geometries: ['way'],
-        accessTags: [
-          { key: 'bicycle', value: 'yes' },
-          { key: 'mofa', value: 'yes' },
-        ],
-        uniqueTags: [
-          { key: 'oneway:bicycle', value: 'no' },
-          { key: 'oneway:mofa', value: 'no' },
-          { key: 'oneway:speed_pedelec', value: 'no' },
-          { key: 'speed_pedelec', value: 'yes' },
-          { key: 'except', value: '3=bicycle;mofa;speed_pedelec' },
-        ],
-        modifierValue: 'no',
-      },
-    ],
+    tagRecommendationsByGeometry: 'none',
+    taggingSuggestionsQa: 'none',
     catalogue: { signCategory: 'exception_modifier' },
     image: {
       kind: 'remote',
@@ -387,7 +339,6 @@ export const _extra: SignType[] = [
       {
         geometries: ['way'],
         uniqueTags: [{ key: 'speed_pedelec', value: 'no' }],
-        modifierValue: 'no',
       },
     ],
     catalogue: { signCategory: 'exception_modifier' },
@@ -410,7 +361,6 @@ export const _extra: SignType[] = [
         geometries: ['way'],
         accessTags: [{ key: 'moped', value: 'no' }],
         uniqueTags: [{ key: 'speed_pedelec', value: 'no' }],
-        modifierValue: 'no',
       },
     ],
     catalogue: { signCategory: 'exception_modifier' },
@@ -435,7 +385,6 @@ export const _extra: SignType[] = [
           { key: 'oneway:bicycle', value: 'no' },
           { key: 'oneway:speed_pedelec', value: 'no' },
         ],
-        modifierValue: 'no',
       },
     ],
     catalogue: { signCategory: 'exception_modifier' },
@@ -461,7 +410,6 @@ export const _extra: SignType[] = [
           { key: 'oneway:mofa', value: 'no' },
           { key: 'oneway:speed_pedelec', value: 'no' },
         ],
-        modifierValue: 'no',
       },
     ],
     catalogue: { signCategory: 'exception_modifier' },
@@ -479,17 +427,8 @@ export const _extra: SignType[] = [
       'Placed under sign B1, B5 or E9a when that sign only applies to speed pedelecs.',
     description: null,
     kind: 'exception_modifier',
-    tagRecommendationsByGeometry: [
-      {
-        geometries: ['way'],
-        uniqueTags: [
-          { key: 'oneway:bicycle', value: 'no' },
-          { key: 'oneway:mofa', value: 'no' },
-          { key: 'oneway:speed_pedelec', value: 'no' },
-        ],
-        modifierValue: 'no',
-      },
-    ],
+    tagRecommendationsByGeometry: 'none',
+    taggingSuggestionsQa: 'none',
     catalogue: { signCategory: 'exception_modifier' },
     image: {
       kind: 'remote',
@@ -505,17 +444,8 @@ export const _extra: SignType[] = [
       'Placed under sign B1, B5 or E9a when that sign only applies to bicycles and speed pedelecs.',
     description: null,
     kind: 'exception_modifier',
-    tagRecommendationsByGeometry: [
-      {
-        geometries: ['way'],
-        uniqueTags: [
-          { key: 'oneway:bicycle', value: 'no' },
-          { key: 'oneway:mofa', value: 'no' },
-          { key: 'oneway:speed_pedelec', value: 'no' },
-        ],
-        modifierValue: 'no',
-      },
-    ],
+    tagRecommendationsByGeometry: 'none',
+    taggingSuggestionsQa: 'none',
     catalogue: { signCategory: 'exception_modifier' },
     image: {
       kind: 'remote',
@@ -531,17 +461,8 @@ export const _extra: SignType[] = [
       "Placed under sign E9a when that sign only applies to (non-)motorised personal transporters ('voortbewegingstoestellen'/'engins de déplacement').",
     description: null,
     kind: 'exception_modifier',
-    tagRecommendationsByGeometry: [
-      {
-        geometries: ['way'],
-        uniqueTags: [
-          { key: 'oneway:bicycle', value: 'no' },
-          { key: 'oneway:mofa', value: 'no' },
-          { key: 'oneway:speed_pedelec', value: 'no' },
-        ],
-        modifierValue: 'no',
-      },
-    ],
+    tagRecommendationsByGeometry: 'none',
+    taggingSuggestionsQa: 'none',
     catalogue: { signCategory: 'exception_modifier' },
     image: {
       kind: 'remote',
@@ -557,17 +478,8 @@ export const _extra: SignType[] = [
       "Placed under sign E9a when that sign only applies to shared (non-)motorised personal transporters ('deelvoortbewegingstoestellen'/'engins de déplacement en libre-partage').",
     description: null,
     kind: 'exception_modifier',
-    tagRecommendationsByGeometry: [
-      {
-        geometries: ['way'],
-        uniqueTags: [
-          { key: 'oneway:bicycle', value: 'no' },
-          { key: 'oneway:mofa', value: 'no' },
-          { key: 'oneway:speed_pedelec', value: 'no' },
-        ],
-        modifierValue: 'no',
-      },
-    ],
+    tagRecommendationsByGeometry: 'none',
+    taggingSuggestionsQa: 'none',
     catalogue: { signCategory: 'exception_modifier' },
     image: {
       kind: 'remote',
@@ -583,17 +495,8 @@ export const _extra: SignType[] = [
       "Placed under sign E9a when that sign only applies to bike-share bicycles ('deelfietsen'/'bicyclettes en libre-partage').",
     description: null,
     kind: 'exception_modifier',
-    tagRecommendationsByGeometry: [
-      {
-        geometries: ['way'],
-        uniqueTags: [
-          { key: 'oneway:bicycle', value: 'no' },
-          { key: 'oneway:mofa', value: 'no' },
-          { key: 'oneway:speed_pedelec', value: 'no' },
-        ],
-        modifierValue: 'no',
-      },
-    ],
+    tagRecommendationsByGeometry: 'none',
+    taggingSuggestionsQa: 'none',
     catalogue: { signCategory: 'exception_modifier' },
     image: {
       kind: 'remote',
@@ -609,17 +512,8 @@ export const _extra: SignType[] = [
       "Placed under sign E9a when that sign only applies to bike-share bicycles and (non-)motorised personal transporters ('deelfietsen en deelvoortbewegingstoestellen'/'bicyclettes et engins de déplacement en libre-partage').",
     description: null,
     kind: 'exception_modifier',
-    tagRecommendationsByGeometry: [
-      {
-        geometries: ['way'],
-        uniqueTags: [
-          { key: 'oneway:bicycle', value: 'no' },
-          { key: 'oneway:mofa', value: 'no' },
-          { key: 'oneway:speed_pedelec', value: 'no' },
-        ],
-        modifierValue: 'no',
-      },
-    ],
+    tagRecommendationsByGeometry: 'none',
+    taggingSuggestionsQa: 'none',
     catalogue: { signCategory: 'exception_modifier' },
     image: {
       kind: 'remote',

@@ -357,14 +357,8 @@ export const _Regulatory: SignType[] = [
     descriptiveName: 'Left Lane Must Turn Left',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [
-      {
-        geometries: ['way'],
-        highwayValues: [],
-        uniqueTags: [{ key: 'turn:lanes', value: 'left{{!' }],
-      },
-    ],
-    comments: [],
+    tagRecommendationsByGeometry: [{ geometries: ['way'], highwayValues: [] }],
+    comments: [{ comment: 'Add `turn:lanes` for all lanes; the leftmost lane is `left`.' }],
     catalogue: {
       signCategory: 'traffic_sign',
     },
@@ -381,14 +375,8 @@ export const _Regulatory: SignType[] = [
     descriptiveName: 'Right Lane Must Turn Right',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [
-      {
-        geometries: ['way'],
-        highwayValues: [],
-        uniqueTags: [{ key: 'turn:lanes', value: '...{{!' }],
-      },
-    ],
-    comments: [],
+    tagRecommendationsByGeometry: [{ geometries: ['way'], highwayValues: [] }],
+    comments: [{ comment: 'Add `turn:lanes` for all lanes; the rightmost lane is `right`.' }],
     catalogue: {
       signCategory: 'traffic_sign',
     },
@@ -711,9 +699,7 @@ export const _Regulatory: SignType[] = [
     descriptiveName: 'Pedestrian Crossing',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [
-      { geometries: ['node'], uniqueTags: [{ key: 'highway', value: 'crossing' }] },
-    ],
+    tagRecommendationsByGeometry: [{ geometries: ['node'], highwayValues: ['crossing'] }],
     comments: [],
     catalogue: {
       signCategory: 'traffic_sign',
@@ -731,9 +717,7 @@ export const _Regulatory: SignType[] = [
     descriptiveName: 'Pedestrian Crossing (with target board, used in QLD)',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [
-      { geometries: ['node'], uniqueTags: [{ key: 'highway', value: 'crossing' }] },
-    ],
+    tagRecommendationsByGeometry: [{ geometries: ['node'], highwayValues: ['crossing'] }],
     comments: [],
     catalogue: {
       signCategory: 'traffic_sign',
@@ -926,7 +910,7 @@ export const _Regulatory: SignType[] = [
     osmValuePart: 'R4-1[10]',
     signId: 'R4-1',
     name: 'R4-1',
-    descriptiveName: '10&nbsp;km/h Speed Limit',
+    descriptiveName: '10 km/h Speed Limit',
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
@@ -951,7 +935,7 @@ export const _Regulatory: SignType[] = [
     osmValuePart: 'R4-1[20]',
     signId: 'R4-1',
     name: 'R4-1',
-    descriptiveName: '20&nbsp;km/h Speed Limit',
+    descriptiveName: '20 km/h Speed Limit',
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
@@ -976,7 +960,7 @@ export const _Regulatory: SignType[] = [
     osmValuePart: 'R4-1[25]',
     signId: 'R4-1',
     name: 'R4-1',
-    descriptiveName: '25&nbsp;km/h Speed Limit',
+    descriptiveName: '25 km/h Speed Limit',
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
@@ -1001,7 +985,7 @@ export const _Regulatory: SignType[] = [
     osmValuePart: 'R4-1[30]',
     signId: 'R4-1',
     name: 'R4-1',
-    descriptiveName: '30&nbsp;km/h Speed Limit',
+    descriptiveName: '30 km/h Speed Limit',
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
@@ -1026,7 +1010,7 @@ export const _Regulatory: SignType[] = [
     osmValuePart: 'R4-1[40]',
     signId: 'R4-1',
     name: 'R4-1',
-    descriptiveName: '40&nbsp;km/h Speed Limit',
+    descriptiveName: '40 km/h Speed Limit',
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
@@ -1051,7 +1035,7 @@ export const _Regulatory: SignType[] = [
     osmValuePart: 'R4-1[50]',
     signId: 'R4-1',
     name: 'R4-1',
-    descriptiveName: '50&nbsp;km/h Speed Limit',
+    descriptiveName: '50 km/h Speed Limit',
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
@@ -1076,7 +1060,7 @@ export const _Regulatory: SignType[] = [
     osmValuePart: 'R4-1[60]',
     signId: 'R4-1',
     name: 'R4-1',
-    descriptiveName: '60&nbsp;km/h Speed Limit',
+    descriptiveName: '60 km/h Speed Limit',
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
@@ -1101,7 +1085,7 @@ export const _Regulatory: SignType[] = [
     osmValuePart: 'R4-1[70]',
     signId: 'R4-1',
     name: 'R4-1',
-    descriptiveName: '70&nbsp;km/h Speed Limit',
+    descriptiveName: '70 km/h Speed Limit',
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
@@ -1126,7 +1110,7 @@ export const _Regulatory: SignType[] = [
     osmValuePart: 'R4-1[80]',
     signId: 'R4-1',
     name: 'R4-1',
-    descriptiveName: '80&nbsp;km/h Speed Limit',
+    descriptiveName: '80 km/h Speed Limit',
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
@@ -1151,7 +1135,7 @@ export const _Regulatory: SignType[] = [
     osmValuePart: 'R4-1[90]',
     signId: 'R4-1',
     name: 'R4-1',
-    descriptiveName: '90&nbsp;km/h Speed Limit',
+    descriptiveName: '90 km/h Speed Limit',
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
@@ -1176,7 +1160,7 @@ export const _Regulatory: SignType[] = [
     osmValuePart: 'R4-1[100]',
     signId: 'R4-1',
     name: 'R4-1',
-    descriptiveName: '100&nbsp;km/h Speed Limit',
+    descriptiveName: '100 km/h Speed Limit',
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
@@ -1201,7 +1185,7 @@ export const _Regulatory: SignType[] = [
     osmValuePart: 'R4-1[110]',
     signId: 'R4-1',
     name: 'R4-1',
-    descriptiveName: '110&nbsp;km/h Speed Limit',
+    descriptiveName: '110 km/h Speed Limit',
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
@@ -1226,7 +1210,7 @@ export const _Regulatory: SignType[] = [
     osmValuePart: 'R4-1[130]',
     signId: 'R4-1',
     name: 'R4-1',
-    descriptiveName: '130&nbsp;km/h Speed Limit (used in the NT)',
+    descriptiveName: '130 km/h Speed Limit (used in the NT)',
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
@@ -1362,7 +1346,7 @@ export const _Regulatory: SignType[] = [
     osmValuePart: 'R4-10[20]',
     signId: 'R4-10',
     name: 'R4-10',
-    descriptiveName: '20&nbsp;km/h Speed Limit Zone Area',
+    descriptiveName: '20 km/h Speed Limit Zone Area',
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
@@ -1387,7 +1371,7 @@ export const _Regulatory: SignType[] = [
     osmValuePart: 'R4-10[30]',
     signId: 'R4-10',
     name: 'R4-10',
-    descriptiveName: '30&nbsp;km/h Speed Limit Zone Area',
+    descriptiveName: '30 km/h Speed Limit Zone Area',
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
@@ -1412,7 +1396,7 @@ export const _Regulatory: SignType[] = [
     osmValuePart: 'R4-10[40]',
     signId: 'R4-10',
     name: 'R4-10',
-    descriptiveName: '40&nbsp;km/h Speed Limit Zone Area',
+    descriptiveName: '40 km/h Speed Limit Zone Area',
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
@@ -1437,7 +1421,7 @@ export const _Regulatory: SignType[] = [
     osmValuePart: 'R4-10[50]',
     signId: 'R4-10',
     name: 'R4-10',
-    descriptiveName: '50&nbsp;km/h Speed Limit Zone Area',
+    descriptiveName: '50 km/h Speed Limit Zone Area',
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
@@ -1462,7 +1446,7 @@ export const _Regulatory: SignType[] = [
     osmValuePart: 'R4-10[60]',
     signId: 'R4-10',
     name: 'R4-10',
-    descriptiveName: '60&nbsp;km/h Speed Limit Zone Area',
+    descriptiveName: '60 km/h Speed Limit Zone Area',
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
@@ -1487,7 +1471,7 @@ export const _Regulatory: SignType[] = [
     osmValuePart: 'R4-11[20]',
     signId: 'R4-11',
     name: 'R4-11',
-    descriptiveName: 'End of 20&nbsp;km/h Speed Limit Zone Area',
+    descriptiveName: 'End of 20 km/h Speed Limit Zone Area',
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [{ geometries: ['way'], highwayValues: [] }],
@@ -1510,7 +1494,7 @@ export const _Regulatory: SignType[] = [
     osmValuePart: 'R4-11[30]',
     signId: 'R4-11',
     name: 'R4-11',
-    descriptiveName: 'End of 30&nbsp;km/h Speed Limit Zone Area',
+    descriptiveName: 'End of 30 km/h Speed Limit Zone Area',
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [{ geometries: ['way'], highwayValues: [] }],
@@ -1533,7 +1517,7 @@ export const _Regulatory: SignType[] = [
     osmValuePart: 'R4-11[40]',
     signId: 'R4-11',
     name: 'R4-11',
-    descriptiveName: 'End of 40&nbsp;km/h Speed Limit Zone Area',
+    descriptiveName: 'End of 40 km/h Speed Limit Zone Area',
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [{ geometries: ['way'], highwayValues: [] }],
@@ -1556,7 +1540,7 @@ export const _Regulatory: SignType[] = [
     osmValuePart: 'R4-11[50]',
     signId: 'R4-11',
     name: 'R4-11',
-    descriptiveName: 'End of 50&nbsp;km/h Speed Limit Zone Area',
+    descriptiveName: 'End of 50 km/h Speed Limit Zone Area',
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [{ geometries: ['way'], highwayValues: [] }],
@@ -1579,7 +1563,7 @@ export const _Regulatory: SignType[] = [
     osmValuePart: 'R4-11[60]',
     signId: 'R4-11',
     name: 'R4-11',
-    descriptiveName: 'End of 60&nbsp;km/h Speed Limit Zone Area',
+    descriptiveName: 'End of 60 km/h Speed Limit Zone Area',
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [{ geometries: ['way'], highwayValues: [] }],
@@ -1602,7 +1586,7 @@ export const _Regulatory: SignType[] = [
     osmValuePart: 'R4-12[10]',
     signId: 'R4-12',
     name: 'R4-12',
-    descriptiveName: 'End of 10&nbsp;km/h Speed Limit',
+    descriptiveName: 'End of 10 km/h Speed Limit',
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [{ geometries: ['way'], highwayValues: [] }],
@@ -1625,7 +1609,7 @@ export const _Regulatory: SignType[] = [
     osmValuePart: 'R4-12[20]',
     signId: 'R4-12',
     name: 'R4-12',
-    descriptiveName: 'End of 20&nbsp;km/h Speed Limit',
+    descriptiveName: 'End of 20 km/h Speed Limit',
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [{ geometries: ['way'], highwayValues: [] }],
@@ -1648,7 +1632,7 @@ export const _Regulatory: SignType[] = [
     osmValuePart: 'R4-12[25]',
     signId: 'R4-12',
     name: 'R4-12',
-    descriptiveName: 'End of 25&nbsp;km/h Speed Limit',
+    descriptiveName: 'End of 25 km/h Speed Limit',
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [{ geometries: ['way'], highwayValues: [] }],
@@ -1671,7 +1655,7 @@ export const _Regulatory: SignType[] = [
     osmValuePart: 'R4-12[30]',
     signId: 'R4-12',
     name: 'R4-12',
-    descriptiveName: 'End of 30&nbsp;km/h Speed Limit',
+    descriptiveName: 'End of 30 km/h Speed Limit',
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [{ geometries: ['way'], highwayValues: [] }],
@@ -1694,7 +1678,7 @@ export const _Regulatory: SignType[] = [
     osmValuePart: 'R4-12[40]',
     signId: 'R4-12',
     name: 'R4-12',
-    descriptiveName: 'End of 40&nbsp;km/h Speed Limit',
+    descriptiveName: 'End of 40 km/h Speed Limit',
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [{ geometries: ['way'], highwayValues: [] }],
@@ -1717,7 +1701,7 @@ export const _Regulatory: SignType[] = [
     osmValuePart: 'R4-12[50]',
     signId: 'R4-12',
     name: 'R4-12',
-    descriptiveName: 'End of 50&nbsp;km/h Speed Limit',
+    descriptiveName: 'End of 50 km/h Speed Limit',
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [{ geometries: ['way'], highwayValues: [] }],
@@ -1740,7 +1724,7 @@ export const _Regulatory: SignType[] = [
     osmValuePart: 'R4-12[60]',
     signId: 'R4-12',
     name: 'R4-12',
-    descriptiveName: 'End of 60&nbsp;km/h Speed Limit',
+    descriptiveName: 'End of 60 km/h Speed Limit',
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [{ geometries: ['way'], highwayValues: [] }],
@@ -1763,7 +1747,7 @@ export const _Regulatory: SignType[] = [
     osmValuePart: 'R4-12[70]',
     signId: 'R4-12',
     name: 'R4-12',
-    descriptiveName: 'End of 70&nbsp;km/h Speed Limit',
+    descriptiveName: 'End of 70 km/h Speed Limit',
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [{ geometries: ['way'], highwayValues: [] }],
@@ -1786,7 +1770,7 @@ export const _Regulatory: SignType[] = [
     osmValuePart: 'R4-12[80]',
     signId: 'R4-12',
     name: 'R4-12',
-    descriptiveName: 'End of 80&nbsp;km/h Speed Limit',
+    descriptiveName: 'End of 80 km/h Speed Limit',
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [{ geometries: ['way'], highwayValues: [] }],
@@ -1809,7 +1793,7 @@ export const _Regulatory: SignType[] = [
     osmValuePart: 'R4-12[90]',
     signId: 'R4-12',
     name: 'R4-12',
-    descriptiveName: 'End of 90&nbsp;km/h Speed Limit',
+    descriptiveName: 'End of 90 km/h Speed Limit',
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [{ geometries: ['way'], highwayValues: [] }],
@@ -1832,7 +1816,7 @@ export const _Regulatory: SignType[] = [
     osmValuePart: 'R4-12[100]',
     signId: 'R4-12',
     name: 'R4-12',
-    descriptiveName: 'End of 100&nbsp;km/h Speed Limit',
+    descriptiveName: 'End of 100 km/h Speed Limit',
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [{ geometries: ['way'], highwayValues: [] }],
@@ -1855,7 +1839,7 @@ export const _Regulatory: SignType[] = [
     osmValuePart: 'R4-12[110]',
     signId: 'R4-12',
     name: 'R4-12',
-    descriptiveName: 'End of 110&nbsp;km/h Speed Limit',
+    descriptiveName: 'End of 110 km/h Speed Limit',
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [{ geometries: ['way'], highwayValues: [] }],
@@ -1896,7 +1880,7 @@ export const _Regulatory: SignType[] = [
     osmValuePart: 'R4-V105[40]',
     signId: 'R4-V105',
     name: 'R4-V105',
-    descriptiveName: '40&nbsp;km/h Speed Limit School Zone (used in VIC)',
+    descriptiveName: '40 km/h Speed Limit School Zone (used in VIC)',
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
@@ -1931,7 +1915,7 @@ export const _Regulatory: SignType[] = [
     osmValuePart: 'R4-V105[60]',
     signId: 'R4-V105',
     name: 'R4-V105',
-    descriptiveName: '60&nbsp;km/h Speed Limit School Zone (used in VIC)',
+    descriptiveName: '60 km/h Speed Limit School Zone (used in VIC)',
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
@@ -1966,7 +1950,7 @@ export const _Regulatory: SignType[] = [
     osmValuePart: 'R4-V106[40]',
     signId: 'R4-V106',
     name: 'R4-V106',
-    descriptiveName: '40&nbsp;km/h Speed Limit School Zone (used in VIC)',
+    descriptiveName: '40 km/h Speed Limit School Zone (used in VIC)',
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
@@ -2001,7 +1985,7 @@ export const _Regulatory: SignType[] = [
     osmValuePart: 'R4-V106[60]',
     signId: 'R4-V106',
     name: 'R4-V106',
-    descriptiveName: '60&nbsp;km/h Speed Limit School Zone (used in VIC)',
+    descriptiveName: '60 km/h Speed Limit School Zone (used in VIC)',
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
@@ -2054,7 +2038,7 @@ export const _Regulatory: SignType[] = [
     osmValuePart: 'R4-V114-1-VIC',
     signId: 'R4-V114-1',
     name: 'R4-V114-1',
-    descriptiveName: '40&nbsp;km/h Speed Limit with time of operation (used in VIC)',
+    descriptiveName: '40 km/h Speed Limit with time of operation (used in VIC)',
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [{ geometries: ['way'], highwayValues: [] }],
@@ -2072,7 +2056,7 @@ export const _Regulatory: SignType[] = [
     osmValuePart: 'R4-V114-2-VIC',
     signId: 'R4-V114-2',
     name: 'R4-V114-2',
-    descriptiveName: '40&nbsp;km/h Speed Limit with multiple times of operation (used in VIC)',
+    descriptiveName: '40 km/h Speed Limit with multiple times of operation (used in VIC)',
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
@@ -2098,7 +2082,7 @@ export const _Regulatory: SignType[] = [
     osmValuePart: 'R4-V122',
     signId: 'R4-V122',
     name: 'R4-V122',
-    descriptiveName: '60&nbsp;km/h Community Gateway Speed Limit (used in VIC)',
+    descriptiveName: '60 km/h Community Gateway Speed Limit (used in VIC)',
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [{ geometries: ['way'], highwayValues: [] }],
@@ -2167,10 +2151,10 @@ export const _Regulatory: SignType[] = [
     },
   },
   {
-    osmValuePart: 'R4-212',
+    osmValuePart: 'R4-212[20]',
     signId: 'R4-212',
     name: 'R4-212',
-    descriptiveName: '20&nbsp;km/h Roadwork Speed Limit (used in NSW)',
+    descriptiveName: '20 km/h Roadwork Speed Limit (used in NSW)',
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [{ geometries: ['way'], highwayValues: [] }],
@@ -2185,10 +2169,11 @@ export const _Regulatory: SignType[] = [
     },
   },
   {
-    osmValuePart: 'R4-212__2',
+    osmValuePart: 'R4-212[40]',
     signId: 'R4-212',
+    redirects: [{ from: 'R4-212__2', to: 'R4-212[40]' }],
     name: 'R4-212',
-    descriptiveName: '40&nbsp;km/h Roadwork Speed Limit (used in NSW)',
+    descriptiveName: '40 km/h Roadwork Speed Limit (used in NSW)',
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [{ geometries: ['way'], highwayValues: [] }],
@@ -2203,10 +2188,11 @@ export const _Regulatory: SignType[] = [
     },
   },
   {
-    osmValuePart: 'R4-212__3',
+    osmValuePart: 'R4-212[60]',
     signId: 'R4-212',
+    redirects: [{ from: 'R4-212__3', to: 'R4-212[60]' }],
     name: 'R4-212',
-    descriptiveName: '60&nbsp;km/h Roadwork Speed Limit (used in NSW)',
+    descriptiveName: '60 km/h Roadwork Speed Limit (used in NSW)',
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [{ geometries: ['way'], highwayValues: [] }],
@@ -2221,10 +2207,11 @@ export const _Regulatory: SignType[] = [
     },
   },
   {
-    osmValuePart: 'R4-212__4',
+    osmValuePart: 'R4-212[80]',
     signId: 'R4-212',
+    redirects: [{ from: 'R4-212__4', to: 'R4-212[80]' }],
     name: 'R4-212',
-    descriptiveName: '80&nbsp;km/h Roadwork Speed Limit (used in NSW)',
+    descriptiveName: '80 km/h Roadwork Speed Limit (used in NSW)',
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [{ geometries: ['way'], highwayValues: [] }],
@@ -2392,13 +2379,7 @@ export const _Regulatory: SignType[] = [
       {
         geometries: ['way'],
         highwayValues: [],
-        uniqueTags: [
-          {
-            key: 'maxspeed:conditional',
-            value: '40 @ (Mo-Fr XX:XX-XX:XX,XX:XX-XX:XX; PH off; SH off)',
-          },
-          { key: 'hazard', value: 'school_zone' },
-        ],
+        uniqueTags: [{ key: 'hazard', value: 'school_zone' }],
       },
     ],
     comments: [],
@@ -2422,13 +2403,7 @@ export const _Regulatory: SignType[] = [
       {
         geometries: ['way'],
         highwayValues: [],
-        uniqueTags: [
-          {
-            key: 'maxspeed:conditional',
-            value: '40 @ (Mo-Fr XX:XX-XX:XX,XX:XX-XX:XX; PH off; SH off)',
-          },
-          { key: 'hazard', value: 'school_zone' },
-        ],
+        uniqueTags: [{ key: 'hazard', value: 'school_zone' }],
       },
     ],
     comments: [],
@@ -2922,8 +2897,8 @@ export const _Regulatory: SignType[] = [
         geometries: ['way'],
         highwayValues: [],
         uniqueTags: [
-          { key: 'parking:{{tvar', value: 'side' },
-          { key: 'parking:{{tvar', value: 'side' },
+          { key: 'parking:left:access', value: 'no' },
+          { key: 'parking:left:bus', value: 'designated' },
         ],
       },
     ],
@@ -2949,8 +2924,8 @@ export const _Regulatory: SignType[] = [
         geometries: ['way'],
         highwayValues: [],
         uniqueTags: [
-          { key: 'parking:{{tvar', value: 'side' },
-          { key: 'parking:{{tvar', value: 'side' },
+          { key: 'parking:left:access', value: 'no' },
+          { key: 'parking:left:taxi', value: 'designated' },
         ],
       },
     ],
@@ -2976,13 +2951,19 @@ export const _Regulatory: SignType[] = [
         geometries: ['way'],
         highwayValues: [],
         uniqueTags: [
-          { key: 'parking:{{tvar', value: 'side' },
-          { key: 'parking:{{tvar', value: 'side' },
-          { key: 'parking:{{tvar', value: 'side' },
+          { key: 'parking:left:access', value: 'yes' },
+          { key: 'parking:left:access:conditional', valueTemplate: 'no @ ($)' },
+          { key: 'parking:left:private:conditional', valueTemplate: 'designated @ ($)' },
         ],
       },
     ],
     comments: [],
+    signValue: 'Mo-Fr 09:00-16:00',
+    valuePrompt: {
+      prompt: 'Days and times',
+      defaultValue: 'Mo-Fr 09:00-16:00',
+      format: 'text',
+    },
     catalogue: {
       signCategory: 'traffic_sign',
     },
@@ -3003,7 +2984,7 @@ export const _Regulatory: SignType[] = [
       {
         geometries: ['way'],
         highwayValues: [],
-        uniqueTags: [{ key: 'parking:{{tvar', value: 'side' }],
+        uniqueTags: [{ key: 'parking:left:restriction', value: 'loading_only' }],
       },
     ],
     comments: [],
@@ -3028,8 +3009,8 @@ export const _Regulatory: SignType[] = [
         geometries: ['way'],
         highwayValues: [],
         uniqueTags: [
-          { key: 'parking:{{tvar', value: 'side' },
-          { key: 'parking:{{tvar', value: 'side' },
+          { key: 'parking:left:access', value: 'no' },
+          { key: 'parking:left:hgv', value: 'designated' },
         ],
       },
     ],
@@ -3090,7 +3071,7 @@ export const _Regulatory: SignType[] = [
       {
         geometries: ['way'],
         highwayValues: [],
-        uniqueTags: [{ key: 'parking:{{tvar', value: 'side' }],
+        uniqueTags: [{ key: 'parking:left:restriction', value: 'no_stopping' }],
       },
     ],
     comments: [],
@@ -3114,7 +3095,7 @@ export const _Regulatory: SignType[] = [
       {
         geometries: ['way'],
         highwayValues: [],
-        uniqueTags: [{ key: 'parking:{{tvar', value: 'side' }],
+        uniqueTags: [{ key: 'parking:left:restriction', value: 'no_stopping' }],
       },
     ],
     comments: [],
@@ -3138,10 +3119,18 @@ export const _Regulatory: SignType[] = [
       {
         geometries: ['way'],
         highwayValues: [],
-        uniqueTags: [{ key: 'parking:{{tvar', value: 'side' }],
+        uniqueTags: [
+          { key: 'parking:left:restriction:conditional', valueTemplate: 'no_stopping @ ($)' },
+        ],
       },
     ],
     comments: [],
+    signValue: 'Mo-Fr 16:00-18:00',
+    valuePrompt: {
+      prompt: 'Days and times',
+      defaultValue: 'Mo-Fr 16:00-18:00',
+      format: 'text',
+    },
     catalogue: {
       signCategory: 'traffic_sign',
     },
@@ -3163,10 +3152,18 @@ export const _Regulatory: SignType[] = [
       {
         geometries: ['way'],
         highwayValues: [],
-        uniqueTags: [{ key: 'parking:{{tvar', value: 'side' }],
+        uniqueTags: [
+          { key: 'parking:left:restriction:conditional', valueTemplate: 'no_stopping @ ($)' },
+        ],
       },
     ],
     comments: [],
+    signValue: 'Mo-Fr 08:30-09:30,15:00-16:00; PH off; SH off',
+    valuePrompt: {
+      prompt: 'Days and times',
+      defaultValue: 'Mo-Fr 08:30-09:30,15:00-16:00; PH off; SH off',
+      format: 'text',
+    },
     catalogue: {
       signCategory: 'traffic_sign',
     },
@@ -3206,7 +3203,7 @@ export const _Regulatory: SignType[] = [
       {
         geometries: ['way'],
         highwayValues: [],
-        uniqueTags: [{ key: 'parking:{{tvar', value: 'side' }],
+        uniqueTags: [{ key: 'parking:left:restriction', value: 'no_parking' }],
       },
     ],
     comments: [],
@@ -3230,7 +3227,7 @@ export const _Regulatory: SignType[] = [
       {
         geometries: ['way'],
         highwayValues: [],
-        uniqueTags: [{ key: 'parking:{{tvar', value: 'side' }],
+        uniqueTags: [{ key: 'parking:left:restriction', value: 'no_parking' }],
       },
     ],
     comments: [],
@@ -3254,10 +3251,18 @@ export const _Regulatory: SignType[] = [
       {
         geometries: ['way'],
         highwayValues: [],
-        uniqueTags: [{ key: 'parking:{{tvar', value: 'side' }],
+        uniqueTags: [
+          { key: 'parking:left:restriction:conditional', valueTemplate: 'no_parking @ ($)' },
+        ],
       },
     ],
     comments: [],
+    signValue: 'Mo-Fr 16:00-18:00',
+    valuePrompt: {
+      prompt: 'Days and times',
+      defaultValue: 'Mo-Fr 16:00-18:00',
+      format: 'text',
+    },
     catalogue: {
       signCategory: 'traffic_sign',
     },
@@ -3279,8 +3284,8 @@ export const _Regulatory: SignType[] = [
         geometries: ['way'],
         highwayValues: [],
         uniqueTags: [
-          { key: 'parking:{{tvar', value: 'side' },
-          { key: 'parking:{{tvar', value: 'side' },
+          { key: 'parking:left:restriction', value: 'no_stopping' },
+          { key: 'parking:left:restriction:reason', value: 'clearway' },
         ],
       },
     ],
@@ -3306,12 +3311,18 @@ export const _Regulatory: SignType[] = [
         geometries: ['way'],
         highwayValues: [],
         uniqueTags: [
-          { key: 'parking:{{tvar', value: 'side' },
-          { key: 'parking:{{tvar', value: 'side' },
+          { key: 'parking:left:restriction:conditional', valueTemplate: 'no_stopping @ ($)' },
+          { key: 'parking:left:restriction:reason:conditional', valueTemplate: 'clearway @ ($)' },
         ],
       },
     ],
     comments: [],
+    signValue: 'Mo-Fr 16:00-18:00',
+    valuePrompt: {
+      prompt: 'Days and times',
+      defaultValue: 'Mo-Fr 16:00-18:00',
+      format: 'text',
+    },
     catalogue: {
       signCategory: 'traffic_sign',
     },
@@ -3621,7 +3632,7 @@ export const _Regulatory: SignType[] = [
       {
         geometries: ['way'],
         highwayValues: [],
-        uniqueTags: [{ key: 'parking:{{tvar', value: 'side' }],
+        uniqueTags: [{ key: 'parking:left:restriction', value: 'no_stopping' }],
       },
     ],
     comments: [],
@@ -3646,8 +3657,11 @@ export const _Regulatory: SignType[] = [
         geometries: ['way'],
         highwayValues: [],
         uniqueTags: [
-          { key: 'parking:{{tvar', value: 'side' },
-          { key: 'parking:{{tvar', value: 'side' },
+          { key: 'parking:left:restriction', value: 'no_stopping' },
+          {
+            key: 'parking:left:restriction:taxi:conditional',
+            value: 'none @ (maxstay < 1 minute)',
+          },
         ],
       },
     ],
@@ -3710,10 +3724,18 @@ export const _Regulatory: SignType[] = [
       {
         geometries: ['way'],
         highwayValues: [],
-        uniqueTags: [{ key: 'parking:{{tvar', value: 'side' }],
+        uniqueTags: [
+          { key: 'parking:left:restriction:conditional', valueTemplate: 'loading_only @ ($)' },
+        ],
       },
     ],
     comments: [],
+    signValue: 'Mo-Fr 09:00-16:00; Sa 09:00-12:00',
+    valuePrompt: {
+      prompt: 'Days and times',
+      defaultValue: 'Mo-Fr 09:00-16:00; Sa 09:00-12:00',
+      format: 'text',
+    },
     catalogue: {
       signCategory: 'traffic_sign',
     },
@@ -3734,10 +3756,18 @@ export const _Regulatory: SignType[] = [
       {
         geometries: ['way'],
         highwayValues: [],
-        uniqueTags: [{ key: 'parking:{{tvar', value: 'side' }],
+        uniqueTags: [
+          { key: 'parking:left:restriction:conditional', valueTemplate: 'loading_only @ ($)' },
+        ],
       },
     ],
     comments: [],
+    signValue: 'Mo-Fr 09:00-16:00; Sa 09:00-12:00',
+    valuePrompt: {
+      prompt: 'Days and times',
+      defaultValue: 'Mo-Fr 09:00-16:00; Sa 09:00-12:00',
+      format: 'text',
+    },
     catalogue: {
       signCategory: 'traffic_sign',
     },
@@ -3754,7 +3784,9 @@ export const _Regulatory: SignType[] = [
     descriptiveName: 'No Overtaking or Passing (used at bottlenecks)',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: sharedAccessBanRecommendation('vehicle'),
+    tagRecommendationsByGeometry: [
+      { geometries: ['way'], highwayValues: [], uniqueTags: [{ key: 'overtaking', value: 'no' }] },
+    ],
     comments: [],
     catalogue: {
       signCategory: 'traffic_sign',
@@ -4078,14 +4110,7 @@ export const _Regulatory: SignType[] = [
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
-      {
-        geometries: ['way'],
-        highwayValues: [],
-        uniqueTags: [
-          { key: 'bridge', value: 'yes' },
-          { key: 'maxweight:conditional', value: 'X @ (axles=1); X @ (axles=2); X @ (axles=3)' },
-        ],
-      },
+      { geometries: ['way'], highwayValues: [], uniqueTags: [{ key: 'bridge', value: 'yes' }] },
     ],
     comments: [],
     catalogue: {
@@ -4123,13 +4148,7 @@ export const _Regulatory: SignType[] = [
     descriptiveName: 'Start Freeway',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [
-      {
-        geometries: ['way'],
-        highwayValues: [],
-        uniqueTags: [{ key: 'highway', value: 'motorway' }],
-      },
-    ],
+    tagRecommendationsByGeometry: [{ geometries: ['way'], highwayValues: ['motorway'] }],
     comments: [],
     catalogue: {
       signCategory: 'traffic_sign',
@@ -4183,13 +4202,7 @@ export const _Regulatory: SignType[] = [
     descriptiveName: 'Start Motorway',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [
-      {
-        geometries: ['way'],
-        highwayValues: [],
-        uniqueTags: [{ key: 'highway', value: 'motorway' }],
-      },
-    ],
+    tagRecommendationsByGeometry: [{ geometries: ['way'], highwayValues: ['motorway'] }],
     comments: [],
     catalogue: {
       signCategory: 'traffic_sign',
@@ -4349,8 +4362,7 @@ export const _Regulatory: SignType[] = [
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
       {
-        geometries: ['way'],
-        highwayValues: [],
+        geometries: ['node'],
         uniqueTags: [{ key: 'railway', value: 'level_crossing' }],
       },
     ],
@@ -4373,8 +4385,7 @@ export const _Regulatory: SignType[] = [
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
       {
-        geometries: ['way'],
-        highwayValues: [],
+        geometries: ['node'],
         uniqueTags: [{ key: 'railway', value: 'level_crossing' }],
       },
     ],
@@ -4397,8 +4408,7 @@ export const _Regulatory: SignType[] = [
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
       {
-        geometries: ['way'],
-        highwayValues: [],
+        geometries: ['node'],
         uniqueTags: [{ key: 'railway', value: 'tram_level_crossing' }],
       },
     ],
@@ -4422,8 +4432,7 @@ export const _Regulatory: SignType[] = [
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
       {
-        geometries: ['way'],
-        highwayValues: [],
+        geometries: ['node'],
         uniqueTags: [{ key: 'railway', value: 'tram_level_crossing' }],
       },
     ],
@@ -4463,14 +4472,8 @@ export const _Regulatory: SignType[] = [
     descriptiveName: 'Trucks Use Left Lane',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [
-      {
-        geometries: ['way'],
-        highwayValues: [],
-        uniqueTags: [{ key: 'hgv:lanes', value: 'yes{{!' }],
-      },
-    ],
-    comments: [],
+    tagRecommendationsByGeometry: [{ geometries: ['way'], highwayValues: [] }],
+    comments: [{ comment: 'Add `hgv:lanes` with one value per lane.' }],
     catalogue: {
       signCategory: 'traffic_sign',
     },
@@ -4580,24 +4583,18 @@ export const _Regulatory: SignType[] = [
     },
   },
   {
-    osmValuePart: 'frameless_120px',
-    signId: 'frameless_120px',
-    name: 'frameless_120px',
-    descriptiveName: 'frameless|120px',
+    osmValuePart: 'R6-240n',
+    signId: 'R6-240n',
+    name: 'R6-240n',
+    descriptiveName: 'Trucks & Buses Must Use Left Lane',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: 'none',
-    comments: [],
-    taggingSuggestionsQa: 'none',
+    tagRecommendationsByGeometry: [{ geometries: ['way'], highwayValues: [] }],
+    comments: [{ comment: 'Add `hgv:lanes` and `bus:lanes` with one value per lane.' }],
     catalogue: {
       signCategory: 'traffic_sign',
     },
-    image: {
-      kind: 'remote',
-      sourceUrl:
-        'https://wiki.openstreetmap.org/wiki/Pt:Placas_de_sinaliza%C3%A7%C3%A3o_no_Brasil#frameless_120px',
-      licence: 'Public Domain',
-    },
+    image: 'missing',
   },
   {
     osmValuePart: 'R6-249',
@@ -4913,7 +4910,7 @@ export const _Regulatory: SignType[] = [
         geometries: ['way'],
         highwayValues: [],
         uniqueTags: [
-          { key: 'hov', value: 'designated @ (Mo-Fr 06:00-10:00)' },
+          { key: 'hov:lanes:conditional', value: 'designated @ (Mo-Fr 06:00-10:00)' },
           { key: 'hov:minimum', value: '2' },
         ],
       },
@@ -4940,7 +4937,7 @@ export const _Regulatory: SignType[] = [
         geometries: ['way'],
         highwayValues: [],
         uniqueTags: [
-          { key: 'hov', value: 'designated @ (Mo-Fr 06:30-10:00,15:30-19:00)' },
+          { key: 'hov:lanes:conditional', value: 'designated @ (Mo-Fr 06:30-10:00,15:30-19:00)' },
           { key: 'hov:minimum', value: '2' },
         ],
       },
@@ -4967,7 +4964,7 @@ export const _Regulatory: SignType[] = [
         geometries: ['way'],
         highwayValues: [],
         uniqueTags: [
-          { key: 'hov', value: 'designated @ (Mo-Fr 06:00-10:00)' },
+          { key: 'hov:lanes:conditional', value: 'designated @ (Mo-Fr 06:00-10:00)' },
           { key: 'hov:minimum', value: '3' },
         ],
       },
@@ -4994,7 +4991,7 @@ export const _Regulatory: SignType[] = [
         geometries: ['way'],
         highwayValues: [],
         uniqueTags: [
-          { key: 'hov', value: 'designated @ (Mo-Fr 06:30-10:00,15:30-19:00)' },
+          { key: 'hov:lanes:conditional', value: 'designated @ (Mo-Fr 06:30-10:00,15:30-19:00)' },
           { key: 'hov:minimum', value: '3' },
         ],
       },
@@ -5342,9 +5339,7 @@ export const _Regulatory: SignType[] = [
       'Time of Operation (Single time) (used with No u-turn, No left turn, No right turn or No turns signs)',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [
-      { geometries: ['node'], uniqueTags: [{ key: 'restriction', value: '{{tvar' }] },
-    ],
+    tagRecommendationsByGeometry: [{ geometries: ['way'], highwayValues: [] }],
     comments: [],
     catalogue: {
       signCategory: 'traffic_sign',
@@ -5363,9 +5358,7 @@ export const _Regulatory: SignType[] = [
       'Time of Operation (Double times) (used with No u-turn, No left turn, No right turn or No turns signs)',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [
-      { geometries: ['node'], uniqueTags: [{ key: 'restriction', value: '{{tvar' }] },
-    ],
+    tagRecommendationsByGeometry: [{ geometries: ['way'], highwayValues: [] }],
     comments: [],
     catalogue: {
       signCategory: 'traffic_sign',
@@ -5630,8 +5623,7 @@ export const _Regulatory: SignType[] = [
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
       {
-        geometries: ['way'],
-        highwayValues: [],
+        geometries: ['node'],
         uniqueTags: [{ key: 'railway', value: 'level_crossing' }],
       },
     ],
@@ -5656,7 +5648,7 @@ export const _Regulatory: SignType[] = [
       {
         geometries: ['way'],
         highwayValues: [],
-        uniqueTags: [{ key: 'except', value: 'bus,taxi' }],
+        uniqueTags: [{ key: 'except', value: 'bus;taxi' }],
       },
     ],
     comments: [],
@@ -5700,7 +5692,7 @@ export const _Regulatory: SignType[] = [
       {
         geometries: ['way'],
         highwayValues: [],
-        uniqueTags: [{ key: 'except', value: 'bus,taxi' }],
+        uniqueTags: [{ key: 'except', value: 'bus;taxi' }],
       },
     ],
     comments: [],

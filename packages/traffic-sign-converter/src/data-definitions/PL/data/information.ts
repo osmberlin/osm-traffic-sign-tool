@@ -1,8 +1,4 @@
-import {
-  sharedAccessBanRecommendation,
-  sharedMaxspeedRecommendation,
-  sharedOnewayRecommendation,
-} from '../../sharedRecommendationPresets.js'
+import { sharedOnewayRecommendation } from '../../sharedRecommendationPresets.js'
 import type { SignType } from '../../TrafficSignDataTypes.js'
 
 export const _information: SignType[] = [
@@ -16,10 +12,7 @@ export const _information: SignType[] = [
     tagRecommendationsByGeometry: [
       {
         geometries: ['way'],
-        uniqueTags: [
-          { key: 'priority_road', value: 'designated' },
-          { key: 'highway', value: 'tertiary' },
-        ],
+        uniqueTags: [{ key: 'priority_road', value: 'designated' }],
       },
     ],
     catalogue: { signCategory: 'traffic_sign' },
@@ -100,7 +93,15 @@ export const _information: SignType[] = [
     descriptiveName: 'D-5: pierwszeństwo na zwężonym odcinku drogi',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [{ geometries: ['way'] }],
+    tagRecommendationsByGeometry: [
+      {
+        geometries: ['way'],
+        optionalTags: [
+          { key: 'priority', value: 'forward' },
+          { key: 'priority', value: 'backward' },
+        ],
+      },
+    ],
     catalogue: { signCategory: 'traffic_sign' },
     image: {
       kind: 'remote',
@@ -115,7 +116,16 @@ export const _information: SignType[] = [
     descriptiveName: 'D-6: przejście dla pieszych',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: sharedAccessBanRecommendation('bicycle'),
+    tagRecommendationsByGeometry: [
+      {
+        geometries: ['node'],
+        highwayValues: ['crossing'],
+        optionalTags: [
+          { key: 'foot', value: 'designated' },
+          { key: 'bicycle', value: 'no' },
+        ],
+      },
+    ],
     catalogue: { signCategory: 'traffic_sign' },
     image: {
       kind: 'remote',
@@ -132,12 +142,12 @@ export const _information: SignType[] = [
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
       {
-        geometries: ['way'],
+        geometries: ['node'],
+        highwayValues: ['crossing'],
         accessTags: [
           { key: 'foot', value: 'no' },
           { key: 'bicycle', value: 'designated' },
         ],
-        uniqueTags: [{ key: 'vl=pl', value: 'crossing' }],
       },
     ],
     catalogue: { signCategory: 'traffic_sign' },
@@ -156,7 +166,8 @@ export const _information: SignType[] = [
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
       {
-        geometries: ['way'],
+        geometries: ['node'],
+        highwayValues: ['crossing'],
         accessTags: [
           { key: 'foot', value: 'designated' },
           { key: 'bicycle', value: 'designated' },
@@ -180,11 +191,7 @@ export const _information: SignType[] = [
     tagRecommendationsByGeometry: [
       {
         geometries: ['way'],
-        uniqueTags: [
-          { key: 'highway', value: 'motorway' },
-          { key: 'highway', value: 'motorway_link' },
-          { key: 'highway', value: 'kl=pl' },
-        ],
+        highwayValues: ['motorway', 'motorway_link', 'trunk', 'trunk_link'],
       },
     ],
     catalogue: { signCategory: 'traffic_sign' },
@@ -217,7 +224,10 @@ export const _information: SignType[] = [
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
-      { geometries: ['way'], uniqueTags: [{ key: 'highway', value: 'kl=pl' }] },
+      {
+        geometries: ['way'],
+        highwayValues: ['motorway', 'motorway_link'],
+      },
     ],
     catalogue: { signCategory: 'traffic_sign' },
     image: {
@@ -251,8 +261,8 @@ export const _information: SignType[] = [
     tagRecommendationsByGeometry: [
       {
         geometries: ['way'],
-        uniqueTags: [
-          { key: 'lanes:bus', value: '1' },
+        uniqueTags: [{ key: 'lanes:bus', value: '1' }],
+        optionalTags: [
           { key: 'lanes:bus:forward', value: '1' },
           { key: 'lanes:bus:backward', value: '1' },
         ],
@@ -275,8 +285,8 @@ export const _information: SignType[] = [
     tagRecommendationsByGeometry: [
       {
         geometries: ['way'],
-        uniqueTags: [
-          { key: 'lanes:bus', value: '1' },
+        uniqueTags: [{ key: 'lanes:bus', value: '1' }],
+        optionalTags: [
           { key: 'lanes:bus:forward', value: '1' },
           { key: 'lanes:bus:backward', value: '1' },
         ],
@@ -327,7 +337,12 @@ export const _information: SignType[] = [
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
-      { geometries: ['way'], accessTags: [{ key: 'bus', value: 'yes' }] },
+      {
+        geometries: ['node'],
+        highwayValues: ['bus_stop'],
+        accessTags: [{ key: 'bus', value: 'yes' }],
+        uniqueTags: [{ key: 'public_transport', value: 'platform' }],
+      },
     ],
     catalogue: { signCategory: 'traffic_sign' },
     image: {
@@ -344,7 +359,13 @@ export const _information: SignType[] = [
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
-      { geometries: ['way'], uniqueTags: [{ key: 'trolleybus', value: 'yes' }] },
+      {
+        geometries: ['node'],
+        uniqueTags: [
+          { key: 'public_transport', value: 'platform' },
+          { key: 'trolleybus', value: 'yes' },
+        ],
+      },
     ],
     catalogue: { signCategory: 'traffic_sign' },
     image: {
@@ -361,7 +382,14 @@ export const _information: SignType[] = [
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
-      { geometries: ['way'], uniqueTags: [{ key: 'tram', value: 'yes' }] },
+      {
+        geometries: ['node'],
+        uniqueTags: [
+          { key: 'railway', value: 'tram_stop' },
+          { key: 'public_transport', value: 'stop_position' },
+          { key: 'tram', value: 'yes' },
+        ],
+      },
     ],
     catalogue: { signCategory: 'traffic_sign' },
     image: {
@@ -377,7 +405,12 @@ export const _information: SignType[] = [
     descriptiveName: 'D-18: parking',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [{ geometries: ['way'] }],
+    tagRecommendationsByGeometry: [
+      {
+        geometries: ['node'],
+        uniqueTags: [{ key: 'amenity', value: 'parking' }],
+      },
+    ],
     catalogue: { signCategory: 'traffic_sign' },
     image: {
       kind: 'remote',
@@ -393,7 +426,13 @@ export const _information: SignType[] = [
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
-      { geometries: ['way'], uniqueTags: [{ key: 'access', value: 'kl=pl' }] },
+      {
+        geometries: ['node'],
+        uniqueTags: [
+          { key: 'amenity', value: 'parking_space' },
+          { key: 'access', value: 'private' },
+        ],
+      },
     ],
     catalogue: { signCategory: 'traffic_sign' },
     image: {
@@ -410,7 +449,13 @@ export const _information: SignType[] = [
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
-      { geometries: ['way'], uniqueTags: [{ key: 'parking', value: 'underground' }] },
+      {
+        geometries: ['node'],
+        uniqueTags: [
+          { key: 'amenity', value: 'parking' },
+          { key: 'parking', value: 'underground' },
+        ],
+      },
     ],
     catalogue: { signCategory: 'traffic_sign' },
     image: {
@@ -426,7 +471,12 @@ export const _information: SignType[] = [
     descriptiveName: 'D-19: postój taksówek',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [{ geometries: ['way'] }],
+    tagRecommendationsByGeometry: [
+      {
+        geometries: ['node'],
+        uniqueTags: [{ key: 'amenity', value: 'taxi' }],
+      },
+    ],
     catalogue: { signCategory: 'traffic_sign' },
     image: {
       kind: 'remote',
@@ -457,7 +507,10 @@ export const _information: SignType[] = [
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
-      { geometries: ['way'], uniqueTags: [{ key: 'amenity', value: 'kl=pl' }] },
+      {
+        geometries: ['node'],
+        uniqueTags: [{ key: 'amenity', value: 'hospital' }],
+      },
     ],
     catalogue: { signCategory: 'traffic_sign' },
     image: {
@@ -474,7 +527,7 @@ export const _information: SignType[] = [
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
-      { geometries: ['way'], uniqueTags: [{ key: 'amenity', value: 'police' }] },
+      { geometries: ['node'], uniqueTags: [{ key: 'amenity', value: 'police' }] },
     ],
     catalogue: { signCategory: 'traffic_sign' },
     image: {
@@ -505,7 +558,12 @@ export const _information: SignType[] = [
     descriptiveName: 'D-23: stacja paliwowa',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [{ geometries: ['way'] }],
+    tagRecommendationsByGeometry: [
+      {
+        geometries: ['node'],
+        uniqueTags: [{ key: 'amenity', value: 'fuel' }],
+      },
+    ],
     catalogue: { signCategory: 'traffic_sign' },
     image: {
       kind: 'remote',
@@ -521,7 +579,13 @@ export const _information: SignType[] = [
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
-      { geometries: ['way'], uniqueTags: [{ key: 'fuel:lpg', value: 'yes' }] },
+      {
+        geometries: ['node'],
+        uniqueTags: [
+          { key: 'amenity', value: 'fuel' },
+          { key: 'fuel:lpg', value: 'yes' },
+        ],
+      },
     ],
     catalogue: { signCategory: 'traffic_sign' },
     image: {
@@ -639,7 +703,12 @@ export const _information: SignType[] = [
     descriptiveName: 'D-26d: natrysk',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [{ geometries: ['way'] }],
+    tagRecommendationsByGeometry: [
+      {
+        geometries: ['node'],
+        uniqueTags: [{ key: 'amenity', value: 'shower' }],
+      },
+    ],
     catalogue: { signCategory: 'traffic_sign' },
     image: {
       kind: 'remote',
@@ -656,8 +725,8 @@ export const _information: SignType[] = [
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
       {
-        geometries: ['way'],
-        uniqueTags: [
+        geometries: ['node'],
+        optionalTags: [
           { key: 'amenity', value: 'cafe' },
           { key: 'amenity', value: 'fast_food' },
         ],
@@ -696,8 +765,8 @@ export const _information: SignType[] = [
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
       {
-        geometries: ['way'],
-        uniqueTags: [
+        geometries: ['node'],
+        optionalTags: [
           { key: 'tourism', value: 'hotel' },
           { key: 'tourism', value: 'motel' },
         ],
@@ -827,10 +896,8 @@ export const _information: SignType[] = [
     tagRecommendationsByGeometry: [
       {
         geometries: ['way'],
-        uniqueTags: [
-          { key: 'highway', value: 'footway' },
-          { key: 'tunnel', value: 'yes' },
-        ],
+        highwayValues: ['footway'],
+        uniqueTags: [{ key: 'tunnel', value: 'yes' }],
       },
     ],
     catalogue: { signCategory: 'traffic_sign' },
@@ -850,8 +917,8 @@ export const _information: SignType[] = [
     tagRecommendationsByGeometry: [
       {
         geometries: ['way'],
+        highwayValues: ['steps'],
         uniqueTags: [
-          { key: 'highway', value: 'steps' },
           { key: 'conveying', value: 'forward' },
           { key: 'incline', value: 'down' },
         ],
@@ -874,8 +941,8 @@ export const _information: SignType[] = [
     tagRecommendationsByGeometry: [
       {
         geometries: ['way'],
+        highwayValues: ['footway'],
         uniqueTags: [
-          { key: 'highway', value: 'footway' },
           { key: 'bridge', value: 'yes' },
           { key: 'layer', value: '1' },
         ],
@@ -898,8 +965,8 @@ export const _information: SignType[] = [
     tagRecommendationsByGeometry: [
       {
         geometries: ['way'],
+        highwayValues: ['steps'],
         uniqueTags: [
-          { key: 'highway', value: 'steps' },
           { key: 'conveying', value: 'forward' },
           { key: 'incline', value: 'up' },
         ],
@@ -977,26 +1044,19 @@ export const _information: SignType[] = [
   {
     osmValuePart: 'D-40',
     signId: 'D-40',
+    redirects: [{ from: 'living', to: 'D-40' }],
     name: 'D-40',
     descriptiveName: 'D-40: strefa zamieszkania',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: sharedMaxspeedRecommendation('20'),
-    catalogue: { signCategory: 'traffic_sign' },
-    image: {
-      kind: 'remote',
-      sourceUrl: 'https://wiki.openstreetmap.org/wiki/File:PL_road_sign_D-40.svg',
-      licence: 'Public Domain',
-    },
-  },
-  {
-    osmValuePart: 'living',
-    signId: 'living',
-    name: 'living',
-    descriptiveName: 'D-40: strefa zamieszkania',
-    description: null,
-    kind: 'traffic_sign',
-    tagRecommendationsByGeometry: sharedMaxspeedRecommendation('20'),
+    tagRecommendationsByGeometry: [
+      {
+        geometries: ['way'],
+        highwayValues: ['living_street'],
+        uniqueTags: [{ key: 'source:maxspeed', value: 'PL:living_street' }],
+        conditionalTags: [{ key: 'maxspeed', value: '20' }],
+      },
+    ],
     catalogue: { signCategory: 'traffic_sign' },
     image: {
       kind: 'remote',
@@ -1022,26 +1082,18 @@ export const _information: SignType[] = [
   {
     osmValuePart: 'D-42',
     signId: 'D-42',
+    redirects: [{ from: 'urban', to: 'D-42' }],
     name: 'D-42',
     descriptiveName: 'D-42: obszar zabudowany',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: sharedMaxspeedRecommendation('50'),
-    catalogue: { signCategory: 'traffic_sign' },
-    image: {
-      kind: 'remote',
-      sourceUrl: 'https://wiki.openstreetmap.org/wiki/File:Znak_D-42.svg',
-      licence: 'Public Domain',
-    },
-  },
-  {
-    osmValuePart: 'urban',
-    signId: 'urban',
-    name: 'urban',
-    descriptiveName: 'D-42: obszar zabudowany',
-    description: null,
-    kind: 'traffic_sign',
-    tagRecommendationsByGeometry: sharedMaxspeedRecommendation('50'),
+    tagRecommendationsByGeometry: [
+      {
+        geometries: ['way'],
+        uniqueTags: [{ key: 'source:maxspeed', value: 'PL:urban' }],
+        conditionalTags: [{ key: 'maxspeed', value: '50' }],
+      },
+    ],
     catalogue: { signCategory: 'traffic_sign' },
     image: {
       kind: 'remote',
@@ -1112,7 +1164,7 @@ export const _information: SignType[] = [
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
-      { geometries: ['way'], uniqueTags: [{ key: 'highway', value: 'service' }] },
+      { geometries: ['way'], optionalTags: [{ key: 'highway', value: 'service' }] },
     ],
     catalogue: { signCategory: 'traffic_sign' },
     image: {
@@ -1176,7 +1228,10 @@ export const _information: SignType[] = [
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
-      { geometries: ['way'], uniqueTags: [{ key: 'highway', value: 'emergency_bay' }] },
+      {
+        geometries: ['node'],
+        highwayValues: ['emergency_bay'],
+      },
     ],
     catalogue: { signCategory: 'traffic_sign' },
     image: {
@@ -1192,9 +1247,7 @@ export const _information: SignType[] = [
     descriptiveName: 'D-51: automatyczna kontrola prędkości',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [
-      { geometries: ['way'], uniqueTags: [{ key: 'highway', value: 'speed_camera' }] },
-    ],
+    tagRecommendationsByGeometry: [{ geometries: ['node'], highwayValues: ['speed_camera'] }],
     catalogue: { signCategory: 'traffic_sign' },
     image: {
       kind: 'remote',
@@ -1248,7 +1301,7 @@ export const _information: SignType[] = [
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
-      { geometries: ['way'], uniqueTags: [{ key: 'highway', value: 'service' }] },
+      { geometries: ['way'], optionalTags: [{ key: 'highway', value: 'service' }] },
     ],
     catalogue: { signCategory: 'traffic_sign' },
     image: {

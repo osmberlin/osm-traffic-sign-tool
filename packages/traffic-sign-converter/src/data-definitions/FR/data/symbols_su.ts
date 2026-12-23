@@ -27,7 +27,7 @@ export const _symbols_su: SignType[] = [
     tagRecommendationsByGeometry: [
       {
         geometries: ['way'],
-        uniqueTags: [{ key: 'destination:symbol', value: 'detour_route[2]' }],
+        uniqueTags: [{ key: 'destination:symbol', value: 'detour_route' }],
       },
     ],
     catalogue: { signCategory: 'signpost' },
@@ -62,7 +62,7 @@ export const _symbols_su: SignType[] = [
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
-      { geometries: ['way'], uniqueTags: [{ key: 'destination:symbol', value: 'ring_road[3]' }] },
+      { geometries: ['way'], uniqueTags: [{ key: 'destination:symbol', value: 'ring_road' }] },
     ],
     catalogue: { signCategory: 'signpost' },
     image: {
@@ -80,7 +80,7 @@ export const _symbols_su: SignType[] = [
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
-      { geometries: ['way'], uniqueTags: [{ key: 'destination:symbol', value: 'toll[4]' }] },
+      { geometries: ['way'], uniqueTags: [{ key: 'destination:symbol', value: 'toll' }] },
     ],
     catalogue: { signCategory: 'signpost' },
     image: {

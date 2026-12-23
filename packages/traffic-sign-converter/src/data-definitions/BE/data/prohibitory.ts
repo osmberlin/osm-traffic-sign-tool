@@ -28,7 +28,16 @@ export const _prohibitory: SignType[] = [
     descriptiveName: 'No entry, in both directions, for all drivers.',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: sharedAccessBanRecommendation('vehicle'),
+    tagRecommendationsByGeometry: [
+      {
+        geometries: ['way'],
+        highwayValues: [],
+        accessTags: [
+          { key: 'vehicle', value: 'no' },
+          { key: 'horse', value: 'no' },
+        ],
+      },
+    ],
     catalogue: { signCategory: 'traffic_sign' },
     image: {
       kind: 'remote',
@@ -44,7 +53,19 @@ export const _prohibitory: SignType[] = [
       'No entry for drivers of motor vehicles with more than two wheels and motorcycles with side-car',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: sharedAccessBanRecommendation('motor_vehicle'),
+    tagRecommendationsByGeometry: [
+      {
+        geometries: ['way'],
+        highwayValues: [],
+        accessTags: [
+          { key: 'motor_vehicle', value: 'no' },
+          { key: 'motorcycle', value: 'yes' },
+          { key: 'mofa', value: 'yes' },
+          { key: 'moped', value: 'yes' },
+          { key: 'speed_pedelec', value: 'yes' },
+        ],
+      },
+    ],
     catalogue: { signCategory: 'traffic_sign' },
     image: {
       kind: 'remote',
@@ -92,7 +113,17 @@ export const _prohibitory: SignType[] = [
     descriptiveName: 'No entry for drivers of mopeds (and mofas)',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: sharedAccessBanRecommendation('mofa'),
+    tagRecommendationsByGeometry: [
+      {
+        geometries: ['way'],
+        highwayValues: [],
+        accessTags: [
+          { key: 'mofa', value: 'no' },
+          { key: 'moped', value: 'no' },
+          { key: 'speed_pedelec', value: 'no' },
+        ],
+      },
+    ],
     catalogue: { signCategory: 'traffic_sign' },
     image: {
       kind: 'remote',
@@ -189,9 +220,13 @@ export const _prohibitory: SignType[] = [
     descriptiveName: 'No entry for drivers of vehicles with more mass than indicated',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [
-      { geometries: ['way'], uniqueTags: [{ key: 'maxweight', value: '5.5' }] },
-    ],
+    signValue: 5.5,
+    valuePrompt: {
+      prompt: 'Maximum weight in tonnes',
+      defaultValue: '5.5',
+      format: 'float',
+    },
+    tagRecommendationsByGeometry: [{ geometries: ['way'], uniqueTags: [{ key: 'maxweight' }] }],
     catalogue: { signCategory: 'traffic_sign' },
     image: {
       kind: 'remote',
@@ -207,7 +242,16 @@ export const _prohibitory: SignType[] = [
       "No entry for drivers of coaches (fr: autocars) (this sign doesn't prohibit buses used as public transport)",
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: sharedAccessBanRecommendation('bus'),
+    tagRecommendationsByGeometry: [
+      {
+        geometries: ['way'],
+        highwayValues: [],
+        accessTags: [
+          { key: 'tourist_bus', value: 'no' },
+          { key: 'coach', value: 'no' },
+        ],
+      },
+    ],
     catalogue: { signCategory: 'traffic_sign' },
     image: {
       kind: 'remote',
@@ -223,7 +267,16 @@ export const _prohibitory: SignType[] = [
       'No entry for drivers of motor vehicles and combination vehicles designed and constructed for the transport of goods.',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: sharedAccessBanRecommendation('hgv'),
+    tagRecommendationsByGeometry: [
+      {
+        geometries: ['way'],
+        highwayValues: [],
+        accessTags: [
+          { key: 'goods', value: 'no' },
+          { key: 'hgv', value: 'no' },
+        ],
+      },
+    ],
     catalogue: { signCategory: 'traffic_sign' },
     image: {
       kind: 'remote',
@@ -291,9 +344,13 @@ export const _prohibitory: SignType[] = [
       'No entry for drivers of vehicles or combination vehicles which are longer than indicated (including the cargo)',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [
-      { geometries: ['way'], uniqueTags: [{ key: 'maxlength', value: '10' }] },
-    ],
+    signValue: 10,
+    valuePrompt: {
+      prompt: 'Maximum length in metres',
+      defaultValue: '10',
+      format: 'integer',
+    },
+    tagRecommendationsByGeometry: [{ geometries: ['way'], uniqueTags: [{ key: 'maxlength' }] }],
     catalogue: { signCategory: 'traffic_sign' },
     image: {
       kind: 'remote',
@@ -309,9 +366,13 @@ export const _prohibitory: SignType[] = [
       'No entry for drivers of vehicles which are wider than indicated (including the cargo)',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [
-      { geometries: ['way'], uniqueTags: [{ key: 'maxwidth', value: '2.5' }] },
-    ],
+    signValue: 2.5,
+    valuePrompt: {
+      prompt: 'Maximum width in metres',
+      defaultValue: '2.5',
+      format: 'float',
+    },
+    tagRecommendationsByGeometry: [{ geometries: ['way'], uniqueTags: [{ key: 'maxwidth' }] }],
     catalogue: { signCategory: 'traffic_sign' },
     image: {
       kind: 'remote',
@@ -327,9 +388,13 @@ export const _prohibitory: SignType[] = [
       'No entry for drivers of vehicles which are higher than indicated (including the cargo)',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [
-      { geometries: ['way'], uniqueTags: [{ key: 'maxheight', value: '3.5' }] },
-    ],
+    signValue: 3.5,
+    valuePrompt: {
+      prompt: 'Maximum height in metres',
+      defaultValue: '3.5',
+      format: 'float',
+    },
+    tagRecommendationsByGeometry: [{ geometries: ['way'], uniqueTags: [{ key: 'maxheight' }] }],
     catalogue: { signCategory: 'traffic_sign' },
     image: {
       kind: 'remote',
@@ -381,8 +446,8 @@ export const _prohibitory: SignType[] = [
     tagRecommendationsByGeometry: [
       {
         geometries: ['way'],
-        uniqueTags: [
-          { key: 'overtaking', value: 'no' },
+        uniqueTags: [{ key: 'overtaking', value: 'no' }],
+        optionalTags: [
           { key: 'overtaking', value: 'forward' },
           { key: 'overtaking', value: 'backward' },
         ],
@@ -423,8 +488,8 @@ export const _prohibitory: SignType[] = [
     tagRecommendationsByGeometry: [
       {
         geometries: ['way'],
-        uniqueTags: [
-          { key: 'overtaking:hgv', value: 'no' },
+        uniqueTags: [{ key: 'overtaking:hgv', value: 'no' }],
+        optionalTags: [
           { key: 'overtaking:hgv', value: 'forward' },
           { key: 'overtaking:hgv', value: 'backward' },
         ],
@@ -509,7 +574,7 @@ export const _prohibitory: SignType[] = [
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
-      { geometries: ['way'], uniqueTags: [{ key: 'barrier', value: 'toll_booth' }] },
+      { geometries: ['node'], uniqueTags: [{ key: 'barrier', value: 'toll_booth' }] },
     ],
     catalogue: { signCategory: 'traffic_sign' },
     image: {
@@ -558,7 +623,18 @@ export const _prohibitory: SignType[] = [
     descriptiveName: 'No entry for vehicles with more than two wheels and motorcycles',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: sharedAccessBanRecommendation('motor_vehicle'),
+    tagRecommendationsByGeometry: [
+      {
+        geometries: ['way'],
+        highwayValues: [],
+        accessTags: [
+          { key: 'motor_vehicle', value: 'no' },
+          { key: 'mofa', value: 'yes' },
+          { key: 'moped', value: 'yes' },
+          { key: 'speed_pedelec', value: 'yes' },
+        ],
+      },
+    ],
     catalogue: { signCategory: 'traffic_sign' },
     image: {
       kind: 'remote',
@@ -589,7 +665,18 @@ export const _prohibitory: SignType[] = [
     descriptiveName: "No entry for 'rijwielen'/'cycles' and mopeds (class A, B and P)",
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: sharedAccessBanRecommendation('bicycle'),
+    tagRecommendationsByGeometry: [
+      {
+        geometries: ['way'],
+        highwayValues: [],
+        accessTags: [
+          { key: 'bicycle', value: 'no' },
+          { key: 'mofa', value: 'no' },
+          { key: 'moped', value: 'no' },
+          { key: 'speed_pedelec', value: 'no' },
+        ],
+      },
+    ],
     catalogue: { signCategory: 'traffic_sign' },
     image: {
       kind: 'remote',

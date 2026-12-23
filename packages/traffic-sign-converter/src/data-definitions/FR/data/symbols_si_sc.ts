@@ -619,11 +619,11 @@ export const _symbols_si_sc: SignType[] = [
     signId: 'SC17',
     name: 'SC17',
     descriptiveName:
-      "Indique le caractère autoroutier d'une partie de l'itinéraire permettant de rejoindre les directions indiquées[6]",
+      "Indique le caractère autoroutier d'une partie de l'itinéraire permettant de rejoindre les directions indiquées",
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
-      { geometries: ['way'], uniqueTags: [{ key: 'destination:symbol', value: 'motorway[7]' }] },
+      { geometries: ['way'], uniqueTags: [{ key: 'destination:symbol', value: 'motorway' }] },
     ],
     catalogue: { signCategory: 'signpost' },
     image: {

@@ -1,9 +1,8 @@
-type SvgModule = typeof import('./svgs/BE__.svg')
+type SvgModule = typeof import('./svgs/BE_A11.svg')
 
 export type BESvgLoaderMap = Record<string, () => Promise<SvgModule>>
 
 export const SvgLoadersBE: BESvgLoaderMap = {
-  BE__: () => import('./svgs/BE__.svg'),
   BE_A11: () => import('./svgs/BE_A11.svg'),
   BE_A13: () => import('./svgs/BE_A13.svg'),
   BE_A14: () => import('./svgs/BE_A14.svg'),

@@ -86,7 +86,7 @@ export const _Placas_de_Advertencia: SignType[] = [
     osmValuePart: 'A-3a',
     signId: 'A-3a',
     name: 'A-3a',
-    descriptiveName: 'Pista Sinuosa à Direita',
+    descriptiveName: 'Pista Sinuosa à Esquerda',
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
@@ -106,7 +106,7 @@ export const _Placas_de_Advertencia: SignType[] = [
     osmValuePart: 'A-3b',
     signId: 'A-3b',
     name: 'A-3b',
-    descriptiveName: 'Pista Sinuosa à Esquerda',
+    descriptiveName: 'Pista Sinuosa à Direita',
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
@@ -166,7 +166,7 @@ export const _Placas_de_Advertencia: SignType[] = [
     osmValuePart: 'A-5a',
     signId: 'A-5a',
     name: 'A-5a',
-    descriptiveName: 'Curva em "S" à Direita',
+    descriptiveName: 'Curva em "S" à Esquerda',
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
@@ -186,7 +186,7 @@ export const _Placas_de_Advertencia: SignType[] = [
     osmValuePart: 'A-5b',
     signId: 'A-5b',
     name: 'A-5b',
-    descriptiveName: 'Curva em "S" à Esquerda',
+    descriptiveName: 'Curva em "S" à Direita',
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
@@ -203,9 +203,10 @@ export const _Placas_de_Advertencia: SignType[] = [
     },
   },
   {
-    osmValuePart: 'A-6a',
-    signId: 'A-6a',
-    name: 'A-6a',
+    osmValuePart: 'A-6',
+    signId: 'A-6',
+    redirects: [{ from: 'A-6a', to: 'A-6' }],
+    name: 'A-6',
     descriptiveName: 'Cruzamento de Vias',
     description: null,
     kind: 'traffic_sign',
@@ -230,7 +231,7 @@ export const _Placas_de_Advertencia: SignType[] = [
     osmValuePart: 'A-7a',
     signId: 'A-7a',
     name: 'A-7a',
-    descriptiveName: 'Via Lateral à Direita',
+    descriptiveName: 'Via Lateral à Esquerda',
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: 'none',
@@ -249,7 +250,7 @@ export const _Placas_de_Advertencia: SignType[] = [
     osmValuePart: 'A-7b',
     signId: 'A-7b',
     name: 'A-7b',
-    descriptiveName: 'Via Lateral à Esquerda',
+    descriptiveName: 'Via Lateral à Direita',
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: 'none',
@@ -344,7 +345,7 @@ export const _Placas_de_Advertencia: SignType[] = [
     osmValuePart: 'A-11a',
     signId: 'A-11a',
     name: 'A-11a',
-    descriptiveName: 'Junções Sucessivas Contrárias1ª à Direita',
+    descriptiveName: 'Junções Sucessivas Contrárias1ª à Esquerda',
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: 'none',
@@ -363,7 +364,7 @@ export const _Placas_de_Advertencia: SignType[] = [
     osmValuePart: 'A-11b',
     signId: 'A-11b',
     name: 'A-11b',
-    descriptiveName: 'Junções Sucessivas Contrárias1ª à Esquerda',
+    descriptiveName: 'Junções Sucessivas Contrárias1ª à Direita',
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: 'none',
@@ -385,13 +386,7 @@ export const _Placas_de_Advertencia: SignType[] = [
     descriptiveName: 'Interseção em Círculo',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [
-      {
-        geometries: ['way'],
-        highwayValues: [],
-        uniqueTags: [{ key: 'highway', value: 'mini_roundabout' }],
-      },
-    ],
+    tagRecommendationsByGeometry: [{ geometries: ['node'], highwayValues: ['mini_roundabout'] }],
     comments: [],
     catalogue: {
       signCategory: 'hazard_sign',
@@ -406,7 +401,7 @@ export const _Placas_de_Advertencia: SignType[] = [
     osmValuePart: 'A-13a',
     signId: 'A-13a',
     name: 'A-13a',
-    descriptiveName: 'Confluência à Direita',
+    descriptiveName: 'Confluência à Esquerda',
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: 'none',
@@ -425,7 +420,7 @@ export const _Placas_de_Advertencia: SignType[] = [
     osmValuePart: 'A-13b',
     signId: 'A-13b',
     name: 'A-13b',
-    descriptiveName: 'Confluência à Esquerda',
+    descriptiveName: 'Confluência à Direita',
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: 'none',
@@ -447,13 +442,7 @@ export const _Placas_de_Advertencia: SignType[] = [
     descriptiveName: 'Semáforo a Frente',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [
-      {
-        geometries: ['way'],
-        highwayValues: [],
-        uniqueTags: [{ key: 'highway', value: 'traffic_signals' }],
-      },
-    ],
+    tagRecommendationsByGeometry: [{ geometries: ['node'], highwayValues: ['traffic_signals'] }],
     comments: [],
     catalogue: {
       signCategory: 'hazard_sign',
@@ -537,10 +526,8 @@ export const _Placas_de_Advertencia: SignType[] = [
       {
         geometries: ['way'],
         highwayValues: [],
-        uniqueTags: [
-          { key: 'traffic_calming', value: 'bump' },
-          { key: 'traffic_calming', value: 'hump' },
-        ],
+        uniqueTags: [{ key: 'traffic_calming', value: 'hump' }],
+        optionalTags: [{ key: 'traffic_calming', value: 'bump' }],
       },
     ],
     comments: [],
@@ -587,7 +574,9 @@ export const _Placas_de_Advertencia: SignType[] = [
     descriptiveName: 'Declive Acentuado',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [{ geometries: ['way'], highwayValues: [] }],
+    tagRecommendationsByGeometry: [
+      { geometries: ['way'], highwayValues: [], uniqueTags: [{ key: 'incline', value: 'down' }] },
+    ],
     comments: [],
     catalogue: {
       signCategory: 'hazard_sign',
@@ -605,7 +594,9 @@ export const _Placas_de_Advertencia: SignType[] = [
     descriptiveName: 'Aclive Acentuado',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [{ geometries: ['way'], highwayValues: [] }],
+    tagRecommendationsByGeometry: [
+      { geometries: ['way'], highwayValues: [], uniqueTags: [{ key: 'incline', value: 'up' }] },
+    ],
     comments: [],
     catalogue: {
       signCategory: 'hazard_sign',
@@ -765,11 +756,7 @@ export const _Placas_de_Advertencia: SignType[] = [
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
-      {
-        geometries: ['way'],
-        highwayValues: [],
-        uniqueTags: [{ key: 'bridge', value: 'moveable' }],
-      },
+      { geometries: ['way'], highwayValues: [], uniqueTags: [{ key: 'bridge', value: 'movable' }] },
     ],
     comments: [],
     catalogue: {
@@ -807,7 +794,9 @@ export const _Placas_de_Advertencia: SignType[] = [
     descriptiveName: 'Mão Dupla Adiante',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [{ geometries: ['way'], highwayValues: [] }],
+    tagRecommendationsByGeometry: [
+      { geometries: ['way'], highwayValues: [], uniqueTags: [{ key: 'oneway', value: 'no' }] },
+    ],
     comments: [],
     catalogue: {
       signCategory: 'hazard_sign',
@@ -825,7 +814,9 @@ export const _Placas_de_Advertencia: SignType[] = [
     descriptiveName: 'Sentido Único',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [{ geometries: ['way'], highwayValues: [] }],
+    tagRecommendationsByGeometry: [
+      { geometries: ['way'], highwayValues: [], uniqueTags: [{ key: 'oneway', value: 'yes' }] },
+    ],
     comments: [],
     catalogue: {
       signCategory: 'hazard_sign',
@@ -843,7 +834,9 @@ export const _Placas_de_Advertencia: SignType[] = [
     descriptiveName: 'Sentido Duplo',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [{ geometries: ['way'], highwayValues: [] }],
+    tagRecommendationsByGeometry: [
+      { geometries: ['way'], highwayValues: [], uniqueTags: [{ key: 'oneway', value: 'no' }] },
+    ],
     comments: [],
     catalogue: {
       signCategory: 'hazard_sign',
@@ -861,7 +854,13 @@ export const _Placas_de_Advertencia: SignType[] = [
     descriptiveName: 'Área com Desmoronamento',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [{ geometries: ['way'], highwayValues: [] }],
+    tagRecommendationsByGeometry: [
+      {
+        geometries: ['way'],
+        highwayValues: [],
+        uniqueTags: [{ key: 'hazard', value: 'landslide' }],
+      },
+    ],
     comments: [],
     catalogue: {
       signCategory: 'hazard_sign',
@@ -879,7 +878,13 @@ export const _Placas_de_Advertencia: SignType[] = [
     descriptiveName: 'Pista Escorregadia',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [{ geometries: ['way'], highwayValues: [] }],
+    tagRecommendationsByGeometry: [
+      {
+        geometries: ['way'],
+        highwayValues: [],
+        uniqueTags: [{ key: 'hazard', value: 'slippery' }],
+      },
+    ],
     comments: [],
     catalogue: {
       signCategory: 'hazard_sign',
@@ -897,7 +902,13 @@ export const _Placas_de_Advertencia: SignType[] = [
     descriptiveName: 'Projeção de Cascalho',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [{ geometries: ['way'], highwayValues: [] }],
+    tagRecommendationsByGeometry: [
+      {
+        geometries: ['way'],
+        highwayValues: [],
+        uniqueTags: [{ key: 'hazard', value: 'loose_gravel' }],
+      },
+    ],
     comments: [],
     catalogue: {
       signCategory: 'hazard_sign',
@@ -909,13 +920,20 @@ export const _Placas_de_Advertencia: SignType[] = [
     },
   },
   {
-    osmValuePart: 'A-30',
-    signId: 'A-30',
-    name: 'A-30',
+    osmValuePart: 'A-30a',
+    signId: 'A-30a',
+    redirects: [{ from: 'A-30', to: 'A-30a' }],
+    name: 'A-30a',
     descriptiveName: 'Ciclistas',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [{ geometries: ['way'], highwayValues: [] }],
+    tagRecommendationsByGeometry: [
+      {
+        geometries: ['way'],
+        highwayValues: [],
+        uniqueTags: [{ key: 'hazard', value: 'cyclists' }],
+      },
+    ],
     comments: [],
     catalogue: {
       signCategory: 'hazard_sign',
@@ -955,11 +973,7 @@ export const _Placas_de_Advertencia: SignType[] = [
       {
         geometries: ['way'],
         highwayValues: [],
-        uniqueTags: [
-          { key: 'highway', value: 'pedestrian' },
-          { key: 'highway', value: 'path' },
-          { key: 'highway', value: 'steps' },
-        ],
+        uniqueTags: [{ key: 'hazard', value: 'pedestrian' }],
       },
     ],
     comments: [],
@@ -983,10 +997,7 @@ export const _Placas_de_Advertencia: SignType[] = [
       {
         geometries: ['way'],
         highwayValues: [],
-        uniqueTags: [
-          { key: 'amenity', value: 'school' },
-          { key: 'amenity', value: 'kindergarten' },
-        ],
+        uniqueTags: [{ key: 'hazard', value: 'school_zone' }],
       },
     ],
     comments: [],
@@ -1006,7 +1017,13 @@ export const _Placas_de_Advertencia: SignType[] = [
     descriptiveName: 'Passagem Sinalizada de Escolares',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [{ geometries: ['way'], highwayValues: [] }],
+    tagRecommendationsByGeometry: [
+      {
+        geometries: ['way'],
+        highwayValues: [],
+        uniqueTags: [{ key: 'hazard', value: 'school_zone' }],
+      },
+    ],
     comments: [],
     catalogue: {
       signCategory: 'hazard_sign',
@@ -1024,7 +1041,13 @@ export const _Placas_de_Advertencia: SignType[] = [
     descriptiveName: 'Crianças',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [{ geometries: ['way'], highwayValues: [] }],
+    tagRecommendationsByGeometry: [
+      {
+        geometries: ['way'],
+        highwayValues: [],
+        uniqueTags: [{ key: 'hazard', value: 'children' }],
+      },
+    ],
     comments: [],
     catalogue: {
       signCategory: 'hazard_sign',
@@ -1042,7 +1065,13 @@ export const _Placas_de_Advertencia: SignType[] = [
     descriptiveName: 'Cuidado Animais',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [{ geometries: ['way'], highwayValues: [] }],
+    tagRecommendationsByGeometry: [
+      {
+        geometries: ['way'],
+        highwayValues: [],
+        uniqueTags: [{ key: 'hazard', value: 'animal_crossing' }],
+      },
+    ],
     comments: [],
     catalogue: {
       signCategory: 'hazard_sign',
@@ -1060,7 +1089,13 @@ export const _Placas_de_Advertencia: SignType[] = [
     descriptiveName: 'Animais Selvagens',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [{ geometries: ['way'], highwayValues: [] }],
+    tagRecommendationsByGeometry: [
+      {
+        geometries: ['way'],
+        highwayValues: [],
+        uniqueTags: [{ key: 'hazard', value: 'animal_crossing' }],
+      },
+    ],
     comments: [],
     catalogue: {
       signCategory: 'hazard_sign',
@@ -1074,11 +1109,23 @@ export const _Placas_de_Advertencia: SignType[] = [
   {
     osmValuePart: 'A-37',
     signId: 'A-37',
+    signValue: 4.5,
     name: 'A-37',
     descriptiveName: 'Altura Limitada',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [{ geometries: ['way'], highwayValues: [] }],
+    valuePrompt: {
+      prompt: 'Altura em metros, sem unidade',
+      defaultValue: '4.5',
+      format: 'float',
+    },
+    tagRecommendationsByGeometry: [
+      {
+        geometries: ['way'],
+        highwayValues: [],
+        conditionalTags: [{ key: 'maxheight', value: '4.5' }],
+      },
+    ],
     comments: [],
     catalogue: {
       signCategory: 'hazard_sign',
@@ -1092,11 +1139,23 @@ export const _Placas_de_Advertencia: SignType[] = [
   {
     osmValuePart: 'A-38',
     signId: 'A-38',
+    signValue: 3,
     name: 'A-38',
     descriptiveName: 'Largura Limitada',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [{ geometries: ['way'], highwayValues: [] }],
+    valuePrompt: {
+      prompt: 'Largura em metros, sem unidade',
+      defaultValue: '3',
+      format: 'float',
+    },
+    tagRecommendationsByGeometry: [
+      {
+        geometries: ['way'],
+        highwayValues: [],
+        conditionalTags: [{ key: 'maxwidth', value: '3' }],
+      },
+    ],
     comments: [],
     catalogue: {
       signCategory: 'hazard_sign',
@@ -1116,7 +1175,7 @@ export const _Placas_de_Advertencia: SignType[] = [
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
       {
-        geometries: ['way'],
+        geometries: ['node'],
         highwayValues: [],
         uniqueTags: [{ key: 'railway', value: 'level_crossing' }],
       },
@@ -1140,7 +1199,7 @@ export const _Placas_de_Advertencia: SignType[] = [
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
       {
-        geometries: ['way'],
+        geometries: ['node'],
         highwayValues: [],
         uniqueTags: [{ key: 'railway', value: 'level_crossing' }],
       },
@@ -1219,7 +1278,13 @@ export const _Placas_de_Advertencia: SignType[] = [
     descriptiveName: 'Aeroporto',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [{ geometries: ['way'], highwayValues: [] }],
+    tagRecommendationsByGeometry: [
+      {
+        geometries: ['way'],
+        highwayValues: [],
+        uniqueTags: [{ key: 'hazard', value: 'low_flying_aircraft' }],
+      },
+    ],
     comments: [],
     catalogue: {
       signCategory: 'hazard_sign',
@@ -1237,7 +1302,13 @@ export const _Placas_de_Advertencia: SignType[] = [
     descriptiveName: 'Vento lateral',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [{ geometries: ['way'], highwayValues: [] }],
+    tagRecommendationsByGeometry: [
+      {
+        geometries: ['way'],
+        highwayValues: [],
+        uniqueTags: [{ key: 'hazard', value: 'side_winds' }],
+      },
+    ],
     comments: [],
     catalogue: {
       signCategory: 'hazard_sign',
@@ -1271,11 +1342,23 @@ export const _Placas_de_Advertencia: SignType[] = [
   {
     osmValuePart: 'A-46',
     signId: 'A-46',
+    signValue: 10,
     name: 'A-46',
     descriptiveName: 'Peso bruto total limitado',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [{ geometries: ['way'], highwayValues: [] }],
+    valuePrompt: {
+      prompt: 'Peso em toneladas, sem unidade',
+      defaultValue: '10',
+      format: 'float',
+    },
+    tagRecommendationsByGeometry: [
+      {
+        geometries: ['way'],
+        highwayValues: [],
+        conditionalTags: [{ key: 'maxweight', value: '10' }],
+      },
+    ],
     comments: [],
     catalogue: {
       signCategory: 'hazard_sign',
@@ -1289,11 +1372,23 @@ export const _Placas_de_Advertencia: SignType[] = [
   {
     osmValuePart: 'A-47',
     signId: 'A-47',
+    signValue: 2,
     name: 'A-47',
     descriptiveName: 'Peso limitado por eixo',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [{ geometries: ['way'], highwayValues: [] }],
+    valuePrompt: {
+      prompt: 'Peso em toneladas, sem unidade',
+      defaultValue: '2',
+      format: 'float',
+    },
+    tagRecommendationsByGeometry: [
+      {
+        geometries: ['way'],
+        highwayValues: [],
+        conditionalTags: [{ key: 'maxaxleload', value: '2' }],
+      },
+    ],
     comments: [],
     catalogue: {
       signCategory: 'hazard_sign',
@@ -1307,11 +1402,23 @@ export const _Placas_de_Advertencia: SignType[] = [
   {
     osmValuePart: 'A-48',
     signId: 'A-48',
+    signValue: 10,
     name: 'A-48',
     descriptiveName: 'Comprimento limitado',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [{ geometries: ['way'], highwayValues: [] }],
+    valuePrompt: {
+      prompt: 'Comprimento em metros, sem unidade',
+      defaultValue: '10',
+      format: 'float',
+    },
+    tagRecommendationsByGeometry: [
+      {
+        geometries: ['way'],
+        highwayValues: [],
+        conditionalTags: [{ key: 'maxlength', value: '10' }],
+      },
+    ],
     comments: [],
     catalogue: {
       signCategory: 'hazard_sign',

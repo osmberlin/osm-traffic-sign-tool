@@ -101,14 +101,10 @@ export const sharedAccessBanRecommendation = (
 
 export type SharedPriorityKind = 'stop' | 'give_way'
 
+/** Stop or give way position: `highway=stop` or `highway=give_way` on the node. */
 export const sharedPriorityRecommendation = (
   kind: SharedPriorityKind,
-): TagRecommendationsTrafficSignObject[] => {
-  if (kind === 'stop') {
-    return [node({ uniqueTags: [{ key: 'highway', value: 'stop' }] })]
-  }
-  return [{ geometries: ['node'] }]
-}
+): TagRecommendationsTrafficSignObject[] => [node({ highwayValues: [kind] })]
 
 /** Maxspeed on way; use conditionalTags with literal or valuePrompt on sign. */
 export const sharedMaxspeedRecommendation = (
@@ -128,12 +124,15 @@ export const sharedOnewayRecommendation = (): TagRecommendationsTrafficSignObjec
   way({ highwayValues: [], uniqueTags: [{ key: 'oneway', value: 'yes' }] }),
 ]
 
-/** No parking / no stopping on way. */
+/**
+ * No parking / no stopping on way. The sign stands on the side it applies to, which is the right one
+ * for a way in driving direction in countries with right-hand traffic.
+ */
 export const sharedParkingRestrictionRecommendation = (
   kind: 'no_parking' | 'no_stopping',
 ): TagRecommendationsTrafficSignObject[] => [
   way({
     highwayValues: [],
-    uniqueTags: [{ key: kind, value: 'yes' }],
+    uniqueTags: [{ key: 'parking:right:restriction', value: kind }],
   }),
 ]

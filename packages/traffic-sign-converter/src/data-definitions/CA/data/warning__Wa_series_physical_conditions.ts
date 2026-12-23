@@ -9,7 +9,11 @@ export const _warning__Wa_series_physical_conditions: SignType[] = [
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
-      { geometries: ['way'], highwayValues: [], uniqueTags: [{ key: 'hazard', value: 'turn' }] },
+      {
+        geometries: ['way'],
+        highwayValues: [],
+        uniqueTags: [{ key: 'hazard', value: 'turn' }],
+      },
     ],
     comments: [],
     catalogue: {
@@ -48,7 +52,11 @@ export const _warning__Wa_series_physical_conditions: SignType[] = [
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
-      { geometries: ['way'], highwayValues: [], uniqueTags: [{ key: 'hazard', value: 'curve' }] },
+      {
+        geometries: ['way'],
+        highwayValues: [],
+        uniqueTags: [{ key: 'hazard', value: 'curve' }],
+      },
     ],
     comments: [],
     catalogue: {
@@ -68,7 +76,11 @@ export const _warning__Wa_series_physical_conditions: SignType[] = [
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
-      { geometries: ['way'], highwayValues: [], uniqueTags: [{ key: 'hazard', value: 'turns' }] },
+      {
+        geometries: ['way'],
+        highwayValues: [],
+        uniqueTags: [{ key: 'hazard', value: 'turns' }],
+      },
     ],
     comments: [],
     catalogue: {
@@ -440,12 +452,22 @@ export const _warning__Wa_series_physical_conditions: SignType[] = [
   {
     osmValuePart: 'Wa-21',
     signId: 'Wa-21',
+    signValue: 18,
     name: 'Wa-21',
     descriptiveName: 'Hill',
     description: null,
     kind: 'traffic_sign',
+    valuePrompt: {
+      prompt: 'Slope in percent',
+      defaultValue: '18',
+      format: 'integer',
+    },
     tagRecommendationsByGeometry: [
-      { geometries: ['way'], highwayValues: [], uniqueTags: [{ key: 'incline', value: '$' }] },
+      {
+        geometries: ['way'],
+        highwayValues: [],
+        uniqueTags: [{ key: 'incline', valueTemplate: '-$%' }],
+      },
     ],
     comments: [],
     catalogue: {
@@ -574,12 +596,22 @@ export const _warning__Wa_series_physical_conditions: SignType[] = [
   {
     osmValuePart: 'Wa-26',
     signId: 'Wa-26',
+    signValue: 3.9,
     name: 'Wa-26',
     descriptiveName: 'Low clearance',
     description: null,
     kind: 'traffic_sign',
+    valuePrompt: {
+      prompt: 'Height in meters without unit',
+      defaultValue: '3.9',
+      format: 'float',
+    },
     tagRecommendationsByGeometry: [
-      { geometries: ['way'], highwayValues: [], uniqueTags: [{ key: 'maxheight', value: '$' }] },
+      {
+        geometries: ['way'],
+        highwayValues: [],
+        conditionalTags: [{ key: 'maxheight', value: '3.9' }],
+      },
     ],
     comments: [],
     catalogue: {
@@ -594,12 +626,22 @@ export const _warning__Wa_series_physical_conditions: SignType[] = [
   {
     osmValuePart: 'Wa-27',
     signId: 'Wa-27',
+    signValue: 3.9,
     name: 'Wa-27',
     descriptiveName: 'Low clearance',
     description: null,
     kind: 'traffic_sign',
+    valuePrompt: {
+      prompt: 'Height in meters without unit',
+      defaultValue: '3.9',
+      format: 'float',
+    },
     tagRecommendationsByGeometry: [
-      { geometries: ['way'], highwayValues: [], uniqueTags: [{ key: 'maxheight', value: '$' }] },
+      {
+        geometries: ['way'],
+        highwayValues: [],
+        conditionalTags: [{ key: 'maxheight', value: '3.9' }],
+      },
     ],
     comments: [],
     catalogue: {
@@ -751,12 +793,7 @@ export const _warning__Wa_series_physical_conditions: SignType[] = [
     catalogue: {
       signCategory: 'hazard_sign',
     },
-    image: {
-      kind: 'remote',
-      sourceUrl:
-        'https://wiki.openstreetmap.org/wiki/Pt:Placas_de_sinaliza%C3%A7%C3%A3o_no_Brasil#Wa-38',
-      licence: 'Public Domain',
-    },
+    image: 'missing',
   },
   {
     osmValuePart: 'Wa-39',

@@ -9,9 +9,7 @@ export const _indication_eb: SignType[] = [
       'Entrée d\'agglomération Le noeud doit être placé sur le way de la route associée Ce panneau indique l\'entrée dans une zone (polygone) particulière nommée "agglomération". Cette zone permet de différenc',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [
-      { geometries: ['way'], uniqueTags: [{ key: 'name', value: 'Le nom du lieu' }] },
-    ],
+    tagRecommendationsByGeometry: [{ geometries: ['node'] }],
     catalogue: { signCategory: 'signpost' },
     image: {
       kind: 'remote',
@@ -27,9 +25,7 @@ export const _indication_eb: SignType[] = [
       "Sortie d'agglomération Le noeud doit être placé sur le way de la route associée",
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [
-      { geometries: ['way'], uniqueTags: [{ key: 'name', value: 'Le nom du lieu' }] },
-    ],
+    tagRecommendationsByGeometry: [{ geometries: ['node'] }],
     catalogue: { signCategory: 'signpost' },
     image: {
       kind: 'remote',

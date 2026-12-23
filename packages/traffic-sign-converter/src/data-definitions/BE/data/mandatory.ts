@@ -83,15 +83,18 @@ export const _mandatory: SignType[] = [
     tagRecommendationsByGeometry: [
       {
         geometries: ['way'],
-        accessTags: [{ key: 'moped', value: 'yes' }],
-        uniqueTags: [
-          { key: 'cycleway', value: 'track' },
-          { key: 'cycleway', value: 'lane' },
-          { key: 'highway', value: 'cycleway' },
-          { key: 'foot', value: 'yes/no' },
+        highwayValues: ['cycleway'],
+        accessTags: [
           { key: 'bicycle', value: 'designated' },
           { key: 'mofa', value: 'designated' },
+          { key: 'moped', value: 'yes' },
           { key: 'speed_pedelec', value: 'yes' },
+          { key: 'foot', value: 'no' },
+        ],
+        optionalTags: [
+          { key: 'foot', value: 'yes' },
+          { key: 'cycleway', value: 'track' },
+          { key: 'cycleway', value: 'lane' },
           { key: 'bicycle', value: 'use_sidepath' },
           { key: 'mofa', value: 'use_sidepath' },
           { key: 'moped', value: 'use_sidepath' },

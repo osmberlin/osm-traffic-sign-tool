@@ -103,9 +103,7 @@ export const _indication_c: SignType[] = [
     descriptiveName: 'Arrêt de bus.',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [
-      { geometries: ['way'], uniqueTags: [{ key: 'highway', value: 'bus_stop' }] },
-    ],
+    tagRecommendationsByGeometry: [{ geometries: ['node'], highwayValues: ['bus_stop'] }],
     catalogue: { signCategory: 'signpost' },
     image: {
       kind: 'remote',
@@ -121,7 +119,10 @@ export const _indication_c: SignType[] = [
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
-      { geometries: ['way'], uniqueTags: [{ key: 'highway', value: 'emergency_bay' }] },
+      {
+        geometries: ['node'],
+        highwayValues: ['emergency_bay'],
+      },
     ],
     catalogue: { signCategory: 'signpost' },
     image: {
@@ -186,9 +187,7 @@ export const _indication_c: SignType[] = [
     descriptiveName: 'Voir aussi le panneau A13b',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [
-      { geometries: ['node'], uniqueTags: [{ key: 'highway', value: 'crossing' }] },
-    ],
+    tagRecommendationsByGeometry: [{ geometries: ['node'], highwayValues: ['crossing'] }],
     catalogue: { signCategory: 'signpost' },
     image: {
       kind: 'remote',
@@ -222,10 +221,8 @@ export const _indication_c: SignType[] = [
     tagRecommendationsByGeometry: [
       {
         geometries: ['way'],
-        uniqueTags: [
-          { key: 'traffic_calming', value: 'yes' },
-          { key: 'traffic_calming', value: 'hump' },
-        ],
+        uniqueTags: [{ key: 'traffic_calming', value: 'yes' }],
+        optionalTags: [{ key: 'traffic_calming', value: 'hump' }],
       },
     ],
     catalogue: { signCategory: 'signpost' },
@@ -246,11 +243,12 @@ export const _indication_c: SignType[] = [
     tagRecommendationsByGeometry: [
       {
         geometries: ['way'],
-        uniqueTags: [
-          { key: 'turn:lanes', value: 'merge_to_right&#124;through' },
-          { key: 'turn:lanes', value: 'merge_to_right&#124;through&#124;through' },
-          { key: 'turn:lanes', value: 'merge_to_right&#124;through&#124;through&#124;through' },
+        optionalTags: [
+          { key: 'turn:lanes', value: 'merge_to_right|through' },
+          { key: 'turn:lanes', value: 'merge_to_right|through|through' },
+          { key: 'turn:lanes', value: 'merge_to_right|through|through|through' },
         ],
+        comments: [{ lang: 'fr', comment: 'Choisir turn:lanes selon le nombre de voies.' }],
       },
     ],
     catalogue: { signCategory: 'signpost' },
@@ -287,13 +285,7 @@ export const _indication_c: SignType[] = [
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
-      {
-        geometries: ['way'],
-        uniqueTags: [
-          { key: 'highway', value: 'services' },
-          { key: 'highway', value: 'rest_area' },
-        ],
-      },
+      { geometries: ['node', 'area'], highwayValues: ['services', 'rest_area'] },
     ],
     catalogue: { signCategory: 'signpost' },
     image: 'missing',
@@ -327,8 +319,8 @@ export const _indication_c: SignType[] = [
     tagRecommendationsByGeometry: [
       {
         geometries: ['way'],
+        highwayValues: ['pedestrian'],
         accessTags: [{ key: 'bicycle', value: 'yes' }],
-        uniqueTags: [{ key: 'highway', value: 'pedestrian' }],
       },
     ],
     catalogue: { signCategory: 'signpost' },
@@ -361,9 +353,7 @@ export const _indication_c: SignType[] = [
     name: 'C113',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [
-      { geometries: ['way'], uniqueTags: [{ key: 'highway', value: 'cycleway' }] },
-    ],
+    tagRecommendationsByGeometry: [{ geometries: ['way'], highwayValues: ['cycleway'] }],
     catalogue: { signCategory: 'signpost' },
     image: {
       kind: 'remote',
@@ -381,9 +371,10 @@ export const _indication_c: SignType[] = [
     tagRecommendationsByGeometry: [
       {
         geometries: ['way'],
-        uniqueTags: [
-          { key: 'highway', value: 'path' },
-          { key: 'surface', value: 'paved/unpaved/etc' },
+        highwayValues: ['path'],
+        optionalTags: [
+          { key: 'surface', value: 'paved' },
+          { key: 'surface', value: 'unpaved' },
         ],
       },
     ],
@@ -431,13 +422,11 @@ export const _indication_c: SignType[] = [
     name: 'C26b',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [
-      { geometries: ['way'], uniqueTags: [{ key: 'highway', value: 'escape' }] },
-    ],
+    tagRecommendationsByGeometry: [{ geometries: ['way'], highwayValues: ['escape'] }],
     catalogue: { signCategory: 'signpost' },
     image: {
       kind: 'remote',
-      sourceUrl: 'https://wiki.openstreetmap.org/wiki/File:C26a.svg',
+      sourceUrl: 'https://wiki.openstreetmap.org/wiki/File:C26b.svg',
       licence: 'Public Domain',
     },
   },

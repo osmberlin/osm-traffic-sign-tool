@@ -14,10 +14,11 @@ export const _level_crossing_g: SignType[] = [
         geometries: ['node'],
         uniqueTags: [
           { key: 'railway', value: 'level_crossing' },
-          { key: 'railway', value: 'crossing' },
           { key: 'crossing:barrier', value: 'no' },
           { key: 'crossing:saltire', value: 'yes' },
         ],
+        optionalTags: [{ key: 'railway', value: 'crossing' }],
+        comments: [{ lang: 'fr', comment: 'railway=crossing pour un chemin uniquement piéton.' }],
       },
     ],
     catalogue: { signCategory: 'traffic_sign' },
