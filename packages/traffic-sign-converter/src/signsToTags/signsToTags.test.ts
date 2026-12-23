@@ -248,30 +248,130 @@ describe('signsToTags()', () => {
         'Massenangabe 7,5 t',
       ])
       const result = signsToTags(signs, 'DE', 'way')
-      expect(result).toMatchObject(
-        new Map([
-          ['hgv', 'no'],
-          ['hgv:conditional', 'no @ (maxweightrating>7.5)'],
-          ['traffic_sign', 'DE:253,1053-33'],
-        ]),
-      )
+      expect(Object.fromEntries(result)).toEqual({
+        'hgv:conditional': 'no @ (maxweightrating>7.5)',
+        traffic_sign: 'DE:253,1053-33',
+      })
     })
-    // UNSUPPORTED FOR NOW
-    // See https://github.com/osmberlin/osm-traffic-sign-tool/issues/67#issuecomment-2676036906
-    test.skip('handle the combination of condition_modifier and exception_modifier (Verbot für Lieferverkehr ab 7,5 t)', () => {
+    test('handle the combination of condition_modifier and exception_modifier (Verbot für Lieferverkehr ab 7,5 t)', () => {
       const signs = signsStateByDescriptiveName('DE', data, [
         'Verbot für Kraftfahrzeuge mit einem zulässigen Gesamtgewicht über 3,5 t…',
         'Massenangabe 7,5 t',
         'Lieferverkehr frei',
       ])
       const result = signsToTags(signs, 'DE', 'way')
-      expect(result).toMatchObject(
-        new Map([
-          ['hgv:conditional', 'delivery @ (maxweightrating>7.5)'],
-          ['traffic_sign', 'DE:253,1026-35,1053-33'],
-        ]),
-      )
+      expect(Object.fromEntries(result)).toEqual({
+        'hgv:conditional': 'delivery @ (maxweightrating>7.5)',
+        traffic_sign: 'DE:253,1053-33,1026-35',
+      })
     })
+  })
+})
+
+describe('signsToTags() with several supplementary signs', () => {
+  test.each([
+    // The ban only applies under the condition (#87)
+    [
+      'DE:260,1040-31[08-11,16-18]',
+      { 'motor_vehicle:conditional': 'no @ (08:00-11:00,16:00-18:00)' },
+    ],
+    // Several conditions all have to apply
+    [
+      'DE:253,1053-33,1040-30[22-6]',
+      { 'hgv:conditional': 'no @ (maxweightrating>7.5 AND 22:00-06:00)' },
+    ],
+    [
+      'DE:253,1042-30,1053-33',
+      { 'hgv:conditional': 'no @ (maxweightrating>7.5 AND (Mo-Sa;PH off))' },
+    ],
+    ['DE:274-30,1010-51,1040-30[22-6]', { 'maxspeed:conditional': '30 @ (hgv AND 22:00-06:00)' }],
+    // Vehicle classes are alternatives
+    ['DE:274-30,1010-57,1010-51', { 'maxspeed:conditional': '30 @ (bus); 30 @ (hgv)' }],
+    // An exception of a ban at night
+    [
+      'DE:250,1040-30[19-5],1020-12',
+      { 'vehicle:conditional': 'destination @ (19:00-05:00)', bicycle: 'yes' },
+    ],
+    [
+      'DE:250,1040-30[4-19],1024-14',
+      { 'vehicle:conditional': 'no @ (04:00-19:00)', bus: 'yes', tourist_bus: 'yes' },
+    ],
+    [
+      'DE:260,1020-30,1040-30[20-6]',
+      { 'motor_vehicle:conditional': 'destination @ (20:00-06:00)' },
+    ],
+    // Deliveries are allowed at this time, the ban applies all day
+    [
+      'DE:260,1026-35,1040-30[6-10]',
+      { motor_vehicle: 'no', 'motor_vehicle:conditional': 'delivery @ (06:00-10:00)' },
+    ],
+    [
+      'DE:260,1020-30,1026-35,1040-30[7-11]',
+      {
+        motor_vehicle: 'destination',
+        'motor_vehicle:conditional': 'destination;delivery @ (07:00-11:00)',
+      },
+    ],
+    [
+      'DE:242.1,1026-35,1040-30[7-11]',
+      { foot: 'designated', 'access:conditional': 'delivery @ (07:00-11:00)' },
+    ],
+    // Two times are alternatives, days limit each of them
+    [
+      'DE:260,1040-30[6-9],1040-30[16-18]',
+      { 'motor_vehicle:conditional': 'no @ (06:00-09:00); no @ (16:00-18:00)' },
+    ],
+    [
+      'DE:260,1026-35,1042-38,1040-30[7-11]',
+      {
+        motor_vehicle: 'no',
+        'motor_vehicle:conditional': 'delivery @ ((Mo-Fr;PH off) AND 07:00-11:00)',
+      },
+    ],
+    [
+      'DE:242.1,1026-35,1022-10,1040-30[7-11]',
+      {
+        foot: 'designated',
+        bicycle: 'yes',
+        'access:conditional': 'delivery @ (07:00-11:00)',
+      },
+    ],
+    [
+      'DE:260,1026-35,1022-10,1040-30[7-11]',
+      {
+        motor_vehicle: 'no',
+        bicycle: 'yes',
+        'motor_vehicle:conditional': 'delivery @ (07:00-11:00)',
+      },
+    ],
+    [
+      'DE:260,1042-38,1042-51,1040-30[7-11]',
+      {
+        'motor_vehicle:conditional':
+          'no @ ((Mo-Fr;PH off) AND 07:00-11:00); no @ (Sa,Su AND 07:00-11:00)',
+      },
+    ],
+    ['DE:274-80,1053-35,1010-51', { 'maxspeed:conditional': '80 @ (hgv AND wet)' }],
+    // An empty time is no condition
+    ['DE:260,1040-30[ ]', { motor_vehicle: 'no' }],
+    ['DE:274-30,1020-30,1010-51', { 'maxspeed:conditional': '30 @ (hgv); none @ (destination)' }],
+    // Limits keep their value, exceptions follow
+    [
+      'DE:262[7.5],1020-30,1026-36',
+      {
+        maxweight: '7.5',
+        'source:maxweight': 'sign',
+        'maxweight:conditional': 'none @ (destination); none @ (agricultural)',
+      },
+    ],
+    [
+      'DE:274-30,1040-30[22-6],1020-30',
+      { 'maxspeed:conditional': '30 @ (22:00-06:00); none @ (destination)' },
+    ],
+  ])('%s', (value, expected) => {
+    const result = Object.fromEntries(signsToTags(trafficSignTagToSigns(value, 'DE'), 'DE', 'way'))
+    const { traffic_sign: _, highway: __, 'source:maxspeed': ___, ...rest } = result
+    expect(rest).toEqual(expected)
   })
 })
 

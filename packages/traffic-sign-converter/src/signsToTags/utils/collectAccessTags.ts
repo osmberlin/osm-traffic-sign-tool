@@ -1,6 +1,11 @@
 import type { GeometryType } from '../../data-definitions/geometryTypes.js'
 import type { SignStateType } from '../../data-definitions/TrafficSignDataTypes.js'
 import { getRecommendations } from './getRecommendations.js'
+import {
+  collectModifierConditions,
+  joinConditions,
+  timeAlternatives,
+} from './modifierConditions.js'
 import { uniqueArray } from './uniqueArray.js'
 
 /** A way for pedestrians, cyclists or riders, closed for everybody else without a ban of its own. */
@@ -14,89 +19,91 @@ const isDesignatedPath = (sign: SignStateType, geometry: GeometryType) => {
   )
 }
 
-export const collectAccessTags = (signs: SignStateType[], geometry: GeometryType) => {
-  const mergedAccessTags: Map<string, { key: string; value: string }> = new Map()
+/** `no` plus the exception `destination` is `destination`, a further `delivery` is `destination;delivery` */
+const addException = (value: string, exception: string) => {
+  if (value === 'no') return exception
+  return uniqueArray([...value.split(';'), ...exception.split(';')]).join(';')
+}
+
+/** Access tags of a sign group, split into those that always apply and those with a condition. */
+export const resolveAccessTags = (signs: SignStateType[], geometry: GeometryType) => {
+  const accessTags = new Map<string, string>()
+  const conditionalTags: { key: string; values: string[] }[] = []
+  const { mainConditions, exceptions } = collectModifierConditions(signs, geometry)
+
+  const mainSigns = signs.filter((sign) => sign.kind === 'traffic_sign')
+  const mainRecs = mainSigns.flatMap((sign) => {
+    return sign.recognized && sign.kind === 'traffic_sign'
+      ? [getRecommendations(sign, geometry)]
+      : []
+  })
+  const mainSignHasConditionalTags = mainRecs.some((recs) => recs?.conditionalTags !== undefined)
+
   // Keys of the main sign that no modifier sign has replaced. Only those are open for a `modifierValue`:
   // in `260,1026-32,1020-30` "Anlieger frei" is an exception of the ban, not of `bus=yes`.
   const mainSignKeys = new Set<string>()
-
-  // Handle `traffic_sign`
-  for (const sign of signs) {
-    if (!sign.recognized) continue
-    if (sign.kind !== 'traffic_sign') continue
-
-    const recs = getRecommendations(sign, geometry)
-    if (recs?.accessTags) {
-      for (const tag of recs.accessTags) {
-        mainSignKeys.add(tag.key)
-        mergedAccessTags.set(tag.key, { key: tag.key, value: tag.value })
-      }
-    }
+  for (const { key, value } of mainRecs.flatMap((recs) => recs?.accessTags ?? [])) {
+    mainSignKeys.add(key)
+    accessTags.set(key, value)
   }
+  const mainSignHasAccessTags = mainSignKeys.size > 0
 
   // "Anlieger frei" next to a way for pedestrians, cyclists or riders opens this way for others, so it becomes
   // `access=destination`. Next to a sign that bans nobody (`331.1,1026-36`) or that we do not know
   // (`256,1020-30`) it says nothing about general access.
-  const canOpenGeneralAccess = signs
-    .filter((sign) => sign.kind === 'traffic_sign')
-    .every((sign) => isDesignatedPath(sign, geometry))
+  const canOpenGeneralAccess =
+    !mainSignHasConditionalTags && mainSigns.every((sign) => isDesignatedPath(sign, geometry))
 
-  // Handle modifier signs `exception_modifier`
-  // Ignore `condition_modifier`, they are handled by `collectConditionalTags.ts`
   for (const sign of signs) {
-    if (!sign.recognized) continue
-    if (sign.kind === 'traffic_sign') continue
-    if (sign.kind === 'condition_modifier') continue
+    if (!sign.recognized || sign.kind !== 'exception_modifier') continue
 
-    const tags = getRecommendations(sign, geometry)
-    if (!tags) continue
-
-    const groupHasSignWithAccessTagProp = signs.some((otherSign) => {
-      if (!otherSign.recognized) return false
-      if (otherSign.kind !== 'traffic_sign') return false
-      const recs = getRecommendations(otherSign, geometry)
-      return recs?.accessTags !== undefined
-    })
-
-    if (groupHasSignWithAccessTagProp && !!tags.modifierValue) {
-      for (const [_, tag] of mergedAccessTags) {
-        if (!mainSignKeys.has(tag.key)) continue
-        if (tag.value === 'no') {
-          mergedAccessTags.set(tag.key, { key: tag.key, value: tags.modifierValue })
-        } else {
-          mergedAccessTags.set(tag.key, {
-            key: tag.key,
-            value: uniqueArray([...tag.value.split(';'), ...tags.modifierValue.split(';')]).join(
-              ';',
-            ),
-          })
-        }
+    const exception = exceptions.find((exception) => exception.sign === sign)
+    if (exception && !exception.times.length) {
+      for (const key of mainSignKeys) {
+        accessTags.set(key, addException(accessTags.get(key) ?? 'no', exception.value))
       }
     }
 
-    if (tags.accessTags) {
-      for (const tag of tags.accessTags) {
-        mainSignKeys.delete(tag.key)
-        mergedAccessTags.set(tag.key, { key: tag.key, value: tag.value })
-      }
+    for (const { key, value } of getRecommendations(sign, geometry)?.accessTags ?? []) {
+      mainSignKeys.delete(key)
+      accessTags.set(key, value)
     }
 
-    const hasConditionalTagProp = signs.some((otherSign) => {
-      if (!otherSign.recognized) return false
-      if (otherSign.kind !== 'traffic_sign') return false
-      const recs = getRecommendations(otherSign, geometry)
-      return recs?.conditionalTags !== undefined
-    })
-
-    if (
-      !hasConditionalTagProp &&
-      canOpenGeneralAccess &&
-      mergedAccessTags.size === 0 &&
-      tags.modifierValue
-    ) {
-      mergedAccessTags.set('access', { key: 'access', value: tags.modifierValue })
+    if (exception && !exception.times.length && canOpenGeneralAccess && accessTags.size === 0) {
+      accessTags.set('access', exception.value)
     }
   }
 
-  return Array.from(mergedAccessTags.values())
+  // The conditional tag replaces the plain one at this time, so it repeats the exceptions that always apply
+  const timedExceptions = (key: string) => {
+    return exceptions.flatMap(({ value, times }) => {
+      const allValues = addException(accessTags.get(key) ?? 'no', value)
+      return timeAlternatives(times).map((time) => `${allValues} @ ${joinConditions(time)}`)
+    })
+  }
+
+  // The ban only applies under a condition, so the plain tag would be wrong
+  const isConditionalBan = mainConditions.length > 0 && !mainSignHasConditionalTags
+  for (const key of mainSignKeys) {
+    const values = timedExceptions(key)
+    if (isConditionalBan) {
+      values.unshift(...mainConditions.map((condition) => `${accessTags.get(key)} @ ${condition}`))
+      accessTags.delete(key)
+    }
+    if (values.length) conditionalTags.push({ key, values })
+  }
+
+  if (!mainSignHasAccessTags && canOpenGeneralAccess) {
+    const values = timedExceptions('access')
+    if (values.length) conditionalTags.push({ key: 'access', values })
+  }
+
+  return {
+    accessTags: Array.from(accessTags, ([key, value]) => ({ key, value })),
+    conditionalTags,
+  }
+}
+
+export const collectAccessTags = (signs: SignStateType[], geometry: GeometryType) => {
+  return resolveAccessTags(signs, geometry).accessTags
 }
