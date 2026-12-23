@@ -47,7 +47,7 @@ describe('collectAccessTags()', () => {
     test('(Fiktive Kombination) Verbot für Krafträder, Kleinkrafträder und Mofas + Alles wieder "yes"', () => {
       const signs = signsStateByDescriptiveName('DE', data, [
         'Verbot für Krafträder, auch mit Beiwagen, Kleinkrafträder und Mofas',
-        'Krafträder auch mit Beiwagen, Krafträder und Mofas frei',
+        'Krafträder auch mit Beiwagen, Kleinkrafträder und Mofas frei',
       ])
       expect(collectAccessTags(signs, 'way')).toMatchObject([
         { key: 'motorcycle', value: 'yes' },

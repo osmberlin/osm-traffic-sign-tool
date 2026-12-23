@@ -172,7 +172,7 @@ describe('signsToTags()', () => {
     test('Sign group with conditional sign with prompt', () => {
       const signs = signsStateByDescriptiveName('DE', data, [
         'Überholverbot für Kraftfahrzeuge aller Art',
-        'Zeitliche Beschräkung',
+        'Zeitliche Beschränkung',
       ])
       const result = signsToTags(signs, 'DE', 'way')
       expect(result.get('overtaking')).toBeUndefined()
@@ -182,7 +182,7 @@ describe('signsToTags()', () => {
     test('uses dual format for traffic_sign and conditional values', () => {
       const signs = signsStateByDescriptiveName('DE', data, [
         'Zulässige Höchstgeschwindigkeit',
-        'Zeitliche Beschräkung',
+        'Zeitliche Beschränkung',
       ])
       const speedSign = signs.find((sign) => sign.recognized && sign.kind === 'traffic_sign')!
       speedSign.signValue = 80
@@ -199,7 +199,7 @@ describe('signsToTags()', () => {
     test('normalizes midnight ranges in conditional output', () => {
       const signs = signsStateByDescriptiveName('DE', data, [
         'Zulässige Höchstgeschwindigkeit',
-        'Zeitliche Beschräkung',
+        'Zeitliche Beschränkung',
       ])
       const speedSign = signs.find((sign) => sign.recognized && sign.kind === 'traffic_sign')!
       speedSign.signValue = 80
@@ -216,7 +216,7 @@ describe('signsToTags()', () => {
     test('normalizes opening_hours-like modifier values for both outputs', () => {
       const signs = signsStateByDescriptiveName('DE', data, [
         'Überholverbot für Kraftfahrzeuge aller Art',
-        'Zeitliche Beschräkung: werktags, von-bis',
+        'Zeitliche Beschränkung: werktags, von-bis',
       ])
       const timeSign = signs.find((sign) => sign.recognized && sign.signId === '1042-31')!
       timeSign.signValue = 'Mo-Sa 1:00-12:30'

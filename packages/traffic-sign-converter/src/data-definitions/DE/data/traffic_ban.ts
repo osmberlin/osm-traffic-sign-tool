@@ -77,7 +77,7 @@ export const _traffic_ban: SignType[] = [
     name: 'Zeichen 253',
     descriptiveName: 'Verbot für Kraftfahrzeuge mit einem zulässigen Gesamtgewicht über 3,5 t…',
     description:
-      'Verbot für Kraftfahrzeuge mit einem zulässigen Gesamtgewicht über 3,5 t, einschließlich ihrer Anhäger, und Zugmaschinen, ausgenommen Personenkraftwagen und Kraftomnibusse',
+      'Verbot für Kraftfahrzeuge mit einem zulässigen Gesamtgewicht über 3,5 t, einschließlich ihrer Anhänger, und Zugmaschinen, ausgenommen Personenkraftwagen und Kraftomnibusse',
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
       { geometries: ['way'], highwayValues: [], accessTags: [{ key: 'hgv', value: 'no' }] },
@@ -147,6 +147,7 @@ export const _traffic_ban: SignType[] = [
   {
     osmValuePart: '257-50',
     signId: '257-50',
+    redirects: [{ from: '256', to: '257-50' }],
     name: 'Zeichen 257-50',
     descriptiveName: 'Verbot für Mofas',
     description: null,
@@ -168,6 +169,7 @@ export const _traffic_ban: SignType[] = [
   {
     osmValuePart: '257-51',
     signId: '257-51',
+    redirects: [{ from: '258', to: '257-51' }],
     name: 'Zeichen 257-51',
     descriptiveName: 'Verbot für Reiter',
     description: null,
@@ -417,12 +419,12 @@ export const _traffic_ban: SignType[] = [
     signId: '266',
     redirectDashValues: true,
     name: 'Zeichen 266',
-    descriptiveName: 'Verbot für Fahrzeuge und Züge über angegebene Läge einschließlich Ladung',
+    descriptiveName: 'Verbot für Fahrzeuge und Züge über angegebene Länge einschließlich Ladung',
     description: null,
     kind: 'traffic_sign',
     signValue: 10,
     valuePrompt: {
-      prompt: 'Läge in Metern ohne Einheit',
+      prompt: 'Länge in Metern ohne Einheit',
       defaultValue: '10',
       format: 'float',
     },

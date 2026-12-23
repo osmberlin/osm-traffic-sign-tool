@@ -342,8 +342,9 @@ export const _conditions__only_for_thing: SignType[] = [
     osmValuePart: '1048-11',
     signId: '1048-11',
     name: 'Zusatzzeichen 1048-11',
-    descriptiveName: 'Anhänger',
-    description: 'Zusatzzeichen zur Anwendung eines Hauptzeichens speziell auf Anhänger',
+    descriptiveName: 'Personenkraftwagen mit Anhänger',
+    description:
+      'Zusatzzeichen zur Anwendung eines Hauptzeichens speziell auf Personenkraftwagen mit Anhänger',
     kind: 'condition_modifier',
     tagRecommendationsByGeometry: [
       { geometries: ['way'], modifierValue: 'trailer', uniqueTags: [] },

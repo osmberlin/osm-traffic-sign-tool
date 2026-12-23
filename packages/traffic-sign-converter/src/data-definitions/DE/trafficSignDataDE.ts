@@ -90,7 +90,14 @@ export const trafficSignDataDE: SignType[] = [
     descriptiveName: 'Vorfahrt gewähren',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [{ geometries: ['node'] }],
+    tagRecommendationsByGeometry: [{ geometries: ['node'], highwayValues: ['give_way'] }],
+    comments: [
+      {
+        lang: 'de',
+        comment:
+          'Falls das Schild nur bei inaktiver Ampel zu beachten ist, sollte es am selben Knoten wie die Ampel eingetragen werden, als [Tag:traffic_sign=give_way] oder [Tag:traffic_sign=DE:205].',
+      },
+    ],
     compatibility: { canReceiveModifiers: false },
     catalogue: {
       signCategory: 'traffic_sign',
@@ -110,9 +117,7 @@ export const trafficSignDataDE: SignType[] = [
     descriptiveName: 'Laternenring – Schild',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [
-      { geometries: ['node'], uniqueTags: [{ key: 'highway', value: 'street_lamp' }] },
-    ],
+    tagRecommendationsByGeometry: [{ geometries: ['node'], highwayValues: ['street_lamp'] }],
     comments: [
       {
         comment:
@@ -142,9 +147,7 @@ export const trafficSignDataDE: SignType[] = [
     descriptiveName: 'Halt! Vorfahrt gewähren',
     description: null,
     kind: 'traffic_sign',
-    tagRecommendationsByGeometry: [
-      { geometries: ['node'], uniqueTags: [{ key: 'highway', value: 'stop' }] },
-    ],
+    tagRecommendationsByGeometry: [{ geometries: ['node'], highwayValues: ['stop'] }],
     compatibility: { canReceiveModifiers: false },
     comments: [{ comment: 'Wird als Punkt auf der Straße erfasst.' }],
     catalogue: {
@@ -310,7 +313,7 @@ export const trafficSignDataDE: SignType[] = [
     comments: [
       {
         comment:
-          'Aus [der Wiki-Seite](https://wiki.openstreetmap.org/wiki/DE:Tag:traffic_sign=DE:224) geht nicth hervor, an welchem `public_transport=*` Object das `traffic_sign` hinterlegt werden sollte.',
+          'Aus [der Wiki-Seite](https://wiki.openstreetmap.org/wiki/DE:Tag:traffic_sign=DE:224) geht nicht hervor, an welchem `public_transport=*` Object das `traffic_sign` hinterlegt werden sollte.',
       },
     ],
     compatibility: { canReceiveModifiers: false },
@@ -680,11 +683,11 @@ export const trafficSignDataDE: SignType[] = [
       { geometries: ['way'], uniqueTags: [{ key: 'junction', value: 'roundabout' }] },
     ],
     comments: [
-      { comment: '`oneway=true` im Kreisverkehr wird automatisch angenommen.' },
+      { comment: '`oneway=yes` im Kreisverkehr wird automatisch angenommen.' },
       {
         tagReference: 'highway=mini_roundabout',
         comment:
-          'Alternativ wird `highway=mini_roundabout` wird als Punkt auf der `highway` Linie erfasst für Kreisverkehre ohne bauliche Begrenzung in der Mitte. Diese haben in Deutschland aber selten eine Beschilderung. ',
+          'Alternativ wird `highway=mini_roundabout` als Punkt auf der `highway` Linie erfasst für Kreisverkehre ohne bauliche Begrenzung in der Mitte. Diese haben in Deutschland aber selten eine Beschilderung. ',
       },
     ],
     compatibility: { canReceiveModifiers: false },

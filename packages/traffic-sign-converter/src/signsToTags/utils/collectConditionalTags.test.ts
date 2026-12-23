@@ -22,7 +22,7 @@ describe('collectConditionalTags()', () => {
   test('Sign group with conditional sign with prompt', () => {
     const signs = signsStateByDescriptiveName('DE', data, [
       'Überholverbot für Kraftfahrzeuge aller Art',
-      'Zeitliche Beschräkung',
+      'Zeitliche Beschränkung',
     ])
     expect(collectConditionalTags(signs, 'way')).toMatchObject([
       {
@@ -35,7 +35,7 @@ describe('collectConditionalTags()', () => {
   test('Normalizes time restriction prompt in conditional output', () => {
     const signs = signsStateByDescriptiveName('DE', data, [
       'Überholverbot für Kraftfahrzeuge aller Art',
-      'Zeitliche Beschräkung',
+      'Zeitliche Beschränkung',
     ])
     const timeSign = signs.find((sign) => sign.recognized && sign.signId === '1040-30')!
     timeSign.signValue = '16-18'
@@ -52,7 +52,7 @@ describe('collectConditionalTags()', () => {
   test('Normalizes minute precision and leading zeroes for conditional output', () => {
     const signs = signsStateByDescriptiveName('DE', data, [
       'Tempo 30-Zone',
-      'Zeitliche Beschräkung',
+      'Zeitliche Beschränkung',
     ])
     const timeSign = signs.find((sign) => sign.recognized && sign.signId === '1040-30')!
     timeSign.signValue = '6:30-18:15'
@@ -69,7 +69,7 @@ describe('collectConditionalTags()', () => {
   test('Normalizes opening_hours prompt values for conditional output', () => {
     const signs = signsStateByDescriptiveName('DE', data, [
       'Überholverbot für Kraftfahrzeuge aller Art',
-      'Zeitliche Beschräkung: werktags, von-bis',
+      'Zeitliche Beschränkung: werktags, von-bis',
     ])
     const timeSign = signs.find((sign) => sign.recognized && sign.signId === '1042-31')!
     timeSign.signValue = 'Mo-Sa 1:00-12:30'
@@ -86,7 +86,7 @@ describe('collectConditionalTags()', () => {
   test('Sign group with conditional sign with static value', () => {
     const signs = signsStateByDescriptiveName('DE', data, [
       'Überholverbot für Kraftfahrzeuge aller Art',
-      'Zeitliche Beschräkung: werktags',
+      'Zeitliche Beschränkung: werktags',
     ])
     expect(collectConditionalTags(signs, 'way')).toMatchObject([
       {
@@ -138,7 +138,7 @@ describe('collectConditionalTags()', () => {
   test('Handle valueTemplate (with modifier sign)', () => {
     const signs = signsStateByDescriptiveName('DE', data, [
       'Tempo 30-Zone',
-      'Zeitliche Beschräkung',
+      'Zeitliche Beschränkung',
     ])
     expect(collectConditionalTags(signs, 'way')).toMatchObject([
       {

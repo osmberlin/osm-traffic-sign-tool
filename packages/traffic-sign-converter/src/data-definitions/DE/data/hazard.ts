@@ -266,7 +266,7 @@ export const _hazard: SignType[] = withHazardNodeTagging([
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
       {
-        geometries: ['way'],
+        geometries: ['node'],
         uniqueTags: [
           { key: 'railway', value: 'level_crossing' },
           { key: 'crossing:saltire', value: 'yes' },
@@ -289,12 +289,12 @@ export const _hazard: SignType[] = withHazardNodeTagging([
     osmValuePart: '201-51',
     signId: '201-51',
     name: 'Zeichen 201-51',
-    descriptiveName: 'Andreaskreuz — stehend',
+    descriptiveName: 'Andreaskreuz — stehend mit Blitzpfeil',
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [
       {
-        geometries: ['way'],
+        geometries: ['node'],
         uniqueTags: [
           { key: 'railway', value: 'level_crossing' },
           { key: 'crossing:saltire', value: 'yes' },

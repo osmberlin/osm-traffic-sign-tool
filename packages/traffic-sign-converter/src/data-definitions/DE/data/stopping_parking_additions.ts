@@ -408,7 +408,7 @@ export const _stopping_parking_additions: SignType[] = [
     osmValuePart: '314-50',
     signId: '314-50',
     name: 'Zeichen 314-50',
-    descriptiveName: 'Parkplatz',
+    descriptiveName: 'Parkhaus, Parkgarage',
     description: null,
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [{ geometries: ['way'] }],

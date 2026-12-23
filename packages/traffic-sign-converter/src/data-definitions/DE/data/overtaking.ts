@@ -40,7 +40,7 @@ export const _overtaking: SignType[] = [
       {
         geometries: ['way'],
         highwayValues: [],
-        uniqueTags: [{ key: 'overtaking:hgv', value: 'no' }],
+        conditionalTags: [{ key: 'overtaking:hgv', value: 'no' }],
       },
     ],
     comments: [
@@ -76,12 +76,6 @@ export const _overtaking: SignType[] = [
         important: true,
         lang: 'de',
         comment: 'Es gibt noch kein etabliertes Tagging Schema für dieses Verkehrszeichen.',
-      },
-      {
-        tagReference: null,
-        lang: 'de',
-        comment:
-          'Wenn Überholen in eine Richtung erlaubt: [Tag:overtaking:hgv=forward/backward] entsprechend der Wegrichtung.',
       },
     ],
     catalogue: {

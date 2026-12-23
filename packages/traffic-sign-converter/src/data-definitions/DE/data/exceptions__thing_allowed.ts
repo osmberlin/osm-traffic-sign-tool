@@ -225,7 +225,7 @@ export const _exceptions__thing_allowed: SignType[] = [
     osmValuePart: '1022-12',
     signId: '1022-12',
     name: 'Zusatzzeichen 1022-12',
-    descriptiveName: 'Krafträder auch mit Beiwagen, Krafträder und Mofas frei',
+    descriptiveName: 'Krafträder auch mit Beiwagen, Kleinkrafträder und Mofas frei',
     description: null,
     kind: 'exception_modifier',
     tagRecommendationsByGeometry: [
@@ -284,7 +284,7 @@ export const _exceptions__thing_allowed: SignType[] = [
     name: 'Zusatzzeichen 1024-12',
     descriptiveName: 'Kraftfahrzeuge mit einem zulässigen Gesamtgewicht über 3,5 t… frei',
     description:
-      'Kraftfahrzeuge mit einem zulässigen Gesamtgewicht über 3,5 t, einschließlich ihrer Anhäger und Zugmaschinen, ausgenommen Personenkraftwagen und Kraftomnibusse frei (zulässiges Gewicht, nicht das tatsächliche Gewicht)',
+      'Kraftfahrzeuge mit einem zulässigen Gesamtgewicht über 3,5 t, einschließlich ihrer Anhänger und Zugmaschinen, ausgenommen Personenkraftwagen und Kraftomnibusse frei (zulässiges Gewicht, nicht das tatsächliche Gewicht)',
     kind: 'exception_modifier',
     tagRecommendationsByGeometry: [
       { geometries: ['way'], highwayValues: [], accessTags: [{ key: 'hgv', value: 'yes' }] },

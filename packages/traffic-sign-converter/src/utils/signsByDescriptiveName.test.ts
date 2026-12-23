@@ -28,7 +28,7 @@ describe('signsByDescriptiveName()', () => {
   test('Real case', () => {
     const signs = signsByDescriptiveName(data, [
       'Verbot für Krafträder, auch mit Beiwagen, Kleinkrafträder und Mofas',
-      'Krafträder auch mit Beiwagen, Krafträder und Mofas frei',
+      'Krafträder auch mit Beiwagen, Kleinkrafträder und Mofas frei',
     ])
     expect(signs.length).toBe(2)
   })

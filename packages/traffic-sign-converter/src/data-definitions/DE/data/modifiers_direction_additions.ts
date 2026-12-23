@@ -110,7 +110,7 @@ export const _modifiers_direction_additions: SignType[] = [
     descriptiveName: 'Anlieger oder Parken frei',
     description: null,
     kind: 'exception_modifier',
-    tagRecommendationsByGeometry: [{ geometries: ['way'] }],
+    tagRecommendationsByGeometry: [{ geometries: ['way'], modifierValue: 'destination' }],
     comments: [],
     catalogue: { signCategory: 'exception_modifier', focus: { highway: true } },
     image: {

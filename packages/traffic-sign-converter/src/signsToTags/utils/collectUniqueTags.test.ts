@@ -9,10 +9,8 @@ describe('collectUniqueTags()', () => {
   const data = countryDefinitions.DE
 
   test('unique tag with value', () => {
-    const signs = signsStateByDescriptiveName('DE', data, [
-      'Überholverbot für Kraftfahrzeuge über 3,5 t',
-    ])
-    expect(collectUniqueTags(signs, 'way')).toMatchObject([{ key: 'overtaking:hgv', value: 'no' }])
+    const signs = signsStateByDescriptiveName('DE', data, ['Einbahnstraße – rechtsweisend'])
+    expect(collectUniqueTags(signs, 'way')).toMatchObject([{ key: 'oneway', value: 'yes' }])
   })
 
   test('unique tag with valueTemplate', () => {

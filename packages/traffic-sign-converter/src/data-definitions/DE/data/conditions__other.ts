@@ -5,7 +5,7 @@ export const _conditions__other: SignType[] = [
     osmValuePart: '1053-35',
     signId: '1053-35',
     name: 'Zusatzzeichen 1053-35',
-    descriptiveName: 'Beschräkung: bei Nässe',
+    descriptiveName: 'Beschränkung: bei Nässe',
     description: null,
     kind: 'condition_modifier',
     tagRecommendationsByGeometry: [{ geometries: ['way'], uniqueTags: [], modifierValue: 'wet' }],
