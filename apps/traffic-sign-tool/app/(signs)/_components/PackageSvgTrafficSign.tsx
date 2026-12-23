@@ -44,6 +44,8 @@ export const PackageSvgTrafficSign = ({ sign, className, showSignKey }: Props) =
 
   return (
     <img
+      // Before `src`, otherwise the browser may start the request before it knows
+      loading="lazy"
       src={file}
       height={100}
       width={100}

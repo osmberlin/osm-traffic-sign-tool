@@ -1,102 +1,50 @@
 import type { CountryPrefixType } from '@osm-traffic-signs/converter'
 
-type SVG = string
+/** URL of each SVG of a country, keyed by `svgName` */
+type CountrySvgs = Record<string, string>
 
-type SvgLoaderModule = { default: SVG }
-type SvgLoader = () => Promise<SvgLoaderModule>
-export type CountrySvgLoaderMap = Record<string, SvgLoader>
-
-const countrySvgLoaderCache = new Map<CountryPrefixType, Promise<CountrySvgLoaderMap | undefined>>()
-
-const countrySvgLoaderImports: Record<
-  CountryPrefixType,
-  () => Promise<{ default: CountrySvgLoaderMap }>
-> = {
-  DE: () =>
-    import('@osm-traffic-signs/converter/data-svgs/DE/loaders').then((module) => ({
-      default: module.SvgLoadersDE as CountrySvgLoaderMap,
-    })),
-  BE: () =>
-    import('@osm-traffic-signs/converter/data-svgs/BE/loaders').then((module) => ({
-      default: module.SvgLoadersBE as CountrySvgLoaderMap,
-    })),
-  AT: () =>
-    import('@osm-traffic-signs/converter/data-svgs/AT/loaders').then((module) => ({
-      default: module.SvgLoadersAT as CountrySvgLoaderMap,
-    })),
-  CA: () =>
-    import('@osm-traffic-signs/converter/data-svgs/CA/loaders').then((module) => ({
-      default: module.SvgLoadersCA as CountrySvgLoaderMap,
-    })),
-  PL: () =>
-    import('@osm-traffic-signs/converter/data-svgs/PL/loaders').then((module) => ({
-      default: module.SvgLoadersPL as CountrySvgLoaderMap,
-    })),
-  FR: () =>
-    import('@osm-traffic-signs/converter/data-svgs/FR/loaders').then((module) => ({
-      default: module.SvgLoadersFR as CountrySvgLoaderMap,
-    })),
-  AU: () =>
-    import('@osm-traffic-signs/converter/data-svgs/AU/loaders').then((module) => ({
-      default: module.SvgLoadersAU as CountrySvgLoaderMap,
-    })),
-  BR: () =>
-    import('@osm-traffic-signs/converter/data-svgs/BR/loaders').then((module) => ({
-      default: module.SvgLoadersBR as CountrySvgLoaderMap,
-    })),
-  IT: () =>
-    import('@osm-traffic-signs/converter/data-svgs/IT/loaders').then((module) => ({
-      default: module.SvgLoadersIT as CountrySvgLoaderMap,
-    })),
+const countrySvgImports: Record<CountryPrefixType, () => Promise<CountrySvgs>> = {
+  DE: () => import('@osm-traffic-signs/converter/data-svgs/DE'),
+  BE: () => import('@osm-traffic-signs/converter/data-svgs/BE'),
+  AT: () => import('@osm-traffic-signs/converter/data-svgs/AT'),
+  CA: () => import('@osm-traffic-signs/converter/data-svgs/CA'),
+  PL: () => import('@osm-traffic-signs/converter/data-svgs/PL'),
+  FR: () => import('@osm-traffic-signs/converter/data-svgs/FR'),
+  AU: () => import('@osm-traffic-signs/converter/data-svgs/AU'),
+  BR: () => import('@osm-traffic-signs/converter/data-svgs/BR'),
+  IT: () => import('@osm-traffic-signs/converter/data-svgs/IT'),
 }
 
-const loadCountrySvgLoaders = (
-  countryPrefix: CountryPrefixType,
-): Promise<CountrySvgLoaderMap | undefined> => {
-  const activeLoad = countrySvgLoaderCache.get(countryPrefix)
+const countrySvgPromises = new Map<CountryPrefixType, Promise<CountrySvgs>>()
+const loadedCountrySvgs = new Map<CountryPrefixType, CountrySvgs>()
+
+const loadCountrySvgs = (countryPrefix: CountryPrefixType) => {
+  const activeLoad = countrySvgPromises.get(countryPrefix)
   if (activeLoad) return activeLoad
 
-  const importLoader = countrySvgLoaderImports[countryPrefix]
-  const loadPromise = importLoader().then(
-    (module) => module.default,
+  const loadPromise = countrySvgImports[countryPrefix]().then(
+    (svgs) => {
+      loadedCountrySvgs.set(countryPrefix, svgs)
+      return svgs
+    },
     (error: unknown) => {
       // Retry on the next call instead of keeping the failure until reload
-      countrySvgLoaderCache.delete(countryPrefix)
+      countrySvgPromises.delete(countryPrefix)
       throw error
     },
   )
 
-  countrySvgLoaderCache.set(countryPrefix, loadPromise)
+  countrySvgPromises.set(countryPrefix, loadPromise)
   return loadPromise
 }
 
-const loadedSvgCache = new Map<string, SVG>()
-const loadingSvgCache = new Map<string, Promise<SVG | undefined>>()
-
-export const loadSvgForSign = async (countryPrefix: CountryPrefixType, svgName: string) => {
-  const cacheKey = `${countryPrefix}:${svgName}`
-  const cachedSvg = loadedSvgCache.get(cacheKey)
-  if (cachedSvg) return cachedSvg
-
-  const activeLoad = loadingSvgCache.get(cacheKey)
-  if (activeLoad) return activeLoad
-
-  const countryLoaders = await loadCountrySvgLoaders(countryPrefix)
-  const loader = countryLoaders?.[svgName]
-  if (!loader) return undefined
-
-  const loadPromise = loader()
-    .then((module) => {
-      loadedSvgCache.set(cacheKey, module.default)
-      return module.default
-    })
-    .finally(() => {
-      loadingSvgCache.delete(cacheKey)
-    })
-
-  loadingSvgCache.set(cacheKey, loadPromise)
-  return loadPromise
+export const loadSvgForSign = async (
+  countryPrefix: CountryPrefixType,
+  svgName: string,
+): Promise<string | undefined> => {
+  const svgs = await loadCountrySvgs(countryPrefix)
+  return svgs[svgName]
 }
 
 export const getCachedSvg = (countryPrefix: CountryPrefixType, svgName: string) =>
-  loadedSvgCache.get(`${countryPrefix}:${svgName}`)
+  loadedCountrySvgs.get(countryPrefix)?.[svgName]

@@ -33,6 +33,10 @@ export default defineConfig({
     babel({ presets: [reactCompilerPreset({ target: '19' })] }),
     tailwindcss(),
   ],
+  build: {
+    // Each catalogue has one chunk with the URLs of its SVGs, inlined SVGs would make it 20 times larger
+    assetsInlineLimit: (filePath) => (filePath.endsWith('.svg') ? false : undefined),
+  },
   resolve: {
     alias: {
       '@app': path.resolve(import.meta.dirname, '.'),
