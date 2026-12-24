@@ -1,13 +1,16 @@
 import type { GeometryType } from '../../data-definitions/geometryTypes.js'
 import { type SignStateType } from '../../data-definitions/TrafficSignDataTypes.js'
 import { getRecommendations } from './getRecommendations.js'
+import { collectModifierConditions } from './modifierConditions.js'
 import { fillValueTemplate, signValueForTags } from './signValueForTags.js'
 
 export const collectUniqueTags = (signs: SignStateType[], geometry: GeometryType) => {
   const mergedUniqueTags: Map<string, { key: string; value: string }> = new Map()
+  const { ownTagTimes } = collectModifierConditions(signs, geometry)
 
   for (const sign of signs) {
-    if (!sign.recognized) continue
+    // With a time below, `collectConditionalTags` adds these tags
+    if (!sign.recognized || ownTagTimes.has(sign)) continue
 
     const recs = getRecommendations(sign, geometry)
     if (recs?.uniqueTags) {
