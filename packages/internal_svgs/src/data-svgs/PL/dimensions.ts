@@ -87,6 +87,7 @@ export const SvgDimensionsPL: Record<string, { width: number; height: number }> 
   PL_B_35: { width: 800, height: 800 },
   PL_B_36: { width: 800, height: 800 },
   PL_B_37: { width: 800, height: 800 },
+  PL_B_38: { width: 800, height: 800 },
   PL_B_39: { width: 693.503, height: 1000.033 },
   PL_B_3a: { width: 800, height: 800 },
   PL_B_4: { width: 800, height: 800 },
@@ -208,4 +209,6 @@ export const SvgDimensionsPL: Record<string, { width: number; height: number }> 
   PL_D_T_2: { width: 262.277, height: 262.277 },
   PL_T_16: { width: 600, height: 750 },
   PL_T_16a: { width: 600, height: 750 },
+  PL_T_22: { width: 244.772, height: 148.236 },
+  PL_T_5: { width: 1295.044, height: 746.26 },
 }

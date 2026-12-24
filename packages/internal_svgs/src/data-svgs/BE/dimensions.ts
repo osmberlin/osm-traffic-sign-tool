@@ -110,6 +110,7 @@ export const SvgDimensionsBE: Record<string, { width: number; height: number }> 
   BE_E9i: { width: 1670, height: 2502 },
   BE_E9j: { width: 400, height: 600 },
   BE_F1: { width: 170.577, height: 102.162 },
+  BE_F101a: { width: 102.13, height: 102.25 },
   BE_F101c: { width: 102.082, height: 102.202 },
   BE_F103: { width: 68.116, height: 124.535 },
   BE_F105: { width: 68.137, height: 124.535 },

@@ -203,11 +203,7 @@ export const _panels_m: SignType[] = [
     valuePrompt: { prompt: 'Poids avec unité', defaultValue: '3.5 t', format: 'text' },
     tagRecommendationsByGeometry: [{ geometries: ['way'], modifierValue: 'maxweightrating>3.5' }],
     catalogue: { signCategory: 'condition_modifier' },
-    image: {
-      kind: 'remote',
-      sourceUrl: 'https://wiki.openstreetmap.org/wiki/File:France_road_sign_M4f.svg',
-      licence: 'Public Domain',
-    },
+    image: 'missing',
   },
   {
     osmValuePart: 'M4g',
@@ -576,7 +572,11 @@ export const _panels_m: SignType[] = [
     kind: 'exception_modifier',
     tagRecommendationsByGeometry: [{ geometries: ['way'] }],
     catalogue: { signCategory: 'exception_modifier' },
-    image: 'missing',
+    image: {
+      kind: 'remote',
+      sourceUrl: 'https://commons.wikimedia.org/wiki/File:France_road_sign_M4j.svg',
+      licence: 'Public Domain',
+    },
   },
   {
     osmValuePart: 'M4q',
@@ -709,7 +709,11 @@ export const _panels_m: SignType[] = [
     kind: 'exception_modifier',
     tagRecommendationsByGeometry: [{ geometries: ['way'] }],
     catalogue: { signCategory: 'exception_modifier' },
-    image: 'missing',
+    image: {
+      kind: 'remote',
+      sourceUrl: 'https://commons.wikimedia.org/wiki/File:France_road_sign_M6h.svg',
+      licence: 'Public Domain',
+    },
   },
   {
     osmValuePart: 'M6i',
@@ -731,7 +735,11 @@ export const _panels_m: SignType[] = [
     kind: 'exception_modifier',
     tagRecommendationsByGeometry: [{ geometries: ['way'] }],
     catalogue: { signCategory: 'exception_modifier' },
-    image: 'missing',
+    image: {
+      kind: 'remote',
+      sourceUrl: 'https://commons.wikimedia.org/wiki/File:France_road_sign_M6j.svg',
+      licence: 'Public Domain',
+    },
   },
   {
     osmValuePart: 'M6k1',
@@ -742,7 +750,11 @@ export const _panels_m: SignType[] = [
     kind: 'exception_modifier',
     tagRecommendationsByGeometry: [{ geometries: ['way'] }],
     catalogue: { signCategory: 'exception_modifier' },
-    image: 'missing',
+    image: {
+      kind: 'remote',
+      sourceUrl: 'https://commons.wikimedia.org/wiki/File:France_road_sign_M6k1.svg',
+      licence: 'Public Domain',
+    },
   },
   {
     osmValuePart: 'M6k2',
@@ -753,7 +765,11 @@ export const _panels_m: SignType[] = [
     kind: 'exception_modifier',
     tagRecommendationsByGeometry: [{ geometries: ['way'] }],
     catalogue: { signCategory: 'exception_modifier' },
-    image: 'missing',
+    image: {
+      kind: 'remote',
+      sourceUrl: 'https://commons.wikimedia.org/wiki/File:France_road_sign_M6k2.svg',
+      licence: 'Public Domain',
+    },
   },
   {
     osmValuePart: 'M7',
@@ -764,7 +780,11 @@ export const _panels_m: SignType[] = [
     kind: 'exception_modifier',
     tagRecommendationsByGeometry: [{ geometries: ['way'] }],
     catalogue: { signCategory: 'exception_modifier' },
-    image: 'missing',
+    image: {
+      kind: 'remote',
+      sourceUrl: 'https://commons.wikimedia.org/wiki/File:France_road_sign_M7.svg',
+      licence: 'CC-0',
+    },
   },
   {
     osmValuePart: 'M8a',
@@ -775,7 +795,11 @@ export const _panels_m: SignType[] = [
     kind: 'exception_modifier',
     tagRecommendationsByGeometry: [{ geometries: ['way'] }],
     catalogue: { signCategory: 'exception_modifier' },
-    image: 'missing',
+    image: {
+      kind: 'remote',
+      sourceUrl: 'https://commons.wikimedia.org/wiki/File:France_road_sign_M8a.svg',
+      licence: 'CC-0',
+    },
   },
   {
     osmValuePart: 'M8b',
@@ -786,7 +810,11 @@ export const _panels_m: SignType[] = [
     kind: 'exception_modifier',
     tagRecommendationsByGeometry: [{ geometries: ['way'] }],
     catalogue: { signCategory: 'exception_modifier' },
-    image: 'missing',
+    image: {
+      kind: 'remote',
+      sourceUrl: 'https://commons.wikimedia.org/wiki/File:France_road_sign_M8b.svg',
+      licence: 'CC-0',
+    },
   },
   {
     osmValuePart: 'M8c',
@@ -808,7 +836,11 @@ export const _panels_m: SignType[] = [
     kind: 'exception_modifier',
     tagRecommendationsByGeometry: [{ geometries: ['way'] }],
     catalogue: { signCategory: 'exception_modifier' },
-    image: 'missing',
+    image: {
+      kind: 'remote',
+      sourceUrl: 'https://commons.wikimedia.org/wiki/File:France_road_sign_M8d.svg',
+      licence: 'CC-0',
+    },
   },
   {
     osmValuePart: 'M8e',
@@ -819,7 +851,11 @@ export const _panels_m: SignType[] = [
     kind: 'exception_modifier',
     tagRecommendationsByGeometry: [{ geometries: ['way'] }],
     catalogue: { signCategory: 'exception_modifier' },
-    image: 'missing',
+    image: {
+      kind: 'remote',
+      sourceUrl: 'https://commons.wikimedia.org/wiki/File:France_road_sign_M8e.svg',
+      licence: 'CC-0',
+    },
   },
   {
     osmValuePart: 'M8f',
@@ -830,7 +866,11 @@ export const _panels_m: SignType[] = [
     kind: 'exception_modifier',
     tagRecommendationsByGeometry: [{ geometries: ['way'] }],
     catalogue: { signCategory: 'exception_modifier' },
-    image: 'missing',
+    image: {
+      kind: 'remote',
+      sourceUrl: 'https://commons.wikimedia.org/wiki/File:France_road_sign_M8f.svg',
+      licence: 'CC-0',
+    },
   },
   {
     osmValuePart: 'M9a',
@@ -841,7 +881,11 @@ export const _panels_m: SignType[] = [
     kind: 'exception_modifier',
     tagRecommendationsByGeometry: [{ geometries: ['way'] }],
     catalogue: { signCategory: 'exception_modifier' },
-    image: 'missing',
+    image: {
+      kind: 'remote',
+      sourceUrl: 'https://commons.wikimedia.org/wiki/File:France_road_sign_M9a.svg',
+      licence: 'CC-0',
+    },
   },
   {
     osmValuePart: 'M9b',
@@ -852,7 +896,11 @@ export const _panels_m: SignType[] = [
     kind: 'exception_modifier',
     tagRecommendationsByGeometry: [{ geometries: ['way'] }],
     catalogue: { signCategory: 'exception_modifier' },
-    image: 'missing',
+    image: {
+      kind: 'remote',
+      sourceUrl: 'https://commons.wikimedia.org/wiki/File:France_road_sign_M9b.svg',
+      licence: 'Public Domain',
+    },
   },
   {
     osmValuePart: 'M9c',
@@ -874,7 +922,11 @@ export const _panels_m: SignType[] = [
     kind: 'exception_modifier',
     tagRecommendationsByGeometry: [{ geometries: ['way'] }],
     catalogue: { signCategory: 'exception_modifier' },
-    image: 'missing',
+    image: {
+      kind: 'remote',
+      sourceUrl: 'https://commons.wikimedia.org/wiki/File:France_road_sign_M9d.svg',
+      licence: 'CC-0',
+    },
   },
   {
     osmValuePart: 'M9e',
@@ -885,7 +937,11 @@ export const _panels_m: SignType[] = [
     kind: 'exception_modifier',
     tagRecommendationsByGeometry: [{ geometries: ['way'] }],
     catalogue: { signCategory: 'exception_modifier' },
-    image: 'missing',
+    image: {
+      kind: 'remote',
+      sourceUrl: 'https://commons.wikimedia.org/wiki/File:France_road_sign_M9e.svg',
+      licence: 'CC-0',
+    },
   },
   {
     osmValuePart: 'M9f',
@@ -896,7 +952,11 @@ export const _panels_m: SignType[] = [
     kind: 'exception_modifier',
     tagRecommendationsByGeometry: [{ geometries: ['way'] }],
     catalogue: { signCategory: 'exception_modifier' },
-    image: 'missing',
+    image: {
+      kind: 'remote',
+      sourceUrl: 'https://commons.wikimedia.org/wiki/File:France_road_sign_M9f.svg',
+      licence: 'CC-0',
+    },
   },
   {
     osmValuePart: 'M9j1',
@@ -1006,7 +1066,11 @@ export const _panels_m: SignType[] = [
     kind: 'exception_modifier',
     tagRecommendationsByGeometry: [{ geometries: ['way'] }],
     catalogue: { signCategory: 'exception_modifier' },
-    image: 'missing',
+    image: {
+      kind: 'remote',
+      sourceUrl: 'https://commons.wikimedia.org/wiki/File:France_road_sign_M10c.svg',
+      licence: 'Public Domain',
+    },
   },
   {
     osmValuePart: 'M10c1',
@@ -1028,7 +1092,11 @@ export const _panels_m: SignType[] = [
     kind: 'exception_modifier',
     tagRecommendationsByGeometry: [{ geometries: ['way'] }],
     catalogue: { signCategory: 'exception_modifier' },
-    image: 'missing',
+    image: {
+      kind: 'remote',
+      sourceUrl: 'https://commons.wikimedia.org/wiki/File:France_road_sign_M10c-2.svg',
+      licence: 'Public Domain',
+    },
   },
   {
     osmValuePart: 'M10c3',
@@ -1039,7 +1107,11 @@ export const _panels_m: SignType[] = [
     kind: 'exception_modifier',
     tagRecommendationsByGeometry: [{ geometries: ['way'] }],
     catalogue: { signCategory: 'exception_modifier' },
-    image: 'missing',
+    image: {
+      kind: 'remote',
+      sourceUrl: 'https://commons.wikimedia.org/wiki/File:France_road_sign_M10c-3.svg',
+      licence: 'Public Domain',
+    },
   },
   {
     osmValuePart: 'M10z',
@@ -1062,7 +1134,11 @@ export const _panels_m: SignType[] = [
     kind: 'exception_modifier',
     tagRecommendationsByGeometry: [{ geometries: ['way'] }],
     catalogue: { signCategory: 'exception_modifier' },
-    image: 'missing',
+    image: {
+      kind: 'remote',
+      sourceUrl: 'https://commons.wikimedia.org/wiki/File:France_road_sign_M11a.svg',
+      licence: 'CC-0',
+    },
   },
   {
     osmValuePart: 'M11b1',
@@ -1073,7 +1149,11 @@ export const _panels_m: SignType[] = [
     kind: 'exception_modifier',
     tagRecommendationsByGeometry: [{ geometries: ['way'] }],
     catalogue: { signCategory: 'exception_modifier' },
-    image: 'missing',
+    image: {
+      kind: 'remote',
+      sourceUrl: 'https://commons.wikimedia.org/wiki/File:France_road_sign_M11b1.svg',
+      licence: 'Public Domain',
+    },
   },
   {
     osmValuePart: 'M11b2',
@@ -1085,7 +1165,11 @@ export const _panels_m: SignType[] = [
     kind: 'exception_modifier',
     tagRecommendationsByGeometry: [{ geometries: ['way'] }],
     catalogue: { signCategory: 'exception_modifier' },
-    image: 'missing',
+    image: {
+      kind: 'remote',
+      sourceUrl: 'https://commons.wikimedia.org/wiki/File:France_road_sign_M11b2.svg',
+      licence: 'Public Domain',
+    },
   },
   {
     osmValuePart: 'M11c1',
@@ -1097,7 +1181,11 @@ export const _panels_m: SignType[] = [
     kind: 'exception_modifier',
     tagRecommendationsByGeometry: [{ geometries: ['way'] }],
     catalogue: { signCategory: 'exception_modifier' },
-    image: 'missing',
+    image: {
+      kind: 'remote',
+      sourceUrl: 'https://commons.wikimedia.org/wiki/File:France_road_sign_M11c1.svg',
+      licence: 'Public Domain',
+    },
   },
   {
     osmValuePart: 'M11c2',
@@ -1109,7 +1197,11 @@ export const _panels_m: SignType[] = [
     kind: 'exception_modifier',
     tagRecommendationsByGeometry: [{ geometries: ['way'] }],
     catalogue: { signCategory: 'exception_modifier' },
-    image: 'missing',
+    image: {
+      kind: 'remote',
+      sourceUrl: 'https://commons.wikimedia.org/wiki/File:France_road_sign_M11c2.svg',
+      licence: 'Public Domain',
+    },
   },
   {
     osmValuePart: 'M11d',
@@ -1144,7 +1236,11 @@ export const _panels_m: SignType[] = [
     kind: 'exception_modifier',
     tagRecommendationsByGeometry: [{ geometries: ['way'] }],
     catalogue: { signCategory: 'exception_modifier' },
-    image: 'missing',
+    image: {
+      kind: 'remote',
+      sourceUrl: 'https://commons.wikimedia.org/wiki/File:France_road_sign_M12D.svg',
+      licence: 'CC-0',
+    },
   },
   {
     osmValuePart: 'M12F',
@@ -1155,7 +1251,11 @@ export const _panels_m: SignType[] = [
     kind: 'exception_modifier',
     tagRecommendationsByGeometry: [{ geometries: ['way'] }],
     catalogue: { signCategory: 'exception_modifier' },
-    image: 'missing',
+    image: {
+      kind: 'remote',
+      sourceUrl: 'https://commons.wikimedia.org/wiki/File:France_road_sign_M12F.svg',
+      licence: 'CC-0',
+    },
   },
   {
     osmValuePart: 'M12G',
@@ -1179,7 +1279,11 @@ export const _panels_m: SignType[] = [
     kind: 'exception_modifier',
     tagRecommendationsByGeometry: [{ geometries: ['way'] }],
     catalogue: { signCategory: 'exception_modifier' },
-    image: 'missing',
+    image: {
+      kind: 'remote',
+      sourceUrl: 'https://commons.wikimedia.org/wiki/File:France_road_sign_M12FD.svg',
+      licence: 'CC-0',
+    },
   },
   {
     osmValuePart: 'M12GFD',
@@ -1191,6 +1295,10 @@ export const _panels_m: SignType[] = [
     kind: 'exception_modifier',
     tagRecommendationsByGeometry: [{ geometries: ['way'] }],
     catalogue: { signCategory: 'exception_modifier' },
-    image: 'missing',
+    image: {
+      kind: 'remote',
+      sourceUrl: 'https://commons.wikimedia.org/wiki/File:France_road_sign_M12GFD.svg',
+      licence: 'CC-0',
+    },
   },
 ]

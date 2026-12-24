@@ -1509,7 +1509,11 @@ export const _direction: SignType[] = [
     tagRecommendationsByGeometry: 'none',
     taggingSuggestionsQa: 'none',
     catalogue: { signCategory: 'traffic_sign' },
-    image: 'missing',
+    image: {
+      kind: 'remote',
+      sourceUrl: 'https://commons.wikimedia.org/wiki/File:Belgian_road_sign_F101a.svg',
+      licence: 'Public Domain',
+    },
   },
   {
     osmValuePart: 'F101c',

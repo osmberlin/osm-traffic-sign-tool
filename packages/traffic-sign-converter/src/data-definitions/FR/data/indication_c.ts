@@ -439,7 +439,11 @@ export const _indication_c: SignType[] = [
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [{ geometries: ['way'] }],
     catalogue: { signCategory: 'traffic_sign' },
-    image: 'missing',
+    image: {
+      kind: 'remote',
+      sourceUrl: 'https://commons.wikimedia.org/wiki/File:France_road_sign_C1b-ancien.svg',
+      licence: 'Public Domain',
+    },
   },
   {
     osmValuePart: 'C4a',
@@ -522,7 +526,11 @@ export const _indication_c: SignType[] = [
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [{ geometries: ['way'] }],
     catalogue: { signCategory: 'traffic_sign' },
-    image: 'missing',
+    image: {
+      kind: 'remote',
+      sourceUrl: 'https://commons.wikimedia.org/wiki/File:France_road_sign_C13c.svg',
+      licence: 'Public Domain',
+    },
   },
   {
     osmValuePart: 'C13d',
@@ -533,7 +541,11 @@ export const _indication_c: SignType[] = [
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [{ geometries: ['way'] }],
     catalogue: { signCategory: 'traffic_sign' },
-    image: 'missing',
+    image: {
+      kind: 'remote',
+      sourceUrl: 'https://commons.wikimedia.org/wiki/File:France_road_sign_C13d.svg',
+      licence: 'Public Domain',
+    },
   },
   {
     osmValuePart: 'C14',
@@ -555,7 +567,11 @@ export const _indication_c: SignType[] = [
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [{ geometries: ['way'] }],
     catalogue: { signCategory: 'traffic_sign' },
-    image: 'missing',
+    image: {
+      kind: 'remote',
+      sourceUrl: 'https://commons.wikimedia.org/wiki/File:France_road_sign_C20b.svg',
+      licence: 'CC-0',
+    },
   },
   {
     osmValuePart: 'C20c',
@@ -589,7 +605,11 @@ export const _indication_c: SignType[] = [
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [{ geometries: ['way'] }],
     catalogue: { signCategory: 'traffic_sign' },
-    image: 'missing',
+    image: {
+      kind: 'remote',
+      sourceUrl: 'https://commons.wikimedia.org/wiki/File:France_road_sign_C24a-1.svg',
+      licence: 'Public Domain',
+    },
   },
   {
     osmValuePart: 'C24a-2',
@@ -600,7 +620,11 @@ export const _indication_c: SignType[] = [
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [{ geometries: ['way'] }],
     catalogue: { signCategory: 'traffic_sign' },
-    image: 'missing',
+    image: {
+      kind: 'remote',
+      sourceUrl: 'https://commons.wikimedia.org/wiki/File:France_road_sign_C24a-2.svg',
+      licence: 'Public Domain',
+    },
   },
   {
     osmValuePart: 'C24a-3',
@@ -612,7 +636,11 @@ export const _indication_c: SignType[] = [
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [{ geometries: ['way'] }],
     catalogue: { signCategory: 'traffic_sign' },
-    image: 'missing',
+    image: {
+      kind: 'remote',
+      sourceUrl: 'https://commons.wikimedia.org/wiki/File:France_road_sign_C24a-3.svg',
+      licence: 'Public Domain',
+    },
   },
   {
     osmValuePart: 'C24a-4',
@@ -746,7 +774,11 @@ export const _indication_c: SignType[] = [
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [{ geometries: ['way'] }],
     catalogue: { signCategory: 'traffic_sign' },
-    image: 'missing',
+    image: {
+      kind: 'remote',
+      sourceUrl: 'https://commons.wikimedia.org/wiki/File:France_road_sign_C29a.svg',
+      licence: 'Public Domain',
+    },
   },
   {
     osmValuePart: 'C29b',
@@ -757,7 +789,11 @@ export const _indication_c: SignType[] = [
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [{ geometries: ['way'] }],
     catalogue: { signCategory: 'traffic_sign' },
-    image: 'missing',
+    image: {
+      kind: 'remote',
+      sourceUrl: 'https://commons.wikimedia.org/wiki/File:France_road_sign_C29b.svg',
+      licence: 'Public Domain',
+    },
   },
   {
     osmValuePart: 'C29c',
@@ -769,7 +805,11 @@ export const _indication_c: SignType[] = [
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [{ geometries: ['way'] }],
     catalogue: { signCategory: 'traffic_sign' },
-    image: 'missing',
+    image: {
+      kind: 'remote',
+      sourceUrl: 'https://commons.wikimedia.org/wiki/File:France_road_sign_C29c.svg',
+      licence: 'Public Domain',
+    },
   },
   {
     osmValuePart: 'C30',
@@ -780,7 +820,11 @@ export const _indication_c: SignType[] = [
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [{ geometries: ['way'] }],
     catalogue: { signCategory: 'traffic_sign' },
-    image: 'missing',
+    image: {
+      kind: 'remote',
+      sourceUrl: 'https://commons.wikimedia.org/wiki/File:France_road_sign_C30.svg',
+      licence: 'Public Domain',
+    },
   },
   {
     osmValuePart: 'C50',
@@ -802,7 +846,11 @@ export const _indication_c: SignType[] = [
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [{ geometries: ['way'] }],
     catalogue: { signCategory: 'traffic_sign' },
-    image: 'missing',
+    image: {
+      kind: 'remote',
+      sourceUrl: 'https://commons.wikimedia.org/wiki/File:France_road_sign_C51a.svg',
+      licence: 'Public Domain',
+    },
   },
   {
     osmValuePart: 'C51b',
@@ -813,7 +861,11 @@ export const _indication_c: SignType[] = [
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [{ geometries: ['way'] }],
     catalogue: { signCategory: 'traffic_sign' },
-    image: 'missing',
+    image: {
+      kind: 'remote',
+      sourceUrl: 'https://commons.wikimedia.org/wiki/File:France_road_sign_C51b.svg',
+      licence: 'Public Domain',
+    },
   },
   {
     osmValuePart: 'C60',
@@ -890,7 +942,11 @@ export const _indication_c: SignType[] = [
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [{ geometries: ['way'] }],
     catalogue: { signCategory: 'traffic_sign' },
-    image: 'missing',
+    image: {
+      kind: 'remote',
+      sourceUrl: 'https://commons.wikimedia.org/wiki/File:France_road_sign_C64c2.svg',
+      licence: 'Public Domain',
+    },
   },
   {
     osmValuePart: 'C64d',
@@ -934,7 +990,11 @@ export const _indication_c: SignType[] = [
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [{ geometries: ['way'] }],
     catalogue: { signCategory: 'traffic_sign' },
-    image: 'missing',
+    image: {
+      kind: 'remote',
+      sourceUrl: 'https://commons.wikimedia.org/wiki/File:France_road_sign_C112.svg',
+      licence: 'Public Domain',
+    },
   },
   {
     osmValuePart: 'C114',
@@ -956,7 +1016,11 @@ export const _indication_c: SignType[] = [
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [{ geometries: ['way'] }],
     catalogue: { signCategory: 'traffic_sign' },
-    image: 'missing',
+    image: {
+      kind: 'remote',
+      sourceUrl: 'https://commons.wikimedia.org/wiki/File:France_road_sign_C117-B21b.svg',
+      licence: 'Public Domain',
+    },
   },
   {
     osmValuePart: 'C117-B21c1',
@@ -967,7 +1031,11 @@ export const _indication_c: SignType[] = [
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [{ geometries: ['way'] }],
     catalogue: { signCategory: 'traffic_sign' },
-    image: 'missing',
+    image: {
+      kind: 'remote',
+      sourceUrl: 'https://commons.wikimedia.org/wiki/File:France_road_sign_C117-b21c1.svg',
+      licence: 'Public Domain',
+    },
   },
   {
     osmValuePart: 'C117-B21c2',
@@ -978,7 +1046,11 @@ export const _indication_c: SignType[] = [
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [{ geometries: ['way'] }],
     catalogue: { signCategory: 'traffic_sign' },
-    image: 'missing',
+    image: {
+      kind: 'remote',
+      sourceUrl: 'https://commons.wikimedia.org/wiki/File:France_road_sign_C117-b21c2.svg',
+      licence: 'Public Domain',
+    },
   },
   {
     osmValuePart: 'C117-B21d1',
@@ -989,7 +1061,11 @@ export const _indication_c: SignType[] = [
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [{ geometries: ['way'] }],
     catalogue: { signCategory: 'traffic_sign' },
-    image: 'missing',
+    image: {
+      kind: 'remote',
+      sourceUrl: 'https://commons.wikimedia.org/wiki/File:France_road_sign_C117-b21d1.svg',
+      licence: 'Public Domain',
+    },
   },
   {
     osmValuePart: 'C117-B21d2',
@@ -1000,7 +1076,11 @@ export const _indication_c: SignType[] = [
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [{ geometries: ['way'] }],
     catalogue: { signCategory: 'traffic_sign' },
-    image: 'missing',
+    image: {
+      kind: 'remote',
+      sourceUrl: 'https://commons.wikimedia.org/wiki/File:France_road_sign_C117-b21d2.svg',
+      licence: 'Public Domain',
+    },
   },
   {
     osmValuePart: 'C117-B21e',
@@ -1011,7 +1091,11 @@ export const _indication_c: SignType[] = [
     kind: 'traffic_sign',
     tagRecommendationsByGeometry: [{ geometries: ['way'] }],
     catalogue: { signCategory: 'traffic_sign' },
-    image: 'missing',
+    image: {
+      kind: 'remote',
+      sourceUrl: 'https://commons.wikimedia.org/wiki/File:France_road_sign_C117-b21e.svg',
+      licence: 'Public Domain',
+    },
   },
   {
     osmValuePart: 'C208',

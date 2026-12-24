@@ -1009,7 +1009,11 @@ export const _prohibitory: SignType[] = [
       },
     ],
     catalogue: { signCategory: 'traffic_sign' },
-    image: 'missing',
+    image: {
+      kind: 'remote',
+      sourceUrl: 'https://commons.wikimedia.org/wiki/File:PL_road_sign_B-38.svg',
+      licence: 'Public Domain',
+    },
   },
   {
     osmValuePart: 'B-39',

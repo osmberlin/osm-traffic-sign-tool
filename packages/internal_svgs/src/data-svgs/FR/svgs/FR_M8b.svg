@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 77.17 179" role="img" aria-labelledby="title">
+  <title id="title">Verkehrszeichen M8b - Pannonceau de fin de section de prescription</title>
+  <g transform="translate(0 -873.362)">
+    <rect width="75.166" height="176.647" x="1.014" y="874.353" ry="21.75" style="fill:#fff;stroke:#000;stroke-width:1.9814019199999999;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none"/>
+    <g transform="matrix(-1 0 0 -1 181.35 1057.271)">
+      <path d="M113.388 89.04V74.682c.02-.68.08-.735.49-1.29L141.15 46.12c1.36-1.58 1.374-1.34 2.75.035l27.937 27.937c.775.714.9 1.053.965 2.08v13.87c-.007 1.658-.816.864-1.548.307l-21.429-21.43h-13.684l-20.437 20.437c-2.068 1.545-2.13.535-2.316-.316" style="fill:#000;fill-opacity:1;stroke:none"/>
+      <rect width="13.483" height="81.935" x="136.241" y="62.077" ry="1.264" style="fill:#000;fill-opacity:1;fill-rule:nonzero;stroke:none"/>
+    </g>
+  </g>
+</svg>

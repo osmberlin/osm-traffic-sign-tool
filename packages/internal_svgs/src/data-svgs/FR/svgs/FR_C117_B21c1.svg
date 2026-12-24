@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" viewBox="-.5 -.5 727 926" role="img" aria-labelledby="title">
+  <title id="title">Verkehrszeichen C117-B21c1 - Présignalisation de tunnel interdit au transport de marchandises dangereuses</title>
+  <path fill="#fff" stroke="#000" stroke-width="3" d="M724.5 911.718c0 6.506-5.418 11.782-12.101 11.782H13.601c-6.683 0-12.101-5.276-12.101-11.782V13.282C1.5 6.776 6.917 1.5 13.601 1.5H712.4c6.683 0 12.101 5.276 12.101 11.782z"/>
+  <rect width="227" height="228" x="249.5" y="58.5" fill="#dfa800" stroke="#000"/>
+  <path fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M472.833 48.087q1.015.002 1.991.147"/>
+  <path d="m486.891 68.177-.391-6.09c0-7.04-5.072-12.865-11.676-13.853L252.5 48.167l-2.787-.208c-5.85 1.241-10.332 6.313-10.833 12.542l-.671 3.357L226 293l270 .5zm-19.058 207.324h-210V66.167h210z"/>
+  <line x1="486.5" x2="486.54" y1="58.5" y2="59.501" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+  <rect width="305" height="22.5" x="209" y="310.5"/>
+  <path d="M482.5 358h-23c-6.627 0-12 5.373-12 12v8H433v20.5h-55.37c-2.998-6.505-9.308-11-16.63-11s-13.632 4.495-16.63 11H288.5V379h-14v-8c0-6.627-5.373-12-12-12h-23c-6.627 0-12 5.373-12 12v70.5c0 6.627 5.373 12 12 12h23c6.627 0 12-5.373 12-12v-8h14V414h55.249c2.671 7.307 9.377 12.5 17.251 12.5 7.873 0 14.58-5.193 17.251-12.5H433v18.5h14.5v8c0 6.627 5.373 12 12 12h23c6.627 0 12-5.373 12-12V370c0-6.627-5.373-12-12-12"/>
+  <ellipse cx="359.5" cy="691" fill="#00f" stroke="#00f" rx="189.5" ry="188"/>
+  <path fill="#fff" d="M415.834 549.833h-44.667L422.863 603H347.5v.532c-41.57.666-75.236 34.358-76.897 76.468h-.103v140.5h37v-138h.001l-.001-.041c0-23.334 17.798-42.316 40-43.008v.049h76.418l-53.084 52.333h46l66.333-71.333z"/>
+</svg>

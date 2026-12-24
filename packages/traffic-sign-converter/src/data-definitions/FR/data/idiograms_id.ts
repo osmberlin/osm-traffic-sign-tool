@@ -1760,7 +1760,11 @@ export const _idiograms_id: SignType[] = [
       { geometries: ['way'], uniqueTags: [{ key: 'destination:symbol', value: 'hiking' }] },
     ],
     catalogue: { signCategory: 'signpost' },
-    image: 'missing',
+    image: {
+      kind: 'remote',
+      sourceUrl: 'https://commons.wikimedia.org/wiki/File:France_road_sign_ID23.svg',
+      licence: 'Public Domain',
+    },
   },
   {
     osmValuePart: 'ID24',

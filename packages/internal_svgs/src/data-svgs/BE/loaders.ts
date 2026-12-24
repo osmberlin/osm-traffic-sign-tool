@@ -113,6 +113,7 @@ export const SvgLoadersBE: BESvgLoaderMap = {
   BE_E9i: () => import('./svgs/BE_E9i.svg'),
   BE_E9j: () => import('./svgs/BE_E9j.svg'),
   BE_F1: () => import('./svgs/BE_F1.svg'),
+  BE_F101a: () => import('./svgs/BE_F101a.svg'),
   BE_F101c: () => import('./svgs/BE_F101c.svg'),
   BE_F103: () => import('./svgs/BE_F103.svg'),
   BE_F105: () => import('./svgs/BE_F105.svg'),

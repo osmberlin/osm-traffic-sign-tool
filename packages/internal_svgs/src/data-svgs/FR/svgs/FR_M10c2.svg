@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" viewBox="-.5 -.5 912 270" role="img" aria-labelledby="title">
+  <title id="title">Verkehrszeichen M10c2 - Pannoneau de rocade</title>
+  <rect width="908" height="266.5" x="1.5" y="1.5" ry="47.428" style="fill:#fff;stroke:#000;stroke-width:3;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"/>
+  <rect width="248" height="240" x="61.5" y="14.5" stroke="#000"/>
+  <ellipse cx="183.09" cy="131.552" fill="#fff" stroke="#000" rx="120.573" ry="75.331" transform="rotate(-32.147 183.112 131.56)"/>
+  <ellipse cx="183.688" cy="132.844" stroke="#000" rx="106.845" ry="63.953" transform="rotate(-32.147 183.71 132.852)"/>
+  <ellipse cx="184.976" cy="133.529" fill="#fff" stroke="#000" rx="92.502" ry="50.169" transform="rotate(-32.147 184.998 133.537)"/>
+  <ellipse cx="181.59" cy="134.134" stroke="#000" rx="78.052" ry="37.142" transform="rotate(-32.2 181.615 134.143)"/>
+  <rect width="486" height="220" x="366.5" y="22.5" fill="red"/>
+  <path d="M658.4 57.376c-27.328 0-49.33 25.55-49.33 57.291v35.664c0 31.74 22.002 57.293 49.33 57.293s49.328-25.553 49.328-57.293v-35.664c0-31.74-22-57.291-49.328-57.291m-2.254 28.94h4.506c10.984 0 19.828 13.442 19.828 30.14v32.086c0 16.698-8.844 30.14-19.828 30.14h-4.506c-10.984 0-19.825-13.442-19.825-30.14v-32.086c0-16.698 8.841-30.14 19.825-30.14" style="fill:#fff;stroke:none;stroke-width:1.1012;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none"/>
+  <path d="m473.487 58.605 38.002 147.286h-28.854l-6.333-25.034h-40.718l-6.434 25.034h-29.155l37.6-147.286Zm-32.373 94.203h29.055L456.094 95.3ZM598.505 58.505v147.687h-28.05l.101-104.256h-.402q-.301 1.307-7.238 5.731l-8.747 4.625-7.842 3.016q-4.725 1.005-5.127 1.508V85.65l6.233-2.916q15.583-9.953 22.42-24.23zM804.428 58.505v88.572h14.577v29.156h-14.678v29.557h-29.356v-29.658h-59.719v-30.864l60.623-86.763zm-56.602 88.371h28.15V106.16z" style="font-style:normal;font-variant:normal;font-weight:400;font-stretch:normal;font-size:40px;line-height:1.25;font-family:&quot;Caracteres L1&quot;;-inkscape-font-specification:&quot;Caracteres L1&quot;;white-space:pre;fill:#fff;fill-opacity:1;stroke:none;stroke-width:5.14745"/>
+</svg>

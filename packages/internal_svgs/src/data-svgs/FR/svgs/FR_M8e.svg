@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132.03 57.05" role="img" aria-labelledby="title">
+  <title id="title">Verkehrszeichen M8e - Pannonceau de section de prescription (vers la gauche)</title>
+  <g transform="matrix(-1 0 0 -1 132.022 1052.394)">
+    <rect width="55.554" height="130.558" x="-1051.63" y=".732" ry="16.075" style="fill:#fff;stroke:#000;stroke-width:1.46443474;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" transform="rotate(-90)"/>
+    <g transform="rotate(90 -391.21 527.135)scale(.73909)">
+      <path d="M113.388 89.04V74.682c.02-.68.08-.735.49-1.29L141.15 46.12c1.36-1.58 1.374-1.34 2.75.035l27.937 27.937c.775.714.9 1.053.965 2.08v13.87c-.007 1.658-.816.864-1.548.307l-21.429-21.43h-13.684l-20.437 20.437c-2.068 1.545-2.13.535-2.316-.316" style="fill:#000;fill-opacity:1;stroke:none"/>
+      <rect width="13.483" height="81.935" x="136.241" y="62.077" ry="1.264" style="fill:#000;fill-opacity:1;fill-rule:nonzero;stroke:none"/>
+    </g>
+  </g>
+</svg>

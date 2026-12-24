@@ -90,6 +90,7 @@ export const SvgLoadersPL: PLSvgLoaderMap = {
   PL_B_35: () => import('./svgs/PL_B_35.svg'),
   PL_B_36: () => import('./svgs/PL_B_36.svg'),
   PL_B_37: () => import('./svgs/PL_B_37.svg'),
+  PL_B_38: () => import('./svgs/PL_B_38.svg'),
   PL_B_39: () => import('./svgs/PL_B_39.svg'),
   PL_B_3a: () => import('./svgs/PL_B_3a.svg'),
   PL_B_4: () => import('./svgs/PL_B_4.svg'),
@@ -211,4 +212,6 @@ export const SvgLoadersPL: PLSvgLoaderMap = {
   PL_D_T_2: () => import('./svgs/PL_D_T_2.svg'),
   PL_T_16: () => import('./svgs/PL_T_16.svg'),
   PL_T_16a: () => import('./svgs/PL_T_16a.svg'),
+  PL_T_22: () => import('./svgs/PL_T_22.svg'),
+  PL_T_5: () => import('./svgs/PL_T_5.svg'),
 }

@@ -418,7 +418,7 @@ export const _stopping_parking_additions: SignType[] = [
     image: {
       kind: 'remote',
       sourceUrl:
-        'https://commons.wikimedia.org/wiki/File:Zeichen_314-50_-_Parkplatz,_StVO_1992.svg',
+        'https://commons.wikimedia.org/wiki/File:Zeichen_314-50_-_Parkhaus,_Parkgarage,_StVO_2017.svg',
       licence: 'Public Domain',
     },
   },

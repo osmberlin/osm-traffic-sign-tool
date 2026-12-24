@@ -18,7 +18,11 @@ export const _panels: SignType[] = [
       },
     ],
     catalogue: { signCategory: 'condition_modifier' },
-    image: 'missing',
+    image: {
+      kind: 'remote',
+      sourceUrl: 'https://commons.wikimedia.org/wiki/File:PL_road_sign_T-5.svg',
+      licence: 'Public Domain',
+    },
   },
   {
     osmValuePart: 'T-16',
@@ -74,6 +78,10 @@ export const _panels: SignType[] = [
       },
     ],
     catalogue: { signCategory: 'exception_modifier' },
-    image: 'missing',
+    image: {
+      kind: 'remote',
+      sourceUrl: 'https://commons.wikimedia.org/wiki/File:PL_road_sign_T-22.svg',
+      licence: 'Public Domain',
+    },
   },
 ]

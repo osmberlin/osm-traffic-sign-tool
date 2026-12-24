@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" viewBox="-.943 -.943 576 576" role="img" aria-labelledby="title">
+  <title id="title">Verkehrszeichen B6b3 - Début de zone à stationnement de durée limitée</title>
+  <path fill="red" stroke="red" stroke-linecap="round" stroke-linejoin="round" stroke-width=".176" d="M.088 533.031V41.084A40.995 40.995 0 0 1 41.084.088h491.947a40.996 40.996 0 0 1 40.995 40.995V533.03a40.995 40.995 0 0 1-40.995 40.995H41.084a41 41 0 0 1-28.988-12.007A40.99 40.99 0 0 1 .088 533.031"/>
+  <path fill="#fff" stroke="red" stroke-linecap="round" stroke-linejoin="round" stroke-width=".176" d="M16.486 533.031V41.084a24.597 24.597 0 0 1 24.598-24.598h491.947a24.6 24.6 0 0 1 24.597 24.598v491.947a24.6 24.6 0 0 1-24.597 24.597H41.084a24.6 24.6 0 0 1-24.598-24.597"/>
+  <circle cx="287.057" cy="287.057" r="187.32" fill="red" stroke="red" stroke-linecap="round" stroke-linejoin="round" stroke-width=".176"/>
+  <path fill="none" stroke="#00f" stroke-linecap="round" stroke-linejoin="round" stroke-width=".176" d="M375.501 383.837c-49.263 45.021-124.484 45.853-174.73 1.931S141.29 267.19 179.318 212.349l192.902 168.62z"/>
+  <path fill="#00f" stroke="red" stroke-linecap="round" stroke-linejoin="round" stroke-width=".176" d="M376.194 383.83c-49.404 45.507-125.155 46.492-175.727 2.286-50.571-44.205-59.725-119.407-21.233-174.454l193.291 168.96z"/>
+  <path fill="none" stroke="#00f" stroke-linecap="round" stroke-linejoin="round" stroke-width=".176" d="M394.883 361.639c37.964-54.887 28.64-129.533-21.658-173.394s-125.518-42.942-174.728 2.137l193.102 168.392z"/>
+  <path fill="#00f" stroke="red" stroke-linecap="round" stroke-linejoin="round" stroke-width=".176" d="M394.969 362.325c38.426-55.092 29.183-130.282-21.44-174.428s-126.374-43.07-175.724 2.495l193.49 168.731z"/>
+  <rect width="90.58" height="125.423" x="445.18" y="414.99" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width=".5"/>
+  <path fill="#fff" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width=".5" d="M452.99 501.332c6.365 10.693 21.034 18.179 38.113 18.179 17.187 0 31.932-7.579 38.231-18.379l-21.128-18.363c-2.823 5.955-9.438 10.135-17.144 10.135-7.38 0-13.756-3.831-16.765-9.386z"/>
+  <polyline fill="#fff" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width=".5" points="492.307 478.113 478.563 429.286 506.008 429.294 492.2 477.957"/>
+</svg>

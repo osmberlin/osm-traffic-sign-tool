@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" viewBox="-.933 -.933 576 576" role="img" aria-labelledby="title">
+  <title id="title">Verkehrszeichen B50c - Fin de zone à stationnement de durée limitée avec contrôle par disque</title>
+  <path stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width=".176" d="M.088 533.048V41.085A40.994 40.994 0 0 1 41.085.088h491.963a40.994 40.994 0 0 1 40.997 40.997v491.963a40.994 40.994 0 0 1-40.997 40.997H41.085A40.994 40.994 0 0 1 .088 533.048"/>
+  <path fill="#fff" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width=".176" d="M97.657 557.647h435.391a24.6 24.6 0 0 0 24.599-24.599V97.657l-91.417 91.417a204.2 204.2 0 0 0-81.17-81.17l91.417-91.417H41.085a24.6 24.6 0 0 0-24.599 24.599v435.392l91.417-91.416a204.2 204.2 0 0 0 81.169 81.17z"/>
+  <circle cx="287.067" cy="287.067" r="184.486" fill="#a1a1a1" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width=".176"/>
+  <path stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width=".176" d="m215.04 205.268 163.126 141.635c29.96-45.614 21.566-106.355-19.642-142.134-41.208-35.78-102.526-35.566-143.484.499M197.387 225.125l162.289 143.226c-41.171 36.777-103.338 36.965-144.729.436s-48.934-98.238-17.56-143.662"/>
+  <rect width="90.58" height="125.423" x="444.19" y="416" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width=".5"/>
+  <path fill="#fff" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width=".5" d="M452 502.341c6.365 10.693 21.034 18.179 38.113 18.179 17.187 0 31.932-7.579 38.231-18.379l-21.128-18.363c-2.823 5.955-9.438 10.135-17.144 10.135-7.38 0-13.756-3.831-16.765-9.386z"/>
+  <polyline fill="#fff" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width=".5" points="491.317 479.123 477.573 430.295 505.018 430.304 491.209 478.966"/>
+</svg>

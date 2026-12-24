@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" viewBox="-.5 -.5 912 270" role="img" aria-labelledby="title">
+  <title id="title">Verkehrszeichen M10c - Pannoneau de rocade</title>
+  <path fill="#fff" stroke="#000" stroke-width="3" d="M909.475 51.5C908.945 24.073 886.782 2 859.5 2c-.335 0-.666.019-1 .025V1.5h-808v.051C23.979 2.606 2.772 24.517 2.512 51.5H2.5v154.907c-.655 3.261-1 6.636-1 10.093 0 27.552 21.849 49.935 49 50.475v.525h802.023c2.281.322 4.607.5 6.977.5 27.614 0 50-22.609 50-50.5 0-.335-.019-.666-.025-1h.025v-165z"/>
+  <rect width="248" height="240" x="333.5" y="14.5" stroke="#000"/>
+  <ellipse cx="455.09" cy="131.552" fill="#fff" stroke="#000" rx="120.573" ry="75.331" transform="rotate(-32.147 455.138 131.552)"/>
+  <ellipse cx="455.688" cy="132.844" stroke="#000" rx="106.845" ry="63.953" transform="rotate(-32.147 455.735 132.844)"/>
+  <ellipse cx="456.976" cy="133.529" fill="#fff" stroke="#000" rx="92.502" ry="50.169" transform="rotate(-32.147 457.025 133.529)"/>
+  <ellipse cx="453.591" cy="134.134" stroke="#000" rx="78.051" ry="37.142" transform="rotate(-32.204 453.6 134.134)"/>
+</svg>
