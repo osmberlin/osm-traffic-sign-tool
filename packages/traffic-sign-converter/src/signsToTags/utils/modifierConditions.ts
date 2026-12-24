@@ -79,6 +79,9 @@ export const timeAlternatives = (times: string[]) => {
  * A time limits the exception right above it only for deliveries, and next to signs without a ban
  * (pedestrian zone). For other exceptions, `260,1020-30,1040-30[22-6]` is a ban at night which does
  * not apply to residents. A vehicle class below an exception of a ban can mean either, so it is left out.
+ *
+ * `ownTagTimes` is the same for exceptions that bring their own tags instead of a `modifierValue`:
+ * `242.1,1022-10,1040-30[18-10]` allows bicycles only at night.
  */
 export const collectModifierConditions = (signs: SignStateType[], geometry: GeometryType) => {
   const mainSign = findMainSign(signs)
@@ -90,11 +93,22 @@ export const collectModifierConditions = (signs: SignStateType[], geometry: Geom
   const times: string[] = []
   const exceptions: { sign: SignStateType; value: string; times: string[] }[] = []
   let currentException: (typeof exceptions)[number] | undefined
+  const ownTagTimes = new Map<SignStateType, string[]>()
+  let currentOwnTagSign: SignStateType | undefined
 
   for (const sign of signs) {
     const condition = modifierCondition(sign, geometry)
     // Signs without a condition such as "Radfahrer frei" can stand between an exception and its time
-    if (!condition) continue
+    if (!condition) {
+      if (sign.recognized && sign.kind === 'exception_modifier' && !mainSignHasLimit) {
+        // Direction arrows (`1000-30`, `oneway=no`) are exceptions too, but a time never belongs to them
+        const { uniqueTags = [] } = getRecommendations(sign, geometry) ?? {}
+        const isArrow = uniqueTags.some((tag) => tag.key.startsWith('oneway'))
+        currentOwnTagSign = isArrow ? undefined : sign
+      }
+      continue
+    }
+    if (condition.type !== 'time') currentOwnTagSign = undefined
     if (mainSignHasLimit && condition.type !== 'time') currentException = undefined
 
     if (sign.kind === 'exception_modifier') {
@@ -105,6 +119,11 @@ export const collectModifierConditions = (signs: SignStateType[], geometry: Geom
 
     const isLimitOfException =
       !mainSignHasLimit || currentException?.value.split(';').includes('delivery')
+
+    if (condition.type === 'time' && currentOwnTagSign) {
+      const ownTimes = ownTagTimes.get(currentOwnTagSign) ?? []
+      ownTagTimes.set(currentOwnTagSign, [...ownTimes, condition.text])
+    }
 
     if (condition.type === 'time' && currentException && isLimitOfException) {
       currentException.times.push(condition.text)
@@ -125,5 +144,5 @@ export const collectModifierConditions = (signs: SignStateType[], geometry: Geom
     }
   }
 
-  return { mainConditions, exceptions }
+  return { mainConditions, exceptions, ownTagTimes }
 }

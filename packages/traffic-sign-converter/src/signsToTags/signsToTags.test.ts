@@ -332,9 +332,23 @@ describe('signsToTags() with several supplementary signs', () => {
       'DE:242.1,1026-35,1022-10,1040-30[7-11]',
       {
         foot: 'designated',
-        bicycle: 'yes',
         'access:conditional': 'delivery @ (07:00-11:00)',
+        'bicycle:conditional': 'yes @ (07:00-11:00)',
       },
+    ],
+    // The same for exceptions with tags of their own such as "Radfahrer frei"
+    [
+      'DE:242.1,1022-10,1040-30[18-10]',
+      { foot: 'designated', 'bicycle:conditional': 'yes @ (18:00-10:00)' },
+    ],
+    [
+      'DE:242.1,1022-10,1026-35,1040-30[6-10]',
+      { foot: 'designated', bicycle: 'yes', 'access:conditional': 'delivery @ (06:00-10:00)' },
+    ],
+    // Next to a ban the time limits the ban
+    [
+      'DE:260,1022-10,1040-30[6-20]',
+      { bicycle: 'yes', 'motor_vehicle:conditional': 'no @ (06:00-20:00)' },
     ],
     [
       'DE:260,1026-35,1022-10,1040-30[7-11]',

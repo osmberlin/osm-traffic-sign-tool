@@ -29,7 +29,7 @@ const addException = (value: string, exception: string) => {
 export const resolveAccessTags = (signs: SignStateType[], geometry: GeometryType) => {
   const accessTags = new Map<string, string>()
   const conditionalTags: { key: string; values: string[] }[] = []
-  const { mainConditions, exceptions } = collectModifierConditions(signs, geometry)
+  const { mainConditions, exceptions, ownTagTimes } = collectModifierConditions(signs, geometry)
 
   const mainSigns = signs.filter((sign) => sign.kind === 'traffic_sign')
   const mainRecs = mainSigns.flatMap((sign) => {
@@ -64,7 +64,21 @@ export const resolveAccessTags = (signs: SignStateType[], geometry: GeometryType
       }
     }
 
-    for (const { key, value } of getRecommendations(sign, geometry)?.accessTags ?? []) {
+    const { accessTags: ownAccessTags = [], uniqueTags = [] } =
+      getRecommendations(sign, geometry) ?? {}
+    const ownTimes = ownTagTimes.get(sign)
+    if (ownTimes) {
+      for (const tag of [...ownAccessTags, ...uniqueTags]) {
+        if (!('value' in tag)) continue
+        const values = timeAlternatives(ownTimes).map(
+          (time) => `${tag.value} @ ${joinConditions(time)}`,
+        )
+        conditionalTags.push({ key: tag.key, values })
+      }
+      continue
+    }
+
+    for (const { key, value } of ownAccessTags) {
       mainSignKeys.delete(key)
       accessTags.set(key, value)
     }
