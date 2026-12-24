@@ -1,6 +1,6 @@
 /**
  * Browser entry for the iD traffic sign field (`dist/id-field-browser.js`, bundled via Vite).
- * Self-contained ESM: iD can `import()` it without resolving npm packages like `opening_hours`.
+ * Self-contained ESM: iD can `import()` it without resolving npm packages.
  */
 export { countries } from './data-definitions/countryDefinitions.js'
 export { getValuePromptInputAttributes } from './data-definitions/valuePromptFormats.js'

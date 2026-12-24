@@ -1,46 +1,39 @@
-import opening_hours from 'opening_hours'
+/** Only weekdays, holidays and times: `Mo-Fr 6-18:15 h`. Months, comments and typos stay as typed. */
+const timeRestrictionRegex =
+  /^(?:(?:Mo|Tu|We|Th|Fr|Sa|Su|PH|SH|off|h|Uhr)(?![a-z])|[\d\s:.,;–-])+$/i
+
+const timeRangeRegex =
+  /(?<![\d:.])(\d{1,2})(?:[:.](\d{2}))?\s*[-–]\s*(\d{1,2})(?:[:.](\d{2}))?(?![\d:.])(?:\s*(?:h|Uhr)\b)?/gi
 
 /**
- * `6-18:15` → `6:00-18:15`. The plate format drops `:00`, but opening_hours reads no range with minutes
- * on one side only.
+ * Does without the `opening_hours` library, which is larger than all catalogues together. The app only
+ * loads it to check what somebody types.
  */
-const expandMixedTimeRanges = (value: string) => {
-  return value
-    .replace(/(?<![\d:.])(\d{1,2})(\s*-\s*\d{1,2}:\d{2})(?!\d)/g, '$1:00$2')
-    .replace(/(?<!\d)(\d{1,2}:\d{2}\s*-\s*\d{1,2})(?![\d:.])/g, '$1:00')
+const normalizeTimeRestriction = (
+  value: string,
+  formatTime: (hour: string, minute: string) => string,
+) => {
+  const trimmed = value.trim()
+  if (!timeRestrictionRegex.test(trimmed)) return trimmed
+
+  return trimmed
+    .replace(
+      timeRangeRegex,
+      (_, fromHour, fromMinute = '00', toHour, toMinute = '00') =>
+        `${formatTime(fromHour, fromMinute)}-${formatTime(toHour, toMinute)}`,
+    )
+    .replace(/\s*,\s*(?=\d)/g, ',')
+    .replace(/\b(?:mo|tu|we|th|fr|sa|su)\b/g, (day) => day.charAt(0).toUpperCase() + day.slice(1))
 }
 
-const cleanWithOpeningHours = (value: string) => {
-  const trimmed = expandMixedTimeRanges(value.trim())
-  if (!trimmed) return null
-
-  try {
-    return new opening_hours(trimmed, undefined, 0).prettifyValue()
-  } catch {
-    return null
-  }
-}
-
-const simplifyForTrafficSignValue = (value: string) => {
-  return value
-    .replaceAll('01:', '1:')
-    .replaceAll('02:', '2:')
-    .replaceAll('03:', '3:')
-    .replaceAll('04:', '4:')
-    .replaceAll('05:', '5:')
-    .replaceAll('06:', '6:')
-    .replaceAll('07:', '7:')
-    .replaceAll('08:', '8:')
-    .replaceAll('09:', '9:')
-    .replaceAll(':00', '')
-}
-
+/** `06:00-18:15` → `6-18:15`, as printed on the sign */
 export const normalizePlateTimeRestriction = (value: string) => {
-  const cleaned = cleanWithOpeningHours(value)
-  if (!cleaned) return value.trim()
-  return simplifyForTrafficSignValue(cleaned)
+  return normalizeTimeRestriction(value, (hour, minute) => {
+    return minute === '00' ? String(Number(hour)) : `${Number(hour)}:${minute}`
+  })
 }
 
+/** `6-18:15` → `06:00-18:15` */
 export const normalizeConditionalTimeRestriction = (value: string) => {
-  return cleanWithOpeningHours(value) ?? value.trim()
+  return normalizeTimeRestriction(value, (hour, minute) => `${hour.padStart(2, '0')}:${minute}`)
 }

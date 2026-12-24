@@ -31,6 +31,10 @@ const svgDimensionMaps = {
 export const isSignSvgMissing = (sign: SignWithImage): boolean =>
   'image' in sign && isSignImageMissing(sign.image)
 
+const hasSvg = (countryPrefix: CountryPrefixType, svgName: string | undefined) => {
+  return svgName !== undefined && Object.hasOwn(svgDimensionMaps[countryPrefix], svgName)
+}
+
 /**
  * A string is resolved like the `svgName` of `trafficSignTagToSigns()`, so `hasBundledSvg('DE',
  * '274.1[20]')` matches `hasBundledSvg('DE', sign)` for the parsed sign. Unrecognized values have
@@ -44,11 +48,14 @@ export const hasBundledSvg = (
     typeof signOrOsmValuePart === 'string'
       ? svgNameOfString(countryPrefix, signOrOsmValuePart)
       : svgNameOfSign(countryPrefix, signOrOsmValuePart)
-  return svgName !== undefined && Object.hasOwn(svgDimensionMaps[countryPrefix], svgName)
+  return hasSvg(countryPrefix, svgName)
 }
 
-/** No bundled SVG in the tool (missing file), regardless of wiki flag. */
+/**
+ * No bundled SVG in the tool (missing file), regardless of wiki flag.
+ * Does not use `hasBundledSvg()`, which brings the catalogues of all countries to parse strings.
+ */
 export const isSignSvgUnavailable = (
   countryPrefix: CountryPrefixType,
   sign: SignWithImage,
-): boolean => isSignSvgMissing(sign) || !hasBundledSvg(countryPrefix, sign)
+): boolean => isSignSvgMissing(sign) || !hasSvg(countryPrefix, svgNameOfSign(countryPrefix, sign))

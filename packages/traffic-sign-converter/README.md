@@ -125,7 +125,7 @@ TILDA's Lua sanitizer implements the `safe` rules a second time; the shared case
 
 ### Without loading every catalogue
 
-The main entry loads the catalogues of all countries. `@osm-traffic-signs/converter/validate` imports none: pass the catalogue you need. The catalogue array is cached by identity, so pass the same array on every call. The entry still bundles `opening_hours` (about 1 MB), which formats time plates like `1040-30[6-18]`.
+The main entry loads the catalogues of all countries. `@osm-traffic-signs/converter/validate` imports none: pass the catalogue you need. The catalogue array is cached by identity, so pass the same array on every call.
 
 ```ts
 import { trafficSignData } from '@osm-traffic-signs/converter/data/DE'
@@ -141,7 +141,7 @@ trafficSignTagToSignsWithCatalogue('DE:237', 'DE', trafficSignData)
 
 ## Browser build (iD traffic sign field)
 
-For editors that load the converter at runtime without a bundler, the package ships a self-contained, minified ESM build. It has no bare imports (`opening_hours` is bundled).
+For editors that load the converter at runtime without a bundler, the package ships a self-contained, minified ESM build. It has no bare imports.
 
 | Import                                          | File                       | Content                                                                                             |
 | ----------------------------------------------- | -------------------------- | --------------------------------------------------------------------------------------------------- |

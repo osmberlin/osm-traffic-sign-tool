@@ -25,8 +25,13 @@ describe('normalizeTimeRestriction', () => {
       )
     })
 
-    test('returns input unchanged when opening_hours parsing fails', () => {
+    test('keeps text that is more than weekdays and times', () => {
       expect(normalizePlateTimeRestriction('Su foo-22:00')).toBe('Su foo-22:00')
+      expect(normalizePlateTimeRestriction('Apr 1-Sep 30')).toBe('Apr 1-Sep 30')
+    })
+
+    test('keeps midnight readable', () => {
+      expect(normalizePlateTimeRestriction('00:00-05:00')).toBe('0-5')
     })
 
     test('reads back its own output with minutes on one side', () => {
@@ -46,16 +51,19 @@ describe('normalizeTimeRestriction', () => {
       expect(normalizeConditionalTimeRestriction('6:30-18:15')).toBe('06:30-18:15')
     })
 
-    test('normalizes multi-range opening_hours expressions to canonical format', () => {
+    test('normalizes several ranges and weekdays', () => {
       expect(normalizeConditionalTimeRestriction('Mo-Sa 8:00-11:00,16:00-18:00')).toBe(
         'Mo-Sa 08:00-11:00,16:00-18:00',
       )
       expect(normalizeConditionalTimeRestriction('PH off;Mo-Sa 8:30-11:30,16:00-18:00')).toBe(
-        'PH off;Mo-Sa 8:30-11:30,16:00-18:00',
+        'PH off;Mo-Sa 08:30-11:30,16:00-18:00',
       )
     })
 
-    test('returns input unchanged when opening_hours parsing fails', () => {
+    test('keeps text that is more than weekdays and times', () => {
+      expect(normalizeConditionalTimeRestriction('14-19 h an Feiertagen')).toBe(
+        '14-19 h an Feiertagen',
+      )
       expect(normalizeConditionalTimeRestriction('Su foo-22:00')).toBe('Su foo-22:00')
     })
 
@@ -64,6 +72,9 @@ describe('normalizeTimeRestriction', () => {
       ['8:30-9', '08:30-09:00'],
       ['Mo-Sa 8:30-9,16-18:30', 'Mo-Sa 08:30-09:00,16:00-18:30'],
       ['Su 6-22:00', 'Su 06:00-22:00'],
+      ['Su,PH 6-18 h', 'Su,PH 06:00-18:00'],
+      ['mo-fr 8.30 – 18 Uhr', 'Mo-Fr 08:30-18:00'],
+      ['6 - 9 , 15-18', '06:00-09:00,15:00-18:00'],
     ])('expands a range with minutes on one side: %s', (input, output) => {
       expect(normalizeConditionalTimeRestriction(input)).toBe(output)
     })
@@ -114,8 +125,9 @@ describe('normalizeTimeRestriction', () => {
         value: String(sign.signValue),
       }))
 
-    test.each(defaults)('keeps default conditional value unchanged for $signId', ({ value }) => {
-      expect(normalizeConditionalTimeRestriction(value)).toBe(value)
+    test.each(defaults)('only pads the hours of the default for $signId', ({ value }) => {
+      const padded = value.replace(/(?<!\d)\d:\d\d/g, '0$&')
+      expect(normalizeConditionalTimeRestriction(value)).toBe(padded)
     })
 
     test.each(defaults)('is idempotent for conditional normalization on $signId', ({ value }) => {
