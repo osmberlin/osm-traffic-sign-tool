@@ -2,11 +2,8 @@ import { useCatalogueHtmlLang } from '@app/app/(signs)/_components/store/Country
 import { contentPreClass } from '@app/app/_components/layout/ContentTable'
 import { inlineCodeClass } from '@app/app/_components/layout/proseClasses'
 import * as m from '@app/paraglide/messages'
-import {
-  getSignWithRedirects,
-  trafficSignTagToSigns,
-  type CountryPrefixType,
-} from '@osm-traffic-signs/converter'
+import { trafficSignTagToSigns } from '@app/src/features/catalogue/catalogue'
+import { type CountryPrefixType } from '@osm-traffic-signs/converter'
 import { clsx } from 'clsx'
 
 type Props = {
@@ -30,9 +27,6 @@ export const TaginfoRowDebug = ({ value, countryPrefix }: Props) => {
   return (
     <div className="space-y-2" lang={catalogueLang}>
       {signs.map((sign) => {
-        const config = sign.recognized
-          ? getSignWithRedirects(sign.osmValuePart, countryPrefix)
-          : sign
         const label = sign.signId ?? sign.osmValuePart
 
         return (
@@ -58,7 +52,7 @@ export const TaginfoRowDebug = ({ value, countryPrefix }: Props) => {
                 'border-t border-stone-400/50 px-2 py-2 text-stone-800',
               )}
             >
-              {JSON.stringify(config, undefined, 2)}
+              {JSON.stringify(sign, undefined, 2)}
             </pre>
           </details>
         )

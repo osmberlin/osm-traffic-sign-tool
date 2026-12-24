@@ -1,8 +1,8 @@
+import { trafficSignTagToSigns } from '@app/src/features/catalogue/catalogue'
 import {
   GEOMETRY_TYPES,
   signsToComments,
   signsToTags,
-  trafficSignTagToSigns,
   type CountryPrefixType,
   type SignComentType,
 } from '@osm-traffic-signs/converter'

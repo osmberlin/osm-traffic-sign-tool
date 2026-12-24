@@ -1,8 +1,5 @@
-import {
-  type CountryPrefixType,
-  type SignStateType,
-  trafficSignTagToSigns,
-} from '@osm-traffic-signs/converter'
+import { trafficSignTagToSigns } from '@app/src/features/catalogue/catalogue'
+import { type CountryPrefixType, type SignStateType } from '@osm-traffic-signs/converter'
 
 /**
  * Reads search input as a `traffic_sign` value, like `DE:250,1020-30` or `traffic_sign=DE:250;DE:1022-10`.

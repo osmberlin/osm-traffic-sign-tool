@@ -1,3 +1,4 @@
+import { trafficSignTagToSigns } from '@app/src/features/catalogue/catalogue'
 import { serializeAnswersParam } from '@app/src/features/searchParams/answersParam'
 import {
   resolveMergedAnswers,
@@ -9,7 +10,6 @@ import {
   type CountryPrefixType,
   QuestionAnswersBySign,
   SignStateType,
-  trafficSignTagToSigns,
 } from '@osm-traffic-signs/converter'
 import { useNavigate, useSearch } from '@tanstack/react-router'
 import { useRef } from 'react'

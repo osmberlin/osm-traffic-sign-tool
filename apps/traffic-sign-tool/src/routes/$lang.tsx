@@ -1,3 +1,4 @@
+import { loadCatalogue } from '@app/src/features/catalogue/catalogue'
 import { isSupportedLang } from '@app/src/features/routing/lang'
 import { deSearchSchema } from '@app/src/features/searchParams/deSearch'
 import type { CountryPrefixType } from '@osm-traffic-signs/converter'
@@ -10,7 +11,7 @@ import { createFileRoute, notFound, Outlet, redirect } from '@tanstack/react-rou
  * UI locale is managed separately by Paraglide + `useUiLocale` (localStorage).
  */
 export const Route = createFileRoute('/$lang')({
-  beforeLoad: ({ location, params }) => {
+  beforeLoad: async ({ location, params }) => {
     if (!isSupportedLang(params.lang)) {
       throw notFound()
     }
@@ -24,6 +25,7 @@ export const Route = createFileRoute('/$lang')({
       })
     }
 
+    await loadCatalogue(params.lang)
     return { countryPrefix: params.lang as CountryPrefixType }
   },
   validateSearch: deSearchSchema,

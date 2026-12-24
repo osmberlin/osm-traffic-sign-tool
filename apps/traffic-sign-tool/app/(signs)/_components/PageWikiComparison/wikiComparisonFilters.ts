@@ -1,3 +1,4 @@
+import { trafficSignTagToSigns } from '@app/src/features/catalogue/catalogue'
 import type { WikiSign } from '@internal/wiki'
 import {
   filterSignsByFocus,
@@ -5,7 +6,6 @@ import {
   isAllFocus,
   isSignSvgMissing,
   isSignSvgUnavailable,
-  trafficSignTagToSigns,
   type CountryPrefixType,
   type FocusArea,
   type FocusFilterCounts,

@@ -1,3 +1,4 @@
+import { trafficSignTagToSigns } from '@app/src/features/catalogue/catalogue'
 import type { CombinationQaFilter } from '@app/src/features/searchParams/deSearch'
 import {
   type CountryPrefixType,
@@ -5,7 +6,6 @@ import {
   type SignStateType,
   type SignType,
   signsToTrafficSignTagValue,
-  trafficSignTagToSigns,
 } from '@osm-traffic-signs/converter'
 
 export type CombinationBlockReason = 'no_modifiers' | 'incompatible_modifier'

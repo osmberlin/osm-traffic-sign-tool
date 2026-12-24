@@ -1,12 +1,17 @@
 import { useCatalogueHtmlLang } from '@app/app/(signs)/_components/store/CountryPrefixContext'
 import { useParamSigns } from '@app/app/(signs)/_components/store/useParamSigns.search'
-import { ConditionalOpeningHoursValidationFeedback } from '@app/src/features/validation/ConditionalOpeningHoursValidationFeedback'
 import {
   getValuePromptInputAttributes,
+  isOpeningHoursValuePromptFormat,
   SignStateType,
   type ValuePrompt,
 } from '@osm-traffic-signs/converter'
-import { useEffect, useId, useState } from 'react'
+import { lazy, Suspense, useEffect, useId, useState } from 'react'
+
+// Brings the `opening_hours` library, which only signs with a time need
+const ConditionalOpeningHoursValidationFeedback = lazy(
+  () => import('@app/src/features/validation/ConditionalOpeningHoursValidationFeedback'),
+)
 
 type Props = {
   sign: SignStateType
@@ -89,10 +94,11 @@ const SelectedSignValuePromptFields = ({
         value={inputValue}
         className="block w-full rounded-md border-0 px-1 py-1.5 text-center text-gray-900 shadow-xs ring-1 ring-gray-300 ring-inset placeholder:text-gray-400 focus:ring-2 focus:ring-indigo-600 focus:ring-inset sm:leading-6"
       />
-      <ConditionalOpeningHoursValidationFeedback
-        format={sign.valuePrompt.format}
-        inputValue={String(inputValue ?? '')}
-      />
+      {isOpeningHoursValuePromptFormat(sign.valuePrompt.format) && (
+        <Suspense>
+          <ConditionalOpeningHoursValidationFeedback inputValue={String(inputValue ?? '')} />
+        </Suspense>
+      )}
     </form>
   )
 }

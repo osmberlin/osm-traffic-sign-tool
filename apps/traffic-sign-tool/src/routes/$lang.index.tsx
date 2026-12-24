@@ -1,5 +1,6 @@
 import { PageApp } from '@app/app/(signs)/_components/PageApp'
 import * as m from '@app/paraglide/messages'
+import { getCatalogue } from '@app/src/features/catalogue/catalogue'
 import {
   answersSearchEqual,
   serializeAnswersParam,
@@ -7,7 +8,7 @@ import {
 import { resolveMergedAnswers } from '@app/src/features/searchParams/answersStorage'
 import { deSearchSchema, parseSignsParam } from '@app/src/features/searchParams/deSearch'
 import { buildPageHead, catalogueHomeUrl, hasDeSearchParams } from '@app/src/features/seo/seoHead'
-import { type CountryPrefixType, countryDefinitions } from '@osm-traffic-signs/converter'
+import { type CountryPrefixType } from '@osm-traffic-signs/converter'
 import { createFileRoute, redirect } from '@tanstack/react-router'
 
 function LangIndexRouteComponent() {
@@ -40,7 +41,7 @@ export const Route = createFileRoute('/$lang/')({
       })
     }
   },
-  loader: ({ context }) => countryDefinitions[context.countryPrefix],
+  loader: ({ context }) => getCatalogue(context.countryPrefix),
   validateSearch: deSearchSchema,
   head: ({ match }) => {
     const head = buildPageHead({ title: m.header_title() })

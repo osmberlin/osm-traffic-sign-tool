@@ -8,9 +8,10 @@ import {
   ContentTableRow,
 } from '@app/app/_components/layout/ContentTable'
 import * as m from '@app/paraglide/messages'
+import { trafficSignTagToSigns } from '@app/src/features/catalogue/catalogue'
 import { useCurrentLang } from '@app/src/features/routing/useCurrentLang'
 import { trafficSignsWiki } from '@internal/wiki'
-import { SignStateType, trafficSignTagToSigns } from '@osm-traffic-signs/converter'
+import { SignStateType } from '@osm-traffic-signs/converter'
 import { clsx } from 'clsx'
 import { PackageSvgTrafficSign } from '../../_components/PackageSvgTrafficSign'
 import { Tablelize } from './_components/Tablelize'

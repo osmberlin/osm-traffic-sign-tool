@@ -4,8 +4,7 @@ import { isDev } from '@app/app/_components/utils/isDev'
 import { catalogueHtmlLang } from '@app/src/features/routing/lang'
 import {
   createSvgImportname,
-  hasBundledSvg,
-  isSignSvgMissing,
+  isSignSvgUnavailable,
   SignStateType,
   SignType,
 } from '@osm-traffic-signs/converter'
@@ -20,7 +19,7 @@ type Props = {
 export const PackageSvgTrafficSign = ({ sign, className, showSignKey }: Props) => {
   const { countryPrefix } = useCountryPrefix()
 
-  const svgMissing = isSignSvgMissing(sign) || !hasBundledSvg(countryPrefix, sign)
+  const svgMissing = isSignSvgUnavailable(countryPrefix, sign)
   const filename =
     'svgName' in sign && !!sign.svgName
       ? sign.svgName

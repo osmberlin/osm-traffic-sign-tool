@@ -37,6 +37,31 @@ export default defineConfig({
       env: {
         browser: true,
       },
+      rules: {
+        // One of these brings the catalogues of all countries into the bundle of every page
+        'eslint/no-restricted-imports': [
+          'error',
+          {
+            paths: [
+              {
+                name: '@osm-traffic-signs/converter',
+                importNames: [
+                  'countryDefinitionMap',
+                  'countryDefinitions',
+                  'getRedirectsForSign',
+                  'getSignRelation',
+                  'getSignWithRedirects',
+                  'hasBundledSvg',
+                  'tagsToSigns',
+                  'trafficSignTagToSigns',
+                  'validateTrafficSignValue',
+                ],
+                message: 'Use `getCatalogue` or `trafficSignTagToSigns` of features/catalogue.',
+              },
+            ],
+          },
+        ],
+      },
     },
     {
       files: ['**/*.{test,spec}.{ts,tsx,js,jsx}'],

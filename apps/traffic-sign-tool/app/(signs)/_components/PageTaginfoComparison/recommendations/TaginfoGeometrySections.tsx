@@ -1,10 +1,10 @@
 import { useCountryPrefix } from '@app/app/(signs)/_components/store/CountryPrefixContext'
+import { trafficSignTagToSigns } from '@app/src/features/catalogue/catalogue'
 import { getGeometryLabel } from '@app/src/features/i18n/geometryLabels'
 import {
   GEOMETRY_TYPES,
   signsToComments,
   signsToTags,
-  trafficSignTagToSigns,
   type CountryPrefixType,
   type GeometryType,
 } from '@osm-traffic-signs/converter'

@@ -1,6 +1,6 @@
 import { SelectedSignImage } from '@app/app/(signs)/_components/PageApp/selectedSigns/SelectedSignImage'
 import { useCountryPrefix } from '@app/app/(signs)/_components/store/CountryPrefixContext'
-import { trafficSignTagToSigns } from '@osm-traffic-signs/converter'
+import { trafficSignTagToSigns } from '@app/src/features/catalogue/catalogue'
 
 type Props = { value: string }
 

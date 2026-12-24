@@ -1,18 +1,21 @@
 import { useCountryPrefix } from '@app/app/(signs)/_components/store/CountryPrefixContext'
 import { useParamSigns } from '@app/app/(signs)/_components/store/useParamSigns.search'
 import * as m from '@app/paraglide/messages'
-import { getRedirectsForSign, signsToTopLevelComments } from '@osm-traffic-signs/converter'
+import { getCatalogue } from '@app/src/features/catalogue/catalogue'
+import { signsToTopLevelComments } from '@osm-traffic-signs/converter'
 import { CommentsMap } from './ResultTagRecommendations/CommentsMap'
 
 export const ResultComments = () => {
   const { paramSigns } = useParamSigns()
   const { countryPrefix } = useCountryPrefix()
+  const catalogue = getCatalogue(countryPrefix)
   const signsCommentsMap = signsToTopLevelComments(paramSigns)
 
   const commentsMapWithRedirects = new Map(signsCommentsMap)
 
   paramSigns.forEach((sign) => {
-    const redirects = getRedirectsForSign(sign.osmValuePart, countryPrefix)
+    const catalogueSign = catalogue.find(({ osmValuePart }) => osmValuePart === sign.osmValuePart)
+    const redirects = catalogueSign?.redirects?.map((redirect) => redirect.from) ?? []
     const hasRedirectInfo = sign.matchdByAlternativeKey || redirects.length > 0
 
     if (hasRedirectInfo) {

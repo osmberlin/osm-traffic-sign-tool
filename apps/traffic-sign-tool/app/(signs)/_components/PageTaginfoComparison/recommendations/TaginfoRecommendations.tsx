@@ -1,8 +1,8 @@
 import { useCountryPrefix } from '@app/app/(signs)/_components/store/CountryPrefixContext'
 import { Tag } from '@app/app/(signs)/_components/wiki/Tag'
+import { trafficSignTagToSigns } from '@app/src/features/catalogue/catalogue'
 import {
   signsToTags,
-  trafficSignTagToSigns,
   type CountryPrefixType,
   type GeometryType,
 } from '@osm-traffic-signs/converter'

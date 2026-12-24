@@ -1,3 +1,4 @@
+import { trafficSignTagToSigns } from '@app/src/features/catalogue/catalogue'
 import {
   CountryPrefixType,
   focusAreas,
@@ -8,7 +9,6 @@ import {
   taggingSuggestionsQaFilters,
   type QuestionsQaFilter,
   type TaggingSuggestionsQaFilter,
-  trafficSignTagToSigns,
 } from '@osm-traffic-signs/converter'
 import { z } from 'zod'
 import { coerceAnswersSearchParam } from './answersParam'

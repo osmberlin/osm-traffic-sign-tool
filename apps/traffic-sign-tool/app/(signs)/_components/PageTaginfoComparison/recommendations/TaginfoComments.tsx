@@ -8,9 +8,9 @@ import {
   proseLightClass,
 } from '@app/app/_components/layout/proseClasses'
 import * as m from '@app/paraglide/messages'
+import { trafficSignTagToSigns } from '@app/src/features/catalogue/catalogue'
 import {
   signsToComments,
-  trafficSignTagToSigns,
   type GeometryType,
   type SignComentType,
 } from '@osm-traffic-signs/converter'

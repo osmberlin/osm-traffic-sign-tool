@@ -126,7 +126,7 @@ describe('SelectedSignValuePrompt', () => {
     await user.clear(input)
     await user.type(input, 'Di-So+12:00-13:00')
 
-    expect(screen.getByRole('alert')).toBeTruthy()
+    expect(await screen.findByRole('alert')).toBeTruthy()
   })
 
   test('clears error feedback for valid opening_hours input', async () => {
@@ -137,7 +137,7 @@ describe('SelectedSignValuePrompt', () => {
     const input = screen.getByRole('textbox')
     await user.clear(input)
     await user.type(input, 'Di-So+12:00-13:00')
-    expect(screen.getByRole('alert')).toBeTruthy()
+    expect(await screen.findByRole('alert')).toBeTruthy()
 
     await user.clear(input)
     await user.type(input, 'Mo-Fr 16:00-18:00; PH off')

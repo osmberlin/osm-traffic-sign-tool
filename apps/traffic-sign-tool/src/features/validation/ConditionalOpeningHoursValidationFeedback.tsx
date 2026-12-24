@@ -6,8 +6,6 @@ import { ParaglideMessage } from '@inlang/paraglide-js-react'
 import {
   validateConditionalOpeningHours,
   type ConditionalValidationResult,
-  isOpeningHoursValuePromptFormat,
-  type ValuePromptFormat,
 } from '@osm-traffic-signs/converter'
 import type { ReactNode } from 'react'
 
@@ -20,7 +18,6 @@ const openingHoursWikiMarkup = {
 }
 
 type Props = {
-  format: ValuePromptFormat
   inputValue: string
 }
 
@@ -55,7 +52,7 @@ const ValidationMessageList = ({ validation }: { validation: ConditionalValidati
   )
 }
 
-export const ConditionalOpeningHoursValidationFeedback = ({ format, inputValue }: Props) => {
+export default function ConditionalOpeningHoursValidationFeedback({ inputValue }: Props) {
   const { countryPrefix } = useCountryPrefix()
   const uiLocale = useUiLocale()
 
@@ -63,10 +60,6 @@ export const ConditionalOpeningHoursValidationFeedback = ({ format, inputValue }
     requestedLocale: uiLocale,
     countryCode: countryPrefix.toLowerCase(),
   })
-
-  if (!isOpeningHoursValuePromptFormat(format)) {
-    return null
-  }
 
   return (
     <>
