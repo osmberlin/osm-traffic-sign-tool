@@ -686,4 +686,200 @@ export const _hazard: SignType[] = withHazardNodeTagging([
       licence: 'Public Domain',
     },
   },
+  {
+    osmValuePart: '105-10',
+    signId: '105-10',
+    name: 'Zeichen 105-10',
+    descriptiveName: 'Doppelkurve – zunächst links',
+    description: null,
+    kind: 'traffic_sign',
+    tagRecommendationsByGeometry: [
+      { geometries: ['way'], uniqueTags: [{ key: 'hazard', value: 'curves' }] },
+    ],
+    catalogue: { signCategory: 'hazard_sign', focus: { all: true } },
+    image: {
+      kind: 'remote',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Zeichen_105-10_-_Doppelkurve_(zunächst_links),_StVO_1992.svg',
+      licence: 'Public Domain',
+    },
+  },
+  {
+    osmValuePart: '105-20',
+    signId: '105-20',
+    name: 'Zeichen 105-20',
+    descriptiveName: 'Doppelkurve – zunächst rechts',
+    description: null,
+    kind: 'traffic_sign',
+    tagRecommendationsByGeometry: [
+      { geometries: ['way'], uniqueTags: [{ key: 'hazard', value: 'curves' }] },
+    ],
+    catalogue: { signCategory: 'hazard_sign', focus: { all: true } },
+    image: {
+      kind: 'remote',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Zeichen_105-20_-_Doppelkurve_(zunächst_rechts),_StVO_1992.svg',
+      licence: 'Public Domain',
+    },
+  },
+  {
+    osmValuePart: '112',
+    signId: '112',
+    name: 'Zeichen 112',
+    descriptiveName: 'Unebene Fahrbahn',
+    description: null,
+    kind: 'traffic_sign',
+    tagRecommendationsByGeometry: [
+      { geometries: ['way'], uniqueTags: [{ key: 'hazard', value: 'bump' }] },
+    ],
+    catalogue: { signCategory: 'hazard_sign', focus: { all: true } },
+    image: {
+      kind: 'remote',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Zeichen_112_–_Unebene_Fahrbahn,_StVO_1970.svg',
+      licence: 'Public Domain',
+    },
+  },
+  {
+    osmValuePart: '120',
+    signId: '120',
+    name: 'Zeichen 120',
+    descriptiveName: 'Verengte Fahrbahn',
+    description: null,
+    kind: 'traffic_sign',
+    tagRecommendationsByGeometry: [
+      { geometries: ['way'], uniqueTags: [{ key: 'hazard', value: 'road_narrows' }] },
+    ],
+    catalogue: { signCategory: 'hazard_sign', focus: { all: true } },
+    image: {
+      kind: 'remote',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Zeichen_120_-_Verengte_Fahrbahn,_StVO_1970.svg',
+      licence: 'Public Domain',
+    },
+  },
+  {
+    osmValuePart: '121-10',
+    signId: '121-10',
+    name: 'Zeichen 121-10',
+    descriptiveName: 'Einseitig verengte Fahrbahn – Verengung rechts',
+    description: null,
+    kind: 'traffic_sign',
+    tagRecommendationsByGeometry: [
+      { geometries: ['way'], uniqueTags: [{ key: 'hazard', value: 'road_narrows' }] },
+    ],
+    catalogue: { signCategory: 'hazard_sign', focus: { all: true } },
+    image: {
+      kind: 'remote',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Zeichen_121-10_-_einseitig_(rechts)_verengte_Fahrbahn,_StVO_1992.svg',
+      licence: 'Public Domain',
+    },
+  },
+  {
+    osmValuePart: '121-20',
+    signId: '121-20',
+    name: 'Zeichen 121-20',
+    descriptiveName: 'Einseitig verengte Fahrbahn – Verengung links',
+    description: null,
+    kind: 'traffic_sign',
+    tagRecommendationsByGeometry: [
+      { geometries: ['way'], uniqueTags: [{ key: 'hazard', value: 'road_narrows' }] },
+    ],
+    catalogue: { signCategory: 'hazard_sign', focus: { all: true } },
+    image: {
+      kind: 'remote',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Zeichen_121-20_-_einseitig_(links)_verengte_Fahrbahn,_StVO_1992.svg',
+      licence: 'Public Domain',
+    },
+  },
+  {
+    osmValuePart: '131',
+    signId: '131',
+    name: 'Zeichen 131',
+    descriptiveName: 'Lichtzeichenanlage',
+    description: null,
+    kind: 'traffic_sign',
+    tagRecommendationsByGeometry: [
+      { geometries: ['way'], uniqueTags: [{ key: 'hazard', value: 'traffic_signals' }] },
+    ],
+    catalogue: { signCategory: 'hazard_sign', focus: { all: true } },
+    image: {
+      kind: 'remote',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Zeichen_131_-_Lichtzeichenanlage,_StVO_1970.svg',
+      licence: 'Public Domain',
+    },
+  },
+  {
+    osmValuePart: '133-10',
+    signId: '133-10',
+    name: 'Zeichen 133-10',
+    descriptiveName: 'Fußgänger – Aufstellung rechts',
+    description: null,
+    kind: 'traffic_sign',
+    tagRecommendationsByGeometry: [
+      { geometries: ['way'], uniqueTags: [{ key: 'hazard', value: 'pedestrians' }] },
+    ],
+    catalogue: { signCategory: 'hazard_sign', focus: { bike_foot: true } },
+    image: {
+      kind: 'remote',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Zeichen_133-10_-_Fußgänger_(Aufstellung_rechts),_StVO_1992.svg',
+      licence: 'Public Domain',
+    },
+  },
+  {
+    osmValuePart: '145-52',
+    signId: '145-52',
+    name: 'Zeichen 145-52',
+    descriptiveName: 'Unzureichendes Lichtraumprofil',
+    description: null,
+    kind: 'traffic_sign',
+    tagRecommendationsByGeometry: [
+      { geometries: ['way'], uniqueTags: [{ key: 'hazard', value: 'yes' }] },
+    ],
+    comments: [
+      {
+        lang: 'de',
+        comment:
+          'Für dieses Verkehrszeichen scheint kein etablierter `hazard=*` ([Key:hazard]) vorzuliegen.',
+      },
+    ],
+    compatibility: { canReceiveModifiers: false },
+    catalogue: { signCategory: 'hazard_sign', focus: { all: true } },
+    image: {
+      kind: 'remote',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Zeichen_145-52_-_Unzureichendes_Lichtraumprofil,_StVO_2013.svg',
+      licence: 'Public Domain',
+    },
+  },
+  {
+    osmValuePart: '151',
+    signId: '151',
+    name: 'Zeichen 151',
+    descriptiveName: 'Bahnübergang',
+    description: null,
+    kind: 'traffic_sign',
+    tagRecommendationsByGeometry: [
+      { geometries: ['way'], uniqueTags: [{ key: 'hazard', value: 'yes' }] },
+    ],
+    comments: [
+      {
+        lang: 'de',
+        comment:
+          'Für dieses Verkehrszeichen scheint kein etablierter `hazard=*` ([Key:hazard]) vorzuliegen.',
+      },
+    ],
+    compatibility: { canReceiveModifiers: false },
+    catalogue: { signCategory: 'hazard_sign', focus: { all: true } },
+    image: {
+      kind: 'remote',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Zeichen_151_-_Bahnübergang,_StVO_2013.svg',
+      licence: 'Public Domain',
+    },
+  },
 ])

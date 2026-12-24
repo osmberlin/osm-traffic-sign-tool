@@ -815,4 +815,296 @@ export const trafficSignDataDE: SignType[] = [
       licence: 'Public Domain',
     },
   },
+  {
+    osmValuePart: '208',
+    signId: '208',
+    name: 'Zeichen 208',
+    descriptiveName: 'Vorrang des Gegenverkehrs',
+    description: null,
+    kind: 'traffic_sign',
+    tagRecommendationsByGeometry: [
+      {
+        geometries: ['way'],
+        uniqueTags: [{ key: 'priority', value: 'backward' }],
+        optionalTags: [{ key: 'priority', value: 'forward' }],
+      },
+    ],
+    comments: [
+      {
+        lang: 'de',
+        comment:
+          'Der Wert von `priority=*` hängt von der Zeichenrichtung der OSM-Linie ab, siehe [DE:Key:priority](https://wiki.openstreetmap.org/wiki/DE:Key:priority).',
+      },
+    ],
+    compatibility: { canReceiveModifiers: false },
+    catalogue: { signCategory: 'traffic_sign', focus: { all: true } },
+    image: {
+      kind: 'remote',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Zeichen_208_-_Dem_Gegenverkehr_Vorrang_gewähren!_600x600,_StVO_1992.svg',
+      licence: 'Public Domain',
+    },
+  },
+  {
+    osmValuePart: '308',
+    signId: '308',
+    name: 'Zeichen 308',
+    descriptiveName: 'Vorrang vor dem Gegenverkehr',
+    description: null,
+    kind: 'traffic_sign',
+    tagRecommendationsByGeometry: [
+      {
+        geometries: ['way'],
+        uniqueTags: [{ key: 'priority', value: 'forward' }],
+        optionalTags: [{ key: 'priority', value: 'backward' }],
+      },
+    ],
+    comments: [
+      {
+        lang: 'de',
+        comment:
+          'Der Wert von `priority=*` hängt von der Zeichenrichtung der OSM-Linie ab, siehe [DE:Key:priority](https://wiki.openstreetmap.org/wiki/DE:Key:priority).',
+      },
+    ],
+    compatibility: { canReceiveModifiers: false },
+    catalogue: { signCategory: 'traffic_sign', focus: { all: true } },
+    image: {
+      kind: 'remote',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Zeichen_308_-_Vorrang_vor_dem_Gegenverkehr,_StVO_1992.svg',
+      licence: 'Public Domain',
+    },
+  },
+  {
+    osmValuePart: '209',
+    signId: '209',
+    name: 'Zeichen 209',
+    descriptiveName: 'Vorgeschriebene Fahrtrichtung – rechts',
+    description: null,
+    kind: 'traffic_sign',
+    tagRecommendationsByGeometry: [
+      {
+        geometries: ['relation'],
+        uniqueTags: [
+          { key: 'type', value: 'restriction' },
+          { key: 'restriction', value: 'only_right_turn' },
+        ],
+      },
+    ],
+    comments: [
+      {
+        lang: 'de',
+        comment:
+          'Wird als Abbiegebeschränkung mit den Rollen `from`, `via` und `to` erfasst, Ausnahmen mit `except=*`, siehe [DE:Relation:restriction](https://wiki.openstreetmap.org/wiki/DE:Relation:restriction).',
+      },
+    ],
+    catalogue: { signCategory: 'traffic_sign', focus: { all: true } },
+    image: {
+      kind: 'remote',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Zeichen_209_-_Vorgeschriebene_Fahrtrichtung,_rechts,_StVO_2017.svg',
+      licence: 'Public Domain',
+    },
+  },
+  {
+    osmValuePart: '209-10',
+    signId: '209-10',
+    name: 'Zeichen 209-10',
+    descriptiveName: 'Vorgeschriebene Fahrtrichtung – links',
+    description: null,
+    kind: 'traffic_sign',
+    tagRecommendationsByGeometry: [
+      {
+        geometries: ['relation'],
+        uniqueTags: [
+          { key: 'type', value: 'restriction' },
+          { key: 'restriction', value: 'only_left_turn' },
+        ],
+      },
+    ],
+    comments: [
+      {
+        lang: 'de',
+        comment:
+          'Wird als Abbiegebeschränkung mit den Rollen `from`, `via` und `to` erfasst, Ausnahmen mit `except=*`, siehe [DE:Relation:restriction](https://wiki.openstreetmap.org/wiki/DE:Relation:restriction).',
+      },
+    ],
+    catalogue: { signCategory: 'traffic_sign', focus: { all: true } },
+    image: {
+      kind: 'remote',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Zeichen_209-10_-_Vorgeschriebene_Fahrtrichtung,_links,_StVO_2017.svg',
+      licence: 'Public Domain',
+    },
+  },
+  {
+    osmValuePart: '209-30',
+    signId: '209-30',
+    name: 'Zeichen 209-30',
+    descriptiveName: 'Vorgeschriebene Fahrtrichtung – geradeaus',
+    description: null,
+    kind: 'traffic_sign',
+    tagRecommendationsByGeometry: [
+      {
+        geometries: ['relation'],
+        uniqueTags: [
+          { key: 'type', value: 'restriction' },
+          { key: 'restriction', value: 'only_straight_on' },
+        ],
+      },
+    ],
+    comments: [
+      {
+        lang: 'de',
+        comment:
+          'Wird als Abbiegebeschränkung mit den Rollen `from`, `via` und `to` erfasst, Ausnahmen mit `except=*`, siehe [DE:Relation:restriction](https://wiki.openstreetmap.org/wiki/DE:Relation:restriction).',
+      },
+    ],
+    catalogue: { signCategory: 'traffic_sign', focus: { all: true } },
+    image: {
+      kind: 'remote',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Zeichen_209-30_-_Vorgeschriebene_Fahrtrichtung,_Geradeaus,_StVO_2017.svg',
+      licence: 'Public Domain',
+    },
+  },
+  {
+    osmValuePart: '282',
+    signId: '282',
+    name: 'Zeichen 282',
+    descriptiveName:
+      'Ende sämtlicher streckenbezogener Geschwindigkeitsbeschränkungen und Überholverbote',
+    description: null,
+    kind: 'traffic_sign',
+    tagRecommendationsByGeometry: 'none',
+    taggingSuggestionsQa: 'none',
+    comments: [deEndeHauptzeichenOsmMappingComment],
+    compatibility: { canReceiveModifiers: false },
+    catalogue: { signCategory: 'traffic_sign', focus: { all: true } },
+    image: {
+      kind: 'remote',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Zeichen_282_-_Ende_sämtlicher_Streckenverbote,_StVO_1970.svg',
+      licence: 'Public Domain',
+    },
+  },
+  {
+    osmValuePart: '332',
+    signId: '332',
+    name: 'Zeichen 332',
+    descriptiveName: 'Ausfahrttafel auf der Autobahn',
+    description: null,
+    kind: 'traffic_sign',
+    tagRecommendationsByGeometry: [{ geometries: ['node'] }],
+    compatibility: { canReceiveModifiers: false },
+    catalogue: { signCategory: 'signpost', focus: { all: true } },
+    image: {
+      kind: 'remote',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Zeichen_332_-_Ausfahrt_von_der_Autobahn,_StVO_1981.svg',
+      licence: 'Public Domain',
+    },
+  },
+  {
+    osmValuePart: '333',
+    signId: '333',
+    name: 'Zeichen 333',
+    descriptiveName: 'Ausfahrt von der Autobahn',
+    description: null,
+    kind: 'traffic_sign',
+    tagRecommendationsByGeometry: [{ geometries: ['way'], highwayValues: ['motorway_link'] }],
+    compatibility: { canReceiveModifiers: false },
+    catalogue: { signCategory: 'signpost', focus: { all: true } },
+    image: {
+      kind: 'remote',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Zeichen_333_-_Pfeilschild_-_Ausfahrt_von_der_Autobahn,_StVO_1980.svg',
+      licence: 'Public Domain',
+    },
+  },
+  {
+    osmValuePart: '418',
+    signId: '418',
+    name: 'Zeichen 418',
+    descriptiveName: 'Pfeilwegweiser auf sonstigen Straßen mit größerer Verkehrsbedeutung',
+    description: null,
+    kind: 'traffic_sign',
+    tagRecommendationsByGeometry: [{ geometries: ['node'] }],
+    compatibility: { canReceiveModifiers: false },
+    catalogue: { signCategory: 'signpost', focus: { all: true } },
+    image: {
+      kind: 'remote',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Zeichen_418-20_-_Wegweiser_auf_sonstigen_Straßen_mit_größerer_Verkehrsbedeutung_(rechtsweisend),_StVO_1992.svg',
+      licence: 'Public Domain',
+    },
+  },
+  {
+    osmValuePart: '430',
+    signId: '430',
+    name: 'Zeichen 430',
+    descriptiveName: 'Wegweiser zur Autobahn',
+    description: null,
+    kind: 'traffic_sign',
+    tagRecommendationsByGeometry: [{ geometries: ['node'] }],
+    compatibility: { canReceiveModifiers: false },
+    catalogue: { signCategory: 'signpost', focus: { all: true } },
+    image: {
+      kind: 'remote',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Zeichen_430-20_-_Wegweiser_zur_Autobahn,_StVO_1992.svg',
+      licence: 'Public Domain',
+    },
+  },
+  {
+    osmValuePart: '448',
+    signId: '448',
+    name: 'Zeichen 448',
+    descriptiveName: 'Ankündigungstafel',
+    description: null,
+    kind: 'traffic_sign',
+    tagRecommendationsByGeometry: [{ geometries: ['node'] }],
+    compatibility: { canReceiveModifiers: false },
+    catalogue: { signCategory: 'signpost', focus: { all: true } },
+    image: {
+      kind: 'remote',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Zeichen_448_-_Ankündigungstafel_auf_Autobahnen,_StVO_1992.svg',
+      licence: 'Public Domain',
+    },
+  },
+  {
+    osmValuePart: '453',
+    signId: '453',
+    name: 'Zeichen 453',
+    descriptiveName: 'Entfernungstafel',
+    description: null,
+    kind: 'traffic_sign',
+    tagRecommendationsByGeometry: [{ geometries: ['node'] }],
+    compatibility: { canReceiveModifiers: false },
+    catalogue: { signCategory: 'signpost', focus: { all: true } },
+    image: {
+      kind: 'remote',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Zeichen_453_-_Entfernungstafel_auf_Autobahnen,_StVO_1992.svg',
+      licence: 'Public Domain',
+    },
+  },
+  {
+    osmValuePart: '386.1-53',
+    signId: '386.1-53',
+    name: 'Zeichen 386.1-53',
+    descriptiveName: 'Touristischer Hinweis Fluss oder Kanal',
+    description: null,
+    kind: 'traffic_sign',
+    tagRecommendationsByGeometry: [{ geometries: ['node'] }],
+    compatibility: { canReceiveModifiers: false },
+    catalogue: { signCategory: 'traffic_sign', focus: { all: true } },
+    image: {
+      kind: 'remote',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Zeichen_386.1-53_-_Touristischer_Hinweis_Fluss_oder_Kanal,_600x900;_StVO_2017.svg',
+      licence: 'Public Domain',
+    },
+  },
 ]
