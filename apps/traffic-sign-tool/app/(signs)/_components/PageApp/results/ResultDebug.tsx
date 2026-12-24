@@ -1,9 +1,8 @@
 import { useCatalogueHtmlLang } from '@app/app/(signs)/_components/store/CountryPrefixContext'
 import * as m from '@app/paraglide/messages'
-import { useCurrentLang } from '@app/src/features/routing/useCurrentLang'
 import { parseSignsParam } from '@app/src/features/searchParams/deSearch'
 import { BugAntIcon } from '@heroicons/react/16/solid'
-import { useRouterState } from '@tanstack/react-router'
+import { useMatch } from '@tanstack/react-router'
 import { clsx } from 'clsx'
 
 type Props = {
@@ -11,15 +10,13 @@ type Props = {
 }
 
 export const ResultDebug = ({ linkClassName }: Props) => {
-  const countryPrefix = useCurrentLang()
   const catalogueLang = useCatalogueHtmlLang()
-  const search = useRouterState({ select: (state) => state.location.search })
-  const paramSigns = parseSignsParam(
-    typeof search === 'object' && search !== null && 'signs' in search
-      ? (search as { signs?: string }).signs
-      : undefined,
-    countryPrefix,
-  )
+  // The footer also renders while the route still loads its catalogue
+  const match = useMatch({ from: '/$lang', shouldThrow: false })
+  const paramSigns =
+    match?.status === 'success'
+      ? parseSignsParam(match.search.signs, match.context.countryPrefix)
+      : []
 
   if (paramSigns.length === 0) {
     return null
